@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html[lang="ar"] {
+  --font-poppins: var(--font-cairo);
+  --font-stick-no-bills: var(--font-cairo);
+  font-family: var(--font-cairo), sans-serif;
+}
+
+:root {
+  /* pink-tinted palette (RGB channels for opacity support) */
+  --background: 252 242 247;   /* blush */
+  --foreground: 31 18 25;      /* plum ink */
+
+  --primary: 31 18 25;
+  --primary-foreground: 255 255 255;
+
+  --secondary: 185 160 174;    /* zinc-400 (pink-tinted) */
+  --secondary-foreground: 18 12 16;
+
+  --card: 255 250 252;
+  --card-foreground: 18 12 16;
+
+  --accent: 31 18 25;
+  --accent-foreground: 255 255 255;
+
+  --muted: 248 233 240;
+  --muted-foreground: 138 113 128; /* zinc-500 (pink-tinted) */
+
+  --border: 240 221 231;       /* zinc-200 (pink-tinted) */
+  --ring: 31 18 25;
+}
+
+.dark {
+  --background: 20 11 16;      /* deep plum */
+  --foreground: 252 242 247;
+
+  --primary: 252 242 247;
+  --primary-foreground: 18 12 16;
+
+  --secondary: 104 84 98;      /* zinc-600 (pink-tinted) */
+  --secondary-foreground: 252 242 247;
+
+  --card: 33 22 28;
+  --card-foreground: 252 242 247;
+
+  --accent: 252 242 247;
+  --accent-foreground: 18 12 16;
+
+  --muted: 51 36 44;
+  --muted-foreground: 189 165 178; /* zinc-400 (pink-tinted) */
+
+  --border: 51 36 44;
+  --ring: 252 242 247;
+}
+
+body {
+  color: rgb(var(--foreground));
+  background: rgb(var(--background));
+  font-family: Arial, Helvetica, sans-serif;
+}
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+}
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 3s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+@keyframes bg-gradient {
+  0% { background-position: 0% 50%; }
+  5% { background-position: 10% 50%; }
+  10% { background-position: 20% 50%; }
+  15% { background-position: 30% 50%; }
+  20% { background-position: 40% 50%; }
+  25% { background-position: 50% 50%; }
+  30% { background-position: 60% 50%; }
+  35% { background-position: 70% 50%; }
+  40% { background-position: 80% 50%; }
+  45% { background-position: 90% 50%; }
+  50% { background-position: 100% 50%; }
+  55% { background-position: 90% 50%; }
+  60% { background-position: 80% 50%; }
+  65% { background-position: 70% 50%; }
+  70% { background-position: 60% 50%; }
+  75% { background-position: 50% 50%; }
+  80% { background-position: 40% 50%; }
+  85% { background-position: 30% 50%; }
+  90% { background-position: 20% 50%; }
+  95% { background-position: 10% 50%; }
+  100% { background-position: 0% 50%; }
+}
+/* Moving border: a solid ink segment that travels around the element's border at constant speed.
+   Drawn as an SVG stroke dash (pathLength=100) so speed follows the perimeter, not an angle. */
+@keyframes moving-border-dash {
+  to { stroke-dashoffset: -100; }
+}
+.moving-border-dash {
+  stroke: rgb(var(--foreground)); /* black in light, white in dark */
+  stroke-dasharray: 18 82;
+  animation: moving-border-dash 3s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .moving-border-dash { animation: none; }
+}
+
+/* Pink accent for selected text */
+::selection { background: rgba(236, 72, 153, 0.3); }
+
+/* Pink bullets in case-study lists */
+.parent-of-all .wp-block-list li::marker { color: #ec4899; }
+
+/* Case-study article text, slightly larger */
+.parent-of-all p:not([class]),
+.parent-of-all .wp-block-list li { font-size: 1.0625rem; line-height: 1.75; }
+
+/* Hand-drawn underline in the hero */
+.animate-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.9s ease-out 0.5s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .animate-draw { animation: none; stroke-dashoffset: 0; } }
+
+
+
+/* Event feed lines in the architecture diagrams */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+
+/* CI pipeline tiles in case studies: a glow travels from step to step */
+@keyframes pipeline-glow {
+  0%, 70%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+  15% { box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.18); }
+}
+@media (prefers-reduced-motion: reduce) { .parent-of-all [class*="pipeline-glow"] { animation: none !important; } }
+
+/* Case-study prose stays readable at full width */
+.parent-of-all > div > div > p { max-width: 78ch; }
+
+/* Case-study section titles: big enough to scan the page by them */
+.parent-of-all h2.section-title { font-size: 1.75rem !important; line-height: 1.2; letter-spacing: -0.015em; margin-top: 0.5rem; }
+@media (max-width: 640px) { .parent-of-all h2.section-title { font-size: 1.4rem !important; } }
+
+/* Header: open bar → floating pill when scrolling (like a dynamic island) */
+@keyframes header-pill-in {
+  from { opacity: 0; transform: translate(-50%, -14px) scale(0.96); filter: blur(6px); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); filter: blur(0); }
+}
+@keyframes header-bar-in {
+  from { opacity: 0; transform: translateY(-8px); filter: blur(4px); }
+  to   { opacity: 1; transform: none; filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #portfolio-header { animation: none !important; }
+}
+
+/* Arabic letters must stay joined: no letter-spacing on tracked (uppercase-style) labels */
+html[lang="ar"] [class*="tracking-"] { letter-spacing: normal !important; }
