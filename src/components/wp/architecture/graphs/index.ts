@@ -1,0 +1,20 @@
+import type { ArchitectureGraph } from "../types";
+import { talentyzArchitecture, talentyzDataModel } from "./talentyz";
+import { igamezArchitecture, igamezDataModel } from "./igamez";
+import { mcdArchitecture, mcdDataModel } from "./mon-constat-digital";
+import { patchproofArchitecture, patchproofDataModel } from "./patchproof";
+import { alzcareArchitecture, alzcareDataModel } from "./alzcare";
+
+/** Diagrams that articles can embed with data-props='{"graph": "<id>"}' */
+export const architectureGraphs: Record<string, ArchitectureGraph> = {
+  [talentyzArchitecture.id]: talentyzArchitecture,
+  [talentyzDataModel.id]: talentyzDataModel,
+  [igamezArchitecture.id]: igamezArchitecture,
+  [igamezDataModel.id]: igamezDataModel,
+  [mcdArchitecture.id]: mcdArchitecture,
+  [mcdDataModel.id]: mcdDataModel,
+  [patchproofArchitecture.id]: patchproofArchitecture,
+  [patchproofDataModel.id]: patchproofDataModel,
+  [alzcareArchitecture.id]: alzcareArchitecture,
+  [alzcareDataModel.id]: alzcareDataModel,
+};
