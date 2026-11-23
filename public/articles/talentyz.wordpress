@@ -1,0 +1,84 @@
+Talentyz — multi-tenant talent-development platform
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "A talent-development platform I built end to end at JeelQuest: managers design quests, talents submit evidence, reviewers validate it with an AI pre-score, and validated work turns into XP, levels and competency scores. It runs in production for JeelQuest&#39;s partner organizations.", "links": [{"kind": "live", "label": "talentyz.jeel.quest", "href": "https://talentyz.jeel.quest"}, {"kind": "private", "label": "Private code"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "9", "label": "NestJS microservices + 2 gateways"}, {"value": "≈250", "label": "HTTP route handlers"}, {"value": "41", "label": "Mongoose schemas"}, {"value": "25", "label": "typed Kafka events"}, {"value": "3", "label": "languages incl. Arabic RTL"}, {"value": "114", "label": "automated tests"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/talentyz/1.webp", "alt": "Owner command center — workspace KPIs, this week&#39;s priorities suggested by the Altair AI assistant, and quick actions"}, {"src": "/project-photos/talentyz/2.webp", "alt": "Member command center — quest log, level and XP, active challenges and achievements, with an “XP earned” notification"}, {"src": "/project-photos/talentyz/3.webp", "alt": "Quest library (manager view) — quest log progress, personal quests, status filters and tags"}, {"src": "/project-photos/talentyz/4.webp", "alt": "My growth — level and XP, 90-day activity heatmap, forecasts, streak and challenges"}, {"src": "/project-photos/talentyz/5.webp", "alt": "Talent decisions — talent score with confidence range, promotion and retention likelihood, learning pace and top drivers"}, {"src": "/project-photos/talentyz/6.webp", "alt": "The command center in Arabic, with a full right-to-left layout and the language switcher"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>Architecture</b> → <b>back end</b> → <b>front end</b> → <b>AI</b> → <b>production</b>, built by me.", "items": [{"icon": "swords", "title": "Quest designer", "text": "20+ step types, difficulty-based XP multipliers and an ordered validation pipeline."}, {"icon": "shield-check", "title": "Multi-method validation", "text": "Manual, automatic, QR check-in, time tracking or AI review — routed to the least busy reviewer."}, {"icon": "trophy", "title": "Growth engine", "text": "XP, levels, badges and competency evidence pushed live — idempotent, so an event never pays twice."}, {"icon": "sparkles", "title": "Altair AI assistant", "text": "Claude generates quests, pre-scores submissions out of 100 and rewrites feedback, with a heuristic fallback."}, {"icon": "building-2", "title": "Workspace governance", "text": "Per-tenant branding and domains, 7 roles, teams, invitations, audit log and partner sync."}, {"icon": "line-chart", "title": "Intelligence", "text": "Dashboards, quest funnel, talent decisions and succession readiness from activity events."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Event-driven NestJS microservices: two gateways in front, <strong>Kafka</strong> between services, and each service owns its data. Replay a request to watch an approval become “+45 XP” on the talent's screen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "stat", "eyebrow": "Tests", "icon": "list-checks", "value": "114", "caption": "Jest test cases in 20 spec files", "chips": ["Altair heuristics", "QR validation", "XP rules"], "span": 2}, {"type": "pipeline", "eyebrow": "CI / CD", "icon": "git-pull-request", "title": "GitHub Actions on every push and pull request", "steps": ["Format", "Lint", "Types", "Build", "Tests", "Docker images", "Deploy", "Health checks"], "caption": "Production deploys run over SSH, with a rollback script to the previous release.", "span": 4}, {"type": "checks", "eyebrow": "Security", "icon": "shield-check", "items": ["bcrypt + JWT access / refresh tokens", "Tenant guard on every request", "7 roles, one permission matrix", "Email verification &amp; password reset"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up -d", "✓ web · 2 gateways · 9 services", "✓ kafka · zookeeper · redis · minio", "✓ libretranslate behind HTTPS proxy"], "span": 2}, {"type": "stat", "eyebrow": "i18n", "icon": "radio", "value": "3", "caption": "languages, Arabic laid out right-to-left before first paint", "chips": ["EN", "FR", "AR · RTL", "Typed keys"], "span": 2}, {"type": "chips", "eyebrow": "Data safety", "icon": "key-round", "title": "Safe to retry, safe to replay", "chips": ["Idempotent XP writes", "Idempotent translations", "Dry-run migrations", "Unique ledger index"], "span": 3}, {"type": "chips", "eyebrow": "Observability &amp; a11y", "icon": "gauge", "title": "Logs, errors and accessibility", "chips": ["Shared logger", "Global exception filter", "ARIA labels", "Mobile tab bar", "3 themes"], "span": 3}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Most production bugs live <strong>at the seams</strong> — partner data, proxies, short texts. I now test each boundary before trusting it.", "Making every side effect <strong>idempotent</strong> is what makes an event-driven system safe to retry."], "next": ["A staging environment with the Playwright end-to-end job before each deploy.", "A policy engine (Casbin) instead of the static role matrix, plus backups and central logs."]}'></div>
+<!-- /wp:html -->
