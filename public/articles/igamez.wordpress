@@ -1,0 +1,84 @@
+iGamez — gamified platform for university clubs
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "A platform that turns university club life into a game — quests, XP, levels and leaderboards — with paid quests that universities review. One Express + TypeScript API on MongoDB serves three React apps: students and clubs, universities, and a super-admin console.", "links": [{"kind": "private", "label": "Private code"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "~210", "label": "REST endpoints"}, {"value": "27", "label": "Mongoose models"}, {"value": "4", "label": "Dockerized apps"}, {"value": "11", "label": "task validation types"}, {"value": "101", "label": "XP levels"}, {"value": "4", "label": "roles"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/igamez/1.webp", "alt": "Student dashboard — XP earned this week, streak, active quests with task progress, upcoming events and the campus leaderboard"}, {"src": "/project-photos/igamez/2.webp", "alt": "Club manager analytics — members, quests and events, with quest status, task types, XP distribution and top students by period"}, {"src": "/project-photos/igamez/3.webp", "alt": "University payment review — transfer receipts with the VAT and coupon breakdown, approved or rejected with a reason"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Join a <b>quest</b> → complete <b>tasks</b> → earn <b>XP</b> → climb the <b>leaderboard</b>.", "items": [{"icon": "map", "title": "Multi-type quests", "text": "11 validation types: uploads, QR scan, club or university validation, team assembly…"}, {"icon": "trophy", "title": "XP, levels &amp; leaderboards", "text": "101 seeded levels, XP never below zero, weekly / monthly / yearly boards."}, {"icon": "credit-card", "title": "Paid quests", "text": "Coupons, 19% VAT, and a guard that returns QUEST_LOCKED until purchase."}, {"icon": "file-check", "title": "Payment review", "text": "Bank-transfer receipts approved by the university, refunds and PDF invoices."}, {"icon": "users", "title": "Event teams", "text": "Team roles, split XP, and a nightly job that dissolves teams of ended events."}, {"icon": "coins", "title": "Three currencies", "text": "Prices in TND, USD or EUR from ExchangeRate-API, cached for an hour."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A <strong>modular monolith</strong>: one Express API with a folder per domain, each React app behind its own Nginx. Replay a purchase to follow a bank transfer from checkout to an unlocked quest.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "igamez"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "igamez-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up", "✓ api :7010 · non-root · healthcheck", "✓ super-admin :7011", "✓ university :7012", "✓ student &amp; club :7013"], "span": 3}, {"type": "checks", "eyebrow": "Security", "icon": "shield-check", "items": ["JWT + bcrypt, OTP email verification", "4 roles enforced per route", "Login: 5 attempts / 15 min", "Request bodies capped at 1 MB"], "span": 3}, {"type": "chips", "eyebrow": "Validation", "icon": "list-checks", "title": "Three layers of input checks", "chips": ["Mongoose validators", "express-validator", "Zod"], "span": 2}, {"type": "chips", "eyebrow": "API docs &amp; logs", "icon": "file-check", "title": "Easy to explore and debug", "chips": ["OpenAPI 3 at /api-docs", "Morgan logs", "Central error handler"], "span": 2}, {"type": "stat", "eyebrow": "Scheduled jobs", "icon": "calendar-check", "value": "01:00", "caption": "every night, a cron job dissolves the teams of ended events", "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Migrating <strong>step by step, with tests after each step</strong>, is the only safe way to change the language under a live API.", "<strong>Unique constraints belong in the data model</strong>: they enforce rules controller code can&#39;t guarantee."], "next": ["Wrap the quest unlock in a real MongoDB transaction and move secrets out of the code.", "Add a GitHub Actions pipeline and move uploads to object storage so the API can scale."]}'></div>
+<!-- /wp:html -->
