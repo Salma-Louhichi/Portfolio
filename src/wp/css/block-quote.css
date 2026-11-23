@@ -1,0 +1,19 @@
+.wp-block-quote {
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  border-color: currentColor;
+  border-width: 0 0 0 2px;
+  border-style: solid;
+  font-size: clamp(1.125rem, 1.125rem + ((1vw - 0.2rem) * 0.392), 1.375rem);
+  font-weight: 300;
+  margin-right: 0;
+  margin-left: 0;
+  padding-top: 10px;
+  padding-right: 40px;
+  padding-bottom: 10px;
+  padding-left: 40px;
+  font-style: italic;
+}
+.wp-block-quote > cite {
+  display: block;
+}
