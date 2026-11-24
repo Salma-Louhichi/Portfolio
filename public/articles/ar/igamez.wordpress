@@ -1,0 +1,84 @@
+iGamez — منصة مُلعَّبة للنوادي الجامعية
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "منصة تحوّل الحياة في النوادي الجامعية إلى لعبة — مهام ونقاط خبرة ومستويات وترتيبات — مع مهام مدفوعة تراجعها الجامعات. واجهة برمجية Express + TypeScript على MongoDB تخدم ثلاثة تطبيقات React: للطلبة والنوادي، وللجامعات، ولوحة إدارة عليا.", "links": [{"kind": "private", "label": "كود خاص"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "~210", "label": "نقطة REST"}, {"value": "27", "label": "نموذج Mongoose"}, {"value": "4", "label": "تطبيقات في Docker"}, {"value": "11", "label": "نوعاً للتحقق من المهام"}, {"value": "101", "label": "مستوى خبرة"}, {"value": "4", "label": "أدوار"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/igamez/1.webp", "alt": "لوحة الطالب — نقاط الخبرة هذا الأسبوع، السلسلة، المهام الجارية، الفعاليات القادمة وترتيب الحرم الجامعي"}, {"src": "/project-photos/igamez/2.webp", "alt": "تحليلات مسؤول النادي — الأعضاء والمهام والفعاليات، حالة المهام، أنواعها، توزيع نقاط الخبرة وأفضل الطلبة حسب الفترة"}, {"src": "/project-photos/igamez/3.webp", "alt": "مراجعة الدفعات من الجامعة — إيصالات التحويل مع تفصيل الضريبة والقسيمة، تُقبل أو تُرفض مع السبب"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "الانضمام إلى <b>مهمة</b> ← إنجاز <b>المهام الفرعية</b> ← كسب <b>النقاط</b> ← الصعود في <b>الترتيب</b>.", "items": [{"icon": "map", "title": "مهام متعددة الأنواع", "text": "11 نوعاً للتحقق: رفع ملفات، مسح QR، اعتماد من النادي أو الجامعة، تكوين فريق…"}, {"icon": "trophy", "title": "نقاط ومستويات وترتيب", "text": "101 مستوى، ونقاط لا تصبح سالبة أبداً، وترتيب أسبوعي وشهري وسنوي."}, {"icon": "credit-card", "title": "مهام مدفوعة", "text": "قسائم وضريبة 19% وحارس يعيد QUEST_LOCKED إلى أن يتم الشراء."}, {"icon": "file-check", "title": "مراجعة الدفعات", "text": "إيصالات تحويل تعتمدها الجامعة، مع الاسترداد والفواتير بصيغة PDF."}, {"icon": "users", "title": "فرق الفعاليات", "text": "أدوار داخل الفريق ونقاط مشتركة ومهمة ليلية تحلّ فرق الفعاليات المنتهية."}, {"icon": "coins", "title": "ثلاث عملات", "text": "الأسعار بالدينار والدولار واليورو عبر ExchangeRate-API مع تخزين مؤقت لساعة."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>بنية أحادية معيارية</strong>: واجهة Express واحدة بمجلد لكل مجال، وكل تطبيق React خلف Nginx خاص به. أعد تشغيل عملية شراء لتتابع تحويلاً بنكياً من الدفع حتى فتح المهمة.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "igamez"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "igamez-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up", "✓ api :7010 · non-root · healthcheck", "✓ super-admin :7011", "✓ university :7012", "✓ student &amp; club :7013"], "span": 3}, {"type": "checks", "eyebrow": "الأمان", "icon": "shield-check", "items": ["JWT + bcrypt وتأكيد البريد برمز OTP", "4 أدوار يُتحقق منها في كل مسار", "الدخول: 5 محاولات كل 15 دقيقة", "حجم الطلب محدود بـ 1 ميغابايت"], "span": 3}, {"type": "chips", "eyebrow": "التحقق", "icon": "list-checks", "title": "ثلاث طبقات لفحص المدخلات", "chips": ["مدققات Mongoose", "express-validator", "Zod"], "span": 2}, {"type": "chips", "eyebrow": "توثيق الواجهة والسجلات", "icon": "file-check", "title": "سهل الاستكشاف والتصحيح", "chips": ["OpenAPI 3 على /api-docs", "سجلات Morgan", "معالجة مركزية للأخطاء"], "span": 2}, {"type": "stat", "eyebrow": "مهام مجدولة", "icon": "calendar-check", "value": "01:00", "caption": "كل ليلة تحلّ مهمة cron فرق الفعاليات المنتهية", "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["الترحيل <strong>خطوة بخطوة مع اختبارات بعد كل خطوة</strong> هو الطريقة الآمنة الوحيدة لتغيير اللغة تحت واجهة برمجية تعمل.", "<strong>قيود التفرّد مكانها نموذج البيانات</strong>: فهي تضمن قواعد لا يستطيع كود المتحكمات ضمانها."], "next": ["وضع فتح المهام داخل معاملة MongoDB حقيقية وإخراج الأسرار من الكود.", "إضافة مسار GitHub Actions ونقل الملفات المرفوعة إلى تخزين كائنات حتى تتوسّع الواجهة."]}'></div>
+<!-- /wp:html -->

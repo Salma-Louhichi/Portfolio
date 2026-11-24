@@ -1,0 +1,84 @@
+iGamez — plateforme gamifiée pour clubs universitaires
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Aperçu</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Une plateforme qui transforme la vie des clubs universitaires en jeu — quêtes, XP, niveaux et classements — avec des quêtes payantes validées par les universités. Une API Express + TypeScript sur MongoDB sert trois applications React : étudiants et clubs, universités, et une console super-admin.", "links": [{"kind": "private", "label": "Code privé"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "~210", "label": "endpoints REST"}, {"value": "27", "label": "modèles Mongoose"}, {"value": "4", "label": "applications dockerisées"}, {"value": "11", "label": "types de validation de tâches"}, {"value": "101", "label": "niveaux d&#39;XP"}, {"value": "4", "label": "rôles"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/igamez/1.webp", "alt": "Tableau de bord étudiant — XP gagnés cette semaine, série, quêtes en cours, événements à venir et classement du campus"}, {"src": "/project-photos/igamez/2.webp", "alt": "Statistiques du responsable de club — membres, quêtes et événements, statut des quêtes, types de tâches, répartition des XP et meilleurs étudiants par période"}, {"src": "/project-photos/igamez/3.webp", "alt": "Validation des paiements par l&#39;université — reçus de virement avec détail TVA et coupon, approuvés ou refusés avec un motif"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Ce que j'ai construit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Rejoindre une <b>quête</b> → accomplir des <b>tâches</b> → gagner des <b>XP</b> → grimper au <b>classement</b>.", "items": [{"icon": "map", "title": "Quêtes multi-types", "text": "11 types de validation : fichiers, scan QR, validation par le club ou l&#39;université, constitution d&#39;équipe…"}, {"icon": "trophy", "title": "XP, niveaux &amp; classements", "text": "101 niveaux, XP jamais négatifs, classements hebdomadaires, mensuels et annuels."}, {"icon": "credit-card", "title": "Quêtes payantes", "text": "Coupons, TVA à 19 % et un garde qui renvoie QUEST_LOCKED tant que la quête n&#39;est pas achetée."}, {"icon": "file-check", "title": "Validation des paiements", "text": "Reçus de virement approuvés par l&#39;université, remboursements et factures PDF."}, {"icon": "users", "title": "Équipes d&#39;événement", "text": "Rôles d&#39;équipe, XP partagés et une tâche nocturne qui dissout les équipes des événements terminés."}, {"icon": "coins", "title": "Trois devises", "text": "Prix en TND, USD ou EUR via ExchangeRate-API, avec un cache d&#39;une heure."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Un <strong>monolithe modulaire</strong> : une API Express avec un dossier par domaine, chaque application React derrière son propre Nginx. Rejouez un achat pour suivre un virement, du paiement à la quête débloquée.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "igamez"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Modèle de données</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "igamez-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualité, sécurité & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up", "✓ api :7010 · non-root · healthcheck", "✓ super-admin :7011", "✓ university :7012", "✓ student &amp; club :7013"], "span": 3}, {"type": "checks", "eyebrow": "Sécurité", "icon": "shield-check", "items": ["JWT + bcrypt, vérification d&#39;e-mail par OTP", "4 rôles contrôlés sur chaque route", "Connexion : 5 tentatives / 15 min", "Corps de requête limités à 1 Mo"], "span": 3}, {"type": "chips", "eyebrow": "Validation", "icon": "list-checks", "title": "Trois niveaux de contrôle des entrées", "chips": ["Validateurs Mongoose", "express-validator", "Zod"], "span": 2}, {"type": "chips", "eyebrow": "Docs API &amp; journaux", "icon": "file-check", "title": "Facile à explorer et à déboguer", "chips": ["OpenAPI 3 sur /api-docs", "Journaux Morgan", "Gestion centrale des erreurs"], "span": 2}, {"type": "stat", "eyebrow": "Tâches planifiées", "icon": "calendar-check", "value": "01:00", "caption": "chaque nuit, une tâche cron dissout les équipes des événements terminés", "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>À retenir</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Migrer <strong>étape par étape, avec des tests après chaque étape</strong>, est la seule façon sûre de changer de langage sous une API en service.", "<strong>Les contraintes d&#39;unicité ont leur place dans le modèle de données</strong> : elles garantissent des règles que le code des contrôleurs ne peut pas assurer."], "next": ["Encapsuler le déblocage de quête dans une vraie transaction MongoDB et sortir les secrets du code.", "Ajouter un pipeline GitHub Actions et déplacer les fichiers vers un stockage objet pour que l&#39;API puisse monter en charge."]}'></div>
+<!-- /wp:html -->

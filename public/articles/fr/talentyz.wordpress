@@ -1,0 +1,84 @@
+Talentyz — plateforme multi-organisation de développement des talents
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Aperçu</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Une plateforme de développement des talents que j&#39;ai construite de bout en bout chez JeelQuest : les managers conçoivent des quêtes, les talents soumettent des preuves, les évaluateurs les valident avec un pré-score IA, et le travail validé devient XP, niveaux et scores de compétences. Elle tourne en production pour les organisations partenaires de JeelQuest.", "links": [{"kind": "live", "label": "talentyz.jeel.quest", "href": "https://talentyz.jeel.quest"}, {"kind": "private", "label": "Code privé"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "9", "label": "microservices NestJS + 2 passerelles"}, {"value": "≈250", "label": "routes HTTP"}, {"value": "41", "label": "schémas Mongoose"}, {"value": "25", "label": "événements Kafka typés"}, {"value": "3", "label": "langues dont l&#39;arabe RTL"}, {"value": "114", "label": "tests automatisés"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/talentyz/1.webp", "alt": "Centre de pilotage du propriétaire — indicateurs de l&#39;espace, priorités de la semaine proposées par l&#39;assistant IA Altair et actions rapides"}, {"src": "/project-photos/talentyz/2.webp", "alt": "Centre de pilotage du membre — journal de quêtes, niveau et XP, défis et succès en cours, avec une notification « XP gagnés »"}, {"src": "/project-photos/talentyz/3.webp", "alt": "Bibliothèque de quêtes (vue manager) — progression, quêtes personnelles, filtres par statut et étiquettes"}, {"src": "/project-photos/talentyz/4.webp", "alt": "Ma progression — niveau et XP, carte d&#39;activité sur 90 jours, prévisions, série et défis"}, {"src": "/project-photos/talentyz/5.webp", "alt": "Décisions talents — score avec intervalle de confiance, probabilité de promotion et de rétention, rythme d&#39;apprentissage et principaux facteurs"}, {"src": "/project-photos/talentyz/6.webp", "alt": "Le centre de pilotage en arabe, entièrement de droite à gauche, avec le sélecteur de langue"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Ce que j'ai construit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>Architecture</b> → <b>back-end</b> → <b>front-end</b> → <b>IA</b> → <b>production</b>, réalisés par moi.", "items": [{"icon": "swords", "title": "Conception de quêtes", "text": "Plus de 20 types d&#39;étapes, multiplicateurs d&#39;XP selon la difficulté et un circuit de validation ordonné."}, {"icon": "shield-check", "title": "Validation multi-méthodes", "text": "Manuelle, automatique, QR code, suivi du temps ou revue IA — confiée à l&#39;évaluateur le moins chargé."}, {"icon": "trophy", "title": "Moteur de progression", "text": "XP, niveaux, badges et preuves de compétences en direct — idempotent, un événement ne paie jamais deux fois."}, {"icon": "sparkles", "title": "Assistant IA Altair", "text": "Claude génère des quêtes, pré-note les soumissions sur 100 et reformule les retours, avec un repli heuristique."}, {"icon": "building-2", "title": "Gouvernance des espaces", "text": "Image de marque et domaines par organisation, 7 rôles, équipes, invitations, journal d&#39;audit et synchronisation partenaire."}, {"icon": "line-chart", "title": "Intelligence", "text": "Tableaux de bord, entonnoir des quêtes, décisions talents et préparation à la succession à partir des événements."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Des microservices NestJS pilotés par événements : deux passerelles en entrée, <strong>Kafka</strong> entre les services, et chaque service possède ses données. Rejouez une requête pour voir une validation devenir « +45 XP » sur l'écran du talent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Modèle de données</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualité, sécurité & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "stat", "eyebrow": "Tests", "icon": "list-checks", "value": "114", "caption": "cas de test Jest dans 20 fichiers", "chips": ["Heuristiques Altair", "Validation QR", "Règles d&#39;XP"], "span": 2}, {"type": "pipeline", "eyebrow": "CI / CD", "icon": "git-pull-request", "title": "GitHub Actions à chaque push et pull request", "steps": ["Format", "Lint", "Types", "Build", "Tests", "Images Docker", "Déploiement", "Health checks"], "caption": "Déploiements en production via SSH, avec un script de retour à la version précédente.", "span": 4}, {"type": "checks", "eyebrow": "Sécurité", "icon": "shield-check", "items": ["bcrypt + jetons JWT d&#39;accès / de rafraîchissement", "Garde multi-organisation sur chaque requête", "7 rôles, une seule matrice de permissions", "Vérification d&#39;e-mail et réinitialisation du mot de passe"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up -d", "✓ web · 2 gateways · 9 services", "✓ kafka · zookeeper · redis · minio", "✓ libretranslate behind HTTPS proxy"], "span": 2}, {"type": "stat", "eyebrow": "i18n", "icon": "radio", "value": "3", "caption": "langues, l&#39;arabe affiché de droite à gauche dès le premier rendu", "chips": ["EN", "FR", "AR · RTL", "Clés typées"], "span": 2}, {"type": "chips", "eyebrow": "Sûreté des données", "icon": "key-round", "title": "Rejouable sans risque", "chips": ["Écritures d&#39;XP idempotentes", "Traductions idempotentes", "Migrations à blanc", "Index unique du registre"], "span": 3}, {"type": "chips", "eyebrow": "Observabilité &amp; accessibilité", "icon": "gauge", "title": "Journaux, erreurs et accessibilité", "chips": ["Logger partagé", "Filtre d&#39;exceptions global", "Libellés ARIA", "Barre d&#39;onglets mobile", "3 thèmes"], "span": 3}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>À retenir</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["La plupart des bugs de production se cachent <strong>aux jonctions</strong> — données partenaires, proxys, textes courts. Je teste désormais chaque frontière avant de lui faire confiance.", "Rendre chaque effet de bord <strong>idempotent</strong>, c&#39;est ce qui permet de relancer sans risque un système piloté par événements."], "next": ["Un environnement de préproduction avec les tests Playwright de bout en bout avant chaque déploiement.", "Un moteur de politiques (Casbin) à la place de la matrice de rôles, plus des sauvegardes et des journaux centralisés."]}'></div>
+<!-- /wp:html -->

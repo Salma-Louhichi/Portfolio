@@ -1,0 +1,84 @@
+Talentyz — mandantenfähige Plattform zur Talententwicklung
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Überblick</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Eine Plattform zur Talententwicklung, die ich bei JeelQuest komplett selbst gebaut habe: Manager entwerfen Quests, Talente reichen Nachweise ein, Prüfende bewerten sie mit einer KI-Vorbewertung, und anerkannte Arbeit wird zu XP, Leveln und Kompetenzwerten. Sie läuft in Produktion für die Partnerorganisationen von JeelQuest.", "links": [{"kind": "live", "label": "talentyz.jeel.quest", "href": "https://talentyz.jeel.quest"}, {"kind": "private", "label": "Privater Code"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "9", "label": "NestJS-Microservices + 2 Gateways"}, {"value": "≈250", "label": "HTTP-Routen"}, {"value": "41", "label": "Mongoose-Schemas"}, {"value": "25", "label": "typisierte Kafka-Events"}, {"value": "3", "label": "Sprachen inkl. Arabisch (RTL)"}, {"value": "114", "label": "automatisierte Tests"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/talentyz/1.webp", "alt": "Kommandozentrale der Inhaberin — Kennzahlen des Workspace, vom KI-Assistenten Altair vorgeschlagene Wochenprioritäten und Schnellaktionen"}, {"src": "/project-photos/talentyz/2.webp", "alt": "Kommandozentrale eines Mitglieds — Quest-Log, Level und XP, aktive Challenges und Erfolge, mit einer „XP verdient“-Benachrichtigung"}, {"src": "/project-photos/talentyz/3.webp", "alt": "Quest-Bibliothek (Manager-Ansicht) — Fortschritt, persönliche Quests, Statusfilter und Tags"}, {"src": "/project-photos/talentyz/4.webp", "alt": "Mein Wachstum — Level und XP, 90-Tage-Aktivitäts-Heatmap, Prognosen, Serie und Challenges"}, {"src": "/project-photos/talentyz/5.webp", "alt": "Talententscheidungen — Talent-Score mit Konfidenzbereich, Beförderungs- und Bindungswahrscheinlichkeit, Lerntempo und wichtigste Faktoren"}, {"src": "/project-photos/talentyz/6.webp", "alt": "Die Kommandozentrale auf Arabisch, komplett von rechts nach links, mit dem Sprachumschalter"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Was ich gebaut habe</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>Architektur</b> → <b>Backend</b> → <b>Frontend</b> → <b>KI</b> → <b>Produktion</b>, alles von mir.", "items": [{"icon": "swords", "title": "Quest-Designer", "text": "Über 20 Schritttypen, XP-Multiplikatoren je nach Schwierigkeit und eine geordnete Prüfkette."}, {"icon": "shield-check", "title": "Prüfung auf vielen Wegen", "text": "Manuell, automatisch, QR-Check-in, Zeiterfassung oder KI-Prüfung — an die am wenigsten ausgelastete Person verteilt."}, {"icon": "trophy", "title": "Fortschritts-Engine", "text": "XP, Level, Abzeichen und Kompetenznachweise live — idempotent, kein Event zahlt zweimal aus."}, {"icon": "sparkles", "title": "KI-Assistent Altair", "text": "Claude erstellt Quests, bewertet Einreichungen vorab mit bis zu 100 Punkten und formuliert Feedback um — mit heuristischem Fallback."}, {"icon": "building-2", "title": "Workspace-Verwaltung", "text": "Branding und Domains pro Organisation, 7 Rollen, Teams, Einladungen, Audit-Log und Partner-Sync."}, {"icon": "line-chart", "title": "Auswertungen", "text": "Dashboards, Quest-Funnel, Talententscheidungen und Nachfolgeplanung aus Aktivitäts-Events."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architektur</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Eventgesteuerte NestJS-Microservices: zwei Gateways vorne, <strong>Kafka</strong> zwischen den Services, und jeder Service besitzt seine Daten. Spiele eine Anfrage ab und sieh, wie eine Freigabe beim Talent zu „+45 XP“ wird.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Datenmodell</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualität, Sicherheit & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "stat", "eyebrow": "Tests", "icon": "list-checks", "value": "114", "caption": "Jest-Testfälle in 20 Spec-Dateien", "chips": ["Altair-Heuristiken", "QR-Prüfung", "XP-Regeln"], "span": 2}, {"type": "pipeline", "eyebrow": "CI / CD", "icon": "git-pull-request", "title": "GitHub Actions bei jedem Push und Pull Request", "steps": ["Format", "Lint", "Typen", "Build", "Tests", "Docker-Images", "Deploy", "Health Checks"], "caption": "Produktions-Deploys laufen per SSH, mit einem Rollback-Skript zur vorherigen Version.", "span": 4}, {"type": "checks", "eyebrow": "Sicherheit", "icon": "shield-check", "items": ["bcrypt + JWT-Access- / Refresh-Tokens", "Mandanten-Guard bei jeder Anfrage", "7 Rollen, eine Berechtigungsmatrix", "E-Mail-Bestätigung &amp; Passwort-Reset"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up -d", "✓ web · 2 gateways · 9 services", "✓ kafka · zookeeper · redis · minio", "✓ libretranslate behind HTTPS proxy"], "span": 2}, {"type": "stat", "eyebrow": "i18n", "icon": "radio", "value": "3", "caption": "Sprachen, Arabisch schon beim ersten Rendern von rechts nach links", "chips": ["EN", "FR", "AR · RTL", "Typisierte Schlüssel"], "span": 2}, {"type": "chips", "eyebrow": "Datensicherheit", "icon": "key-round", "title": "Sicher wiederholbar", "chips": ["Idempotente XP-Buchungen", "Idempotente Übersetzungen", "Migrationen mit Probelauf", "Eindeutiger Ledger-Index"], "span": 3}, {"type": "chips", "eyebrow": "Beobachtbarkeit &amp; Barrierefreiheit", "icon": "gauge", "title": "Logs, Fehler und Barrierefreiheit", "chips": ["Gemeinsamer Logger", "Globaler Exception-Filter", "ARIA-Labels", "Mobile Tab-Leiste", "3 Themes"], "span": 3}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Fazit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Die meisten Produktionsfehler stecken <strong>an den Schnittstellen</strong> — Partnerdaten, Proxys, kurze Texte. Heute teste ich jede Grenze, bevor ich ihr vertraue.", "Jeden Seiteneffekt <strong>idempotent</strong> zu machen, macht ein eventgesteuertes System sicher wiederholbar."], "next": ["Eine Staging-Umgebung, in der die Playwright-End-to-End-Tests vor jedem Deploy laufen.", "Eine Policy-Engine (Casbin) statt der statischen Rollenmatrix, dazu Backups und zentrale Logs."]}'></div>
+<!-- /wp:html -->

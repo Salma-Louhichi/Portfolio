@@ -1,0 +1,84 @@
+Talentyz — منصة متعددة المؤسسات لتطوير المواهب
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "منصة لتطوير المواهب بنيتها بالكامل في JeelQuest: يصمّم المديرون المهام، ويقدّم الموهوبون الإثباتات، ويقيّمها المراجعون بمساعدة تقييم مسبق بالذكاء الاصطناعي، ويتحوّل العمل المعتمد إلى نقاط خبرة ومستويات ودرجات كفاءة. تعمل المنصة في بيئة الإنتاج لدى المؤسسات الشريكة لـ JeelQuest.", "links": [{"kind": "live", "label": "talentyz.jeel.quest", "href": "https://talentyz.jeel.quest"}, {"kind": "private", "label": "كود خاص"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "9", "label": "خدمات NestJS مصغرة + بوابتان"}, {"value": "≈250", "label": "مسار HTTP"}, {"value": "41", "label": "مخطط Mongoose"}, {"value": "25", "label": "حدث Kafka مُنمَّط"}, {"value": "3", "label": "لغات منها العربية"}, {"value": "114", "label": "اختباراً آلياً"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/talentyz/1.webp", "alt": "مركز قيادة المالك — مؤشرات مساحة العمل، أولويات الأسبوع التي يقترحها مساعد الذكاء الاصطناعي Altair، وإجراءات سريعة"}, {"src": "/project-photos/talentyz/2.webp", "alt": "مركز قيادة العضو — سجل المهام، المستوى ونقاط الخبرة، التحديات والإنجازات الجارية، مع إشعار «تم كسب نقاط خبرة»"}, {"src": "/project-photos/talentyz/3.webp", "alt": "مكتبة المهام (عرض المدير) — التقدّم، المهام الشخصية، مرشحات الحالة والوسوم"}, {"src": "/project-photos/talentyz/4.webp", "alt": "تطوّري — المستوى ونقاط الخبرة، خريطة نشاط 90 يوماً، التوقعات، السلسلة والتحديات"}, {"src": "/project-photos/talentyz/5.webp", "alt": "قرارات المواهب — درجة الموهبة مع مجال الثقة، احتمال الترقية والبقاء، وتيرة التعلّم وأهم العوامل"}, {"src": "/project-photos/talentyz/6.webp", "alt": "مركز القيادة بالعربية، بتخطيط كامل من اليمين إلى اليسار مع مبدّل اللغة"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>البنية</b> ← <b>الخادم</b> ← <b>الواجهة</b> ← <b>الذكاء الاصطناعي</b> ← <b>الإنتاج</b>، كلها من إنجازي.", "items": [{"icon": "swords", "title": "تصميم المهام", "text": "أكثر من 20 نوعاً من الخطوات، ومضاعِفات نقاط حسب الصعوبة، ومسار تحقق مرتّب."}, {"icon": "shield-check", "title": "تحقق متعدد الطرق", "text": "يدوي أو آلي أو بمسح QR أو بتتبع الوقت أو بمراجعة ذكية — يُسند إلى المراجع الأقل انشغالاً."}, {"icon": "trophy", "title": "محرّك التقدّم", "text": "نقاط خبرة ومستويات وشارات وإثباتات كفاءة مباشرة — دون تكرار، فلا يُحتسب أي حدث مرتين."}, {"icon": "sparkles", "title": "المساعد الذكي Altair", "text": "يولّد Claude المهام، ويقيّم التسليمات مسبقاً من 100، ويعيد صياغة الملاحظات، مع بديل قائم على القواعد."}, {"icon": "building-2", "title": "حوكمة المساحات", "text": "هوية بصرية ونطاقات لكل مؤسسة، 7 أدوار، فرق، دعوات، سجل تدقيق ومزامنة مع الشركاء."}, {"icon": "line-chart", "title": "التحليلات", "text": "لوحات متابعة، قمع المهام، قرارات المواهب والجاهزية للتعاقب انطلاقاً من أحداث النشاط."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>خدمات NestJS مصغرة قائمة على الأحداث: بوابتان في المقدّمة، و<strong>Kafka</strong> بين الخدمات، وكل خدمة تملك بياناتها. أعد تشغيل طلب لترى كيف تتحوّل الموافقة إلى «+45 نقطة» على شاشة الموهوب.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "talentyz-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "stat", "eyebrow": "الاختبارات", "icon": "list-checks", "value": "114", "caption": "حالة اختبار Jest في 20 ملفاً", "chips": ["قواعد Altair", "التحقق عبر QR", "قواعد النقاط"], "span": 2}, {"type": "pipeline", "eyebrow": "CI / CD", "icon": "git-pull-request", "title": "GitHub Actions مع كل push وpull request", "steps": ["التنسيق", "Lint", "الأنواع", "البناء", "الاختبارات", "صور Docker", "النشر", "فحص الصحة"], "caption": "النشر في الإنتاج عبر SSH، مع سكربت للرجوع إلى الإصدار السابق.", "span": 4}, {"type": "checks", "eyebrow": "الأمان", "icon": "shield-check", "items": ["bcrypt + رموز JWT للوصول والتجديد", "حارس المؤسسة على كل طلب", "7 أدوار ومصفوفة صلاحيات واحدة", "تأكيد البريد وإعادة تعيين كلمة المرور"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up -d", "✓ web · 2 gateways · 9 services", "✓ kafka · zookeeper · redis · minio", "✓ libretranslate behind HTTPS proxy"], "span": 2}, {"type": "stat", "eyebrow": "تعدد اللغات", "icon": "radio", "value": "3", "caption": "لغات، والعربية من اليمين إلى اليسار منذ أول عرض", "chips": ["EN", "FR", "AR · RTL", "مفاتيح مُنمَّطة"], "span": 2}, {"type": "chips", "eyebrow": "سلامة البيانات", "icon": "key-round", "title": "إعادة التنفيذ بأمان", "chips": ["كتابة نقاط دون تكرار", "ترجمات دون تكرار", "ترحيلات بتشغيل تجريبي", "فهرس سجل فريد"], "span": 3}, {"type": "chips", "eyebrow": "المراقبة وسهولة الوصول", "icon": "gauge", "title": "السجلات والأخطاء وسهولة الوصول", "chips": ["مسجّل مشترك", "مرشّح استثناءات عام", "تسميات ARIA", "شريط تبويب للجوال", "3 سمات"], "span": 3}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["معظم أخطاء الإنتاج تختبئ <strong>عند نقاط الالتقاء</strong> — بيانات الشركاء، الوكلاء الوسيطة، النصوص القصيرة. صرت أختبر كل حدّ قبل أن أثق به.", "جعل كل أثر جانبي <strong>غير قابل للتكرار</strong> هو ما يجعل النظام القائم على الأحداث آمناً عند إعادة المحاولة."], "next": ["بيئة ما قبل الإنتاج تُشغَّل فيها اختبارات Playwright الشاملة قبل كل نشر.", "محرّك سياسات (Casbin) بدل مصفوفة الأدوار الثابتة، مع نسخ احتياطية وسجلات مركزية."]}'></div>
+<!-- /wp:html -->
