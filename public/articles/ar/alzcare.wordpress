@@ -1,0 +1,84 @@
+AlzCare — منصة لرعاية الزهايمر مع تعلّم آلي ومراقبة منزلية
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "منصة تنسّق بين المرضى والمرافقين والأطباء والمشرفين حول مريض واحد بالزهايمر. بدأت كمشروع السنة الرابعة في هندسة البرمجيات بـ ESPRIT؛ ثم توليتها وحدي فعززتها وأضفت نموذجاً قابلاً للتفسير لتقدير الخطر ومراقبة منزلية بحساسات ESP32 تنبّه الطبيب عند التجوال أو محاولة الخروج ليلاً.", "links": [{"kind": "github", "label": "عرض الكود", "href": "https://github.com/Salma-Louhichi/AlzCare"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "8", "label": "خدمات خلفية: 7 Spring Boot وواحدة FastAPI"}, {"value": "~98", "label": "نقطة REST"}, {"value": "~250", "label": "اختباراً آلياً (206 Java و44 Python)"}, {"value": "10", "label": "مهام GitHub Actions كلها ناجحة"}, {"value": "3", "label": "قواعد كشف في المنزل"}, {"value": "6", "label": "أخطاء إنتاج كشفتها اختبارات على قواعد بيانات حقيقية"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/alzcare/1.webp", "alt": "صفحة المريض — سجل الاستقلالية، تقدير الخطر المُفسَّر وتنبيهات المراقبة المنزلية"}, {"src": "/project-photos/alzcare/2.webp", "alt": "ربط حساسات الحركة ESP32 بغرف المريض، مع مفتاح جهاز يُعرض مرة واحدة"}, {"src": "/project-photos/alzcare/3.webp", "alt": "قائمة مرضى الطبيب، مع تسجيل مريض في خطوة واحدة"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>التقييم</b> ← <b>التنبؤ</b> ← <b>المراقبة في المنزل</b> ← <b>تنبيه فريق الرعاية</b>.", "items": [{"icon": "gauge", "title": "تقييمات الاستقلالية", "text": "النظافة والأدوية والحركة والتغذية يقيّمها الطبيب وتتحول إلى درجة من 1 إلى 10 تُتابَع عبر الزمن."}, {"icon": "sparkles", "title": "تقدير خطر مُفسَّر", "text": "احتمال التراجع في التقييم القادم، مع أهم 3 عوامل — انحدار لوجستي يمكن قراءته."}, {"icon": "radar", "title": "المراقبة في المنزل", "text": "حساسات حركة ESP32 — دون أي صور — تكشف التجوال والنشاط الليلي ومحاولات الخروج ليلاً."}, {"icon": "bell-ring", "title": "تنبيهات فريق الرعاية", "text": "كل نمط يُشعر الطبيب والمرافقين عبر RabbitMQ؛ ويؤكد الطبيب التنبيه أو يوقف حساساً مؤقتاً."}, {"icon": "key-round", "title": "ربط آمن للأجهزة", "text": "مفتاح 256 بت يُعرض مرة واحدة ويُخزَّن كبصمة فقط؛ ويربط الخادم كل جهاز بمريضه وغرفته."}, {"icon": "users", "title": "المستخدمون وفرق الرعاية", "text": "حسابات تُنشأ في التطبيق وفي Keycloak معاً، وإسناد الأطباء والمرافقين، وتسجيل تسليم المناوبات."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>خدمات مصغرة</strong> خلف بوابة Spring Cloud واحدة، مع Keycloak للهوية وقاعدة بيانات لكل خدمة. تمر التنبيهات عبر <strong>RabbitMQ</strong> حتى لا تعطّل خدمة بطيئة أي حساس، ونموذج التعلم الآلي خدمة <strong>FastAPI</strong> مستقلة. أعد تشغيل تنبيه لتتابع حركة عند الباب الأمامي في الثالثة فجراً حتى جرس الطبيب.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "alzcare"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "alzcare-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "الاختبارات", "icon": "list-checks", "value": "~250", "caption": "اختباراً آلياً، كلها ناجحة في CI", "parts": [{"label": "identity", "value": 141}, {"label": "ML", "value": 37}, {"label": "notification", "value": 34}, {"label": "event-ingestion", "value": 26}, {"label": "المحاكي", "value": 7}, {"label": "care-team", "value": 5}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "10 مهام GitHub Actions", "steps": ["7 خدمات · mvn verify", "تدريب واختبار النموذج", "بناء Docker", "اختبارات المحاكي", "ng build"], "caption": "مع كل push، باستخدام Testcontainers على PostgreSQL وMongoDB وRabbitMQ حقيقية.", "span": 3}, {"type": "checks", "eyebrow": "أمان متعدد الطبقات", "icon": "shield-check", "items": ["4 أدوار Keycloak يُتحقق منها في البوابة وفي Angular", "الطبيب لا يصل إلا إلى مرضاه", "مفتاح لكل جهاز بسلسلة أمان خاصة", "Client credentials بين الخدمات"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up", "✓ ~14 containers · multi-arch", "✓ internal ports on 127.0.0.1", "✓ credentials from .env"], "span": 2}, {"type": "chips", "eyebrow": "تعلّم آلي مسؤول", "icon": "sparkles", "title": "صريح بشأن حدوده", "chips": ["بيانات محاكاة موثّقة", "بطاقة النموذج", "غير مُصادق عليه سريرياً", "عوامل مقروءة"], "span": 2}, {"type": "chips", "eyebrow": "الموثوقية", "icon": "bell-ring", "title": "تنبيهات تصل مرة واحدة", "chips": ["تُرسل بعد الحفظ", "تُعاد كل دقيقة لمدة 24 ساعة", "دون تنبيهات مكررة", "طابور رسائل فاشلة في RabbitMQ"], "span": 3}, {"type": "chips", "eyebrow": "الأخطاء والترحيلات", "icon": "gauge", "title": "أخطاء نظيفة", "chips": ["Bean Validation", "400 / 403 / 409 / 422 بدل 500", "Flyway", "معرّفات الترابط"], "span": 3}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>الاختبار على قواعد بيانات ووسيط رسائل حقيقية</strong> يكشف ما تخفيه المحاكاة: لم تظهر 6 أخطاء إنتاج إلا مع Testcontainers.", "<strong>كثير من أخطاء الأنظمة الموزعة إعدادات</strong>: خدمة على شبكتي Docker سجّلت عنواناً لا تصل إليه البوابة."], "next": ["تشغيل برنامج ESP32 على عتاد حقيقي، وإضافة TLS وتدوير المفاتيح، وفتح لوحة المراقبة للمرافقين.", "Authorization Code + PKCE بدل password grant، واختبارات وحدات لـ Angular، وإشعارات فورية بدل الاستطلاع كل 30 ثانية."]}'></div>
+<!-- /wp:html -->

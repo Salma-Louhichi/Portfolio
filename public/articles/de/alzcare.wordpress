@@ -1,0 +1,84 @@
+AlzCare — Alzheimer-Pflege mit ML und Sensoren zu Hause
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Überblick</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Eine Plattform, die Patienten, Betreuende, Ärztinnen und Admins rund um einen Alzheimer-Patienten koordiniert. Entstanden als mein Ingenieursprojekt im 4. Jahr an der ESPRIT; danach habe ich sie allein übernommen, gehärtet und um ein erklärbares Risikomodell und ESP32-Heimüberwachung erweitert, die die Ärztin bei Umherwandern oder nächtlichem Verlassen der Wohnung warnt.", "links": [{"kind": "github", "label": "Code ansehen", "href": "https://github.com/Salma-Louhichi/AlzCare"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "8", "label": "Backend-Services: 7 Spring Boot, 1 FastAPI"}, {"value": "~98", "label": "REST-Endpunkte"}, {"value": "~250", "label": "automatisierte Tests (206 Java, 44 Python)"}, {"value": "10", "label": "GitHub-Actions-Jobs, alle grün"}, {"value": "3", "label": "Erkennungsregeln zu Hause"}, {"value": "6", "label": "Produktionsfehler durch Tests mit echten Datenbanken gefunden"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/alzcare/1.webp", "alt": "Patientenseite — Verlauf der Selbstständigkeit, erklärte ML-Risikoschätzung und Warnungen der Heimüberwachung"}, {"src": "/project-photos/alzcare/2.webp", "alt": "ESP32-Bewegungssensoren den Räumen eines Patienten zuordnen, mit einmalig angezeigtem Geräteschlüssel"}, {"src": "/project-photos/alzcare/3.webp", "alt": "Patientenliste der Ärztin, mit Anlage eines Patienten in einem Schritt"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Was ich gebaut habe</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>Bewerten</b> → <b>vorhersagen</b> → <b>zu Hause überwachen</b> → <b>das Pflegeteam warnen</b>.", "items": [{"icon": "gauge", "title": "Selbstständigkeitsbewertungen", "text": "Hygiene, Medikation, Mobilität und Ernährung, von der Ärztin bewertet und zu einem Wert von 1–10 im Zeitverlauf zusammengefasst."}, {"icon": "sparkles", "title": "Erklärte Risikoschätzung", "text": "Die Wahrscheinlichkeit einer Verschlechterung bei der nächsten Bewertung, mit den 3 wichtigsten Faktoren — eine lesbare logistische Regression."}, {"icon": "radar", "title": "Überwachung zu Hause", "text": "ESP32-Bewegungssensoren — nie Bilder — erkennen Umherwandern, nächtliche Aktivität und nächtliche Ausgangsversuche."}, {"icon": "bell-ring", "title": "Warnungen ans Pflegeteam", "text": "Jedes Muster benachrichtigt Ärztin und Betreuende über RabbitMQ; die Ärztin bestätigt es oder pausiert einen Sensor."}, {"icon": "key-round", "title": "Sichere Gerätekopplung", "text": "Ein 256-Bit-Schlüssel, einmal angezeigt und nur als Hash gespeichert; der Server bindet jedes Gerät an Patient und Raum."}, {"icon": "users", "title": "Benutzer und Pflegeteams", "text": "Konten gleichzeitig in der App und in Keycloak angelegt, Ärztinnen und Betreuende zugewiesen, Schichtübergaben erfasst."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architektur</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Microservices</strong> hinter einem Spring Cloud Gateway, mit Keycloak für die Identität und einer Datenbank pro Service. Warnungen laufen über <strong>RabbitMQ</strong>, damit ein langsamer Service nie einen Sensor blockiert, und das ML-Modell ist ein eigener <strong>FastAPI</strong>-Service. Spiele eine Warnung ab und verfolge eine Bewegung an der Haustür um 3 Uhr nachts bis zur Glocke der Ärztin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "alzcare"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Datenmodell</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "alzcare-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualität, Sicherheit & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "~250", "caption": "automatisierte Tests, alle grün in der CI", "parts": [{"label": "identity", "value": 141}, {"label": "ML", "value": 37}, {"label": "notification", "value": 34}, {"label": "event-ingestion", "value": 26}, {"label": "Simulator", "value": 7}, {"label": "care-team", "value": 5}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "10 GitHub-Actions-Jobs", "steps": ["7 Services · mvn verify", "ML-Training + Tests", "Docker-Build", "Simulator-Tests", "ng build"], "caption": "Bei jedem Push, mit Testcontainers auf echtem PostgreSQL, MongoDB und RabbitMQ.", "span": 3}, {"type": "checks", "eyebrow": "Sicherheit in Schichten", "icon": "shield-check", "items": ["4 Keycloak-Rollen, geprüft am Gateway und in Angular", "Ärztinnen sehen nur ihre eigenen Patienten", "Schlüssel pro Gerät mit eigener Sicherheitskette", "Client Credentials zwischen Services"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up", "✓ ~14 containers · multi-arch", "✓ internal ports on 127.0.0.1", "✓ credentials from .env"], "span": 2}, {"type": "chips", "eyebrow": "Verantwortungsvolles ML", "icon": "sparkles", "title": "Ehrlich über die Grenzen", "chips": ["Dokumentierte simulierte Daten", "Model Card", "Nicht klinisch validiert", "Lesbare Faktoren"], "span": 2}, {"type": "chips", "eyebrow": "Zuverlässigkeit", "icon": "bell-ring", "title": "Warnungen, die genau einmal ankommen", "chips": ["Nach dem Commit gesendet", "24 h lang jede Minute wiederholt", "Keine doppelten Warnungen", "RabbitMQ-Dead-Letter-Queue"], "span": 3}, {"type": "chips", "eyebrow": "Fehler &amp; Migrationen", "icon": "gauge", "title": "Saubere Fehler", "chips": ["Bean Validation", "400 / 403 / 409 / 422 statt 500", "Flyway", "Korrelations-IDs"], "span": 3}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Fazit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Tests gegen echte Datenbanken und einen echten Broker</strong> finden, was Mocks verbergen: 6 Produktionsfehler zeigten sich erst mit Testcontainers.", "<strong>Viele verteilte Fehler sind Konfiguration</strong>: Ein Service in zwei Docker-Netzen registrierte eine Adresse, die das Gateway nicht erreichte."], "next": ["Die ESP32-Firmware auf echter Hardware laufen lassen, TLS und Schlüsselrotation ergänzen und die Überwachung für Betreuende öffnen.", "Authorization Code + PKCE statt Password Grant, Angular-Unit-Tests und Push-Benachrichtigungen statt Polling alle 30 s."]}'></div>
+<!-- /wp:html -->

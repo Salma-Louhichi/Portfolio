@@ -1,0 +1,84 @@
+AlzCare — Alzheimer's care platform with ML and home monitoring
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "A platform that coordinates patients, caregivers, doctors and admins around one Alzheimer&#39;s patient. It started as my 4th-year engineering project at ESPRIT; I then took it over alone, hardened it, and added an explainable risk model and ESP32 home monitoring that alerts the doctor about wandering or night exits.", "links": [{"kind": "github", "label": "View code", "href": "https://github.com/Salma-Louhichi/AlzCare"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "8", "label": "backend services: 7 Spring Boot, 1 FastAPI"}, {"value": "~98", "label": "REST endpoints"}, {"value": "~250", "label": "automated tests (206 Java, 44 Python)"}, {"value": "10", "label": "GitHub Actions jobs, all green"}, {"value": "3", "label": "home-monitoring detection rules"}, {"value": "6", "label": "production bugs found by real-database tests"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/alzcare/1.webp", "alt": "Patient page — autonomy history, explained ML care-risk estimate and home-monitoring alerts"}, {"src": "/project-photos/alzcare/2.webp", "alt": "Pairing ESP32 motion sensors to a patient&#39;s rooms, with a one-time device key"}, {"src": "/project-photos/alzcare/3.webp", "alt": "Doctor&#39;s patient list, with patient creation in one step"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>Assess</b> → <b>predict</b> → <b>monitor at home</b> → <b>alert the care team</b>.", "items": [{"icon": "gauge", "title": "Autonomy assessments", "text": "Hygiene, medication, mobility and feeding rated by the doctor and turned into a 1–10 score tracked over time."}, {"icon": "sparkles", "title": "Explained risk estimate", "text": "The probability of a decline at the next assessment, with the 3 factors that weigh most — a readable logistic regression."}, {"icon": "radar", "title": "Home monitoring", "text": "ESP32 motion sensors — never images — detect wandering, night activity and night exit attempts."}, {"icon": "bell-ring", "title": "Care-team alerts", "text": "Each pattern notifies the active doctor and caregivers through RabbitMQ; the doctor acknowledges it or pauses a sensor."}, {"icon": "key-round", "title": "Secure device pairing", "text": "A 256-bit key shown once and stored only as a hash; the server binds each device to its patient and room."}, {"icon": "users", "title": "Users and care teams", "text": "Accounts created in the app and in Keycloak together, doctors and caregivers assigned, shift handovers recorded."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>Microservices</strong> behind one Spring Cloud Gateway, with Keycloak for identity and one database per service. Alerts go through <strong>RabbitMQ</strong>, so a slow service never blocks a sensor, and the ML model is a separate <strong>FastAPI</strong> service. Replay an alert to follow a 3 a.m. front-door motion all the way to the doctor's bell.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "alzcare"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "alzcare-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "~250", "caption": "automated tests, all green in CI", "parts": [{"label": "identity", "value": 141}, {"label": "ML", "value": 37}, {"label": "notification", "value": 34}, {"label": "event-ingestion", "value": 26}, {"label": "simulator", "value": 7}, {"label": "care-team", "value": 5}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "10 GitHub Actions jobs", "steps": ["7 services · mvn verify", "ML train + tests", "Docker build", "Simulator tests", "ng build"], "caption": "On every push, with Testcontainers on real PostgreSQL, MongoDB and RabbitMQ.", "span": 3}, {"type": "checks", "eyebrow": "Security in layers", "icon": "shield-check", "items": ["4 Keycloak roles, checked at the gateway and in Angular", "Doctors reach only their own patients", "Per-device keys on their own security chain", "Client credentials between services"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up", "✓ ~14 containers · multi-arch", "✓ internal ports on 127.0.0.1", "✓ credentials from .env"], "span": 2}, {"type": "chips", "eyebrow": "Responsible ML", "icon": "sparkles", "title": "Honest about its limits", "chips": ["Documented synthetic data", "Model card", "Not clinically validated", "Readable factors"], "span": 2}, {"type": "chips", "eyebrow": "Reliability", "icon": "bell-ring", "title": "Alerts that arrive once", "chips": ["Sent after the commit", "Retried every minute for 24 h", "No duplicate alerts", "RabbitMQ dead-letter queue"], "span": 3}, {"type": "chips", "eyebrow": "Errors &amp; migrations", "icon": "gauge", "title": "Clean failures", "chips": ["Bean Validation", "400 / 403 / 409 / 422, not 500", "Flyway", "Correlation IDs"], "span": 3}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Tests against real databases and a real broker</strong> find what mocks hide: 6 production bugs surfaced only with Testcontainers.", "<strong>Many distributed bugs are configuration</strong>: a service on two Docker networks registered an address the gateway could not reach."], "next": ["Run the ESP32 firmware on real hardware, add TLS and device-key rotation, and open the monitoring panel to caregivers.", "Authorization Code + PKCE instead of the password grant, Angular unit tests, and push notifications instead of 30 s polling."]}'></div>
+<!-- /wp:html -->
