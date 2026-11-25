@@ -1,0 +1,84 @@
+Mon Constat Digital — accident reports and claims for Tunisian drivers and insurers
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "In Tunisia, drivers still fill in a paper accident report after a crash, then chase their insurance claim by phone. Mon Constat Digital replaces both: two drivers fill in, sign and cryptographically seal the report on their phones, and the insurer&#39;s agent handles the claim in real time, with messaging, expert appointments and AI estimates. An academic project at ESPRIT.", "links": [{"kind": "github", "label": "View code", "href": "https://github.com/Salma-Louhichi/MonConstatDigital"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "102", "label": "REST routes across 5 modules"}, {"value": "21", "label": "Prisma models, 20 migrations"}, {"value": "467", "label": "automated tests, green in CI"}, {"value": "9", "label": "claim statuses in a shared state machine"}, {"value": "3", "label": "languages incl. Arabic right-to-left"}, {"value": "0", "label": "API keys needed: the AI falls back to rules"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/mon-constat-digital/1.webp", "alt": "Agent workspace — claims to handle, ranked by priority, with AI risk and compensation estimates"}, {"src": "/project-photos/mon-constat-digital/2.webp", "alt": "Admin queue for AI identity checks — face match score, document reading and a one-click decision"}, {"src": "/project-photos/mon-constat-digital/3.webp", "alt": "One claim end to end — sealed report, live timeline, AI estimate, expert appointment and chat with the driver"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>Seal</b> the report → <b>track</b> the claim → <b>decide</b> with AI help — even offline.", "items": [{"icon": "file-check", "title": "Tamper-proof report", "text": "Both drivers tick the 17 official circumstances and sign; an ECDSA P-256 seal breaks if anything changes later."}, {"icon": "qr-code", "title": "Offline verifier", "text": "Anyone scans the QR code or drops the PDF into a standalone PWA that checks the signature in the browser."}, {"icon": "route", "title": "Live claim tracking", "text": "9 statuses in a state machine shared by Dart and JavaScript; Socket.io keeps driver and agent in step."}, {"icon": "sparkles", "title": "AI help for agents", "text": "An in-house model estimates rejection risk (AUC 0.83), a TND range (±326 TND) and days left, measured on synthetic data; LLMs write summaries, with a rules fallback."}, {"icon": "scan-face", "title": "AI identity check", "text": "Face match, liveness, MRZ and Arabic names read inside the API; unclear cases go to an admin queue."}, {"icon": "wifi-off", "title": "Offline-first", "text": "drift (SQLite, also on the web) queues writes; idempotency keys stop a retry from applying twice."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A <strong>modular monolith</strong>: one Express API mounts 5 feature modules on one PostgreSQL database, and the Flutter app mirrors the same modules. Face recognition and OCR run in-process, so no photo leaves the server. Replay a request to follow a document request from the agent's tap to the driver's phone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "467", "caption": "automated tests, all green in CI", "parts": [{"label": "Flutter", "value": 238}, {"label": "API (real PostgreSQL)", "value": 229}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "GitHub Actions on every push", "steps": ["flutter analyze · 0 issues", "flutter test", "API tests on Postgres 16"], "caption": "The API suite runs against a real PostgreSQL service, not mocks.", "span": 3}, {"type": "checks", "eyebrow": "Security", "icon": "shield-check", "items": ["15-min JWT + refresh tokens", "Sign-in history, new-device alerts", "Biometric sign-in with device keys", "Insurer isolation (companyScope)"], "span": 2}, {"type": "checks", "eyebrow": "Privacy · law 2004-63", "icon": "lock", "items": ["Dated consent for face analysis", "Face photos deleted after the decision", "No face descriptor stored", "Data export and account deletion"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up --build", "✓ postgres:16 · api :3000", "✓ migrations + demo accounts", "✓ whatsapp gateway (optional profile)"], "span": 2}, {"type": "chips", "eyebrow": "API contract &amp; i18n", "icon": "file-check", "title": "Documented and translated", "chips": ["OpenAPI / Swagger", "Route-existence test", "Français", "English", "العربية · RTL", "1,173 keys each", "Dark mode tokens"], "span": 6}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["A <strong>state machine shared by client and server</strong> (the same 9 statuses in Dart and JavaScript) removes the bugs where the UI offers an action the API rejects.", "Designing AI features with a <strong>no-AI fallback</strong> made the app demo-able anywhere and much easier to test."], "next": ["Train and evaluate the claims model on real, anonymised insurer data and publish its real accuracy; today it only learns from synthetic cases.", "Deploy a public demo with monitoring, structured logs and error tracking."]}'></div>
+<!-- /wp:html -->

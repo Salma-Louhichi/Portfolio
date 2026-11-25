@@ -1,0 +1,84 @@
+Mon Constat Digital — محضر حوادث رقمي وملفات تأمين للسائقين وشركات التأمين في تونس
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "في تونس، ما زال السائقون يملؤون محضر حادث ورقياً بعد الاصطدام، ثم يتابعون ملف التأمين بالهاتف. يعوّض Mon Constat Digital الأمرين: يملأ السائقان المحضر على هاتفيهما ويوقّعانه ويختمانه تشفيرياً، ثم يعالج وكيل شركة التأمين الملف في الوقت الفعلي، مع الرسائل ومواعيد الخبرة وتقديرات الذكاء الاصطناعي. مشروع أكاديمي في ESPRIT.", "links": [{"kind": "github", "label": "عرض الكود", "href": "https://github.com/Salma-Louhichi/MonConstatDigital"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "102", "label": "مسار REST عبر 5 وحدات"}, {"value": "21", "label": "نموذج Prisma و20 ترحيلاً"}, {"value": "467", "label": "اختباراً آلياً ناجحاً في CI"}, {"value": "9", "label": "حالات في آلة حالات مشتركة"}, {"value": "3", "label": "لغات منها العربية من اليمين إلى اليسار"}, {"value": "0", "label": "مفتاح API مطلوب: يعود الذكاء الاصطناعي إلى القواعد"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/mon-constat-digital/1.webp", "alt": "مساحة عمل الوكيلة — الملفات المطلوب معالجتها مرتبة حسب الأولوية، مع تقديرات الذكاء الاصطناعي للخطر والتعويض"}, {"src": "/project-photos/mon-constat-digital/2.webp", "alt": "طابور المشرف للتحقق من الهوية بالذكاء الاصطناعي — نسبة تطابق الوجه وقراءة الوثيقة وقرار بنقرة واحدة"}, {"src": "/project-photos/mon-constat-digital/3.webp", "alt": "ملف من البداية إلى النهاية — محضر مختوم، سجل زمني مباشر، تقدير ذكي، موعد خبرة ومحادثة مع السائق"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>ختم</b> المحضر ← <b>متابعة</b> الملف ← <b>القرار</b> بمساعدة الذكاء الاصطناعي — حتى دون اتصال.", "items": [{"icon": "file-check", "title": "محضر غير قابل للتزوير", "text": "يختار السائقان من الظروف الرسمية السبعة عشر ويوقّعان؛ وختم ECDSA P-256 ينكسر إذا تغيّر أي شيء لاحقاً."}, {"icon": "qr-code", "title": "تحقق دون اتصال", "text": "يمسح أي شخص رمز QR أو يُسقط ملف PDF في تطبيق ويب مستقل يتحقق من التوقيع داخل المتصفح."}, {"icon": "route", "title": "متابعة مباشرة", "text": "9 حالات في آلة حالات مشتركة بين Dart وJavaScript؛ وSocket.io يبقي السائق والوكيل على الحالة نفسها."}, {"icon": "sparkles", "title": "مساعدة ذكية للوكلاء", "text": "نموذج مدرّب داخلياً يقدّر خطر الرفض (AUC 0.83) ونطاقاً بالدينار (±326 دينار) والأيام المتبقية، مقيسة على بيانات اصطناعية؛ والنماذج اللغوية تكتب الملخصات، مع رجوع إلى القواعد."}, {"icon": "scan-face", "title": "تحقق من الهوية بالذكاء الاصطناعي", "text": "مطابقة الوجه والحيوية وقراءة MRZ والأسماء العربية داخل الواجهة البرمجية؛ والحالات غير الواضحة تذهب إلى المشرف."}, {"icon": "wifi-off", "title": "العمل دون اتصال أولاً", "text": "drift (SQLite، وعلى الويب أيضاً) يضع الكتابات في طابور؛ ومفاتيح عدم التكرار تمنع تطبيق إعادة المحاولة مرتين."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>بنية أحادية معيارية</strong>: واجهة Express واحدة تركّب 5 وحدات على قاعدة PostgreSQL واحدة، ويعكس تطبيق Flutter الوحدات نفسها. يعمل التعرف على الوجه وOCR داخل عملية الواجهة، فلا تغادر أي صورة الخادم. أعد تشغيل طلب لتتابع طلب مستند من نقرة الوكيلة حتى هاتف السائق.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "الاختبارات", "icon": "list-checks", "value": "467", "caption": "اختباراً آلياً، كلها ناجحة في CI", "parts": [{"label": "Flutter", "value": 238}, {"label": "API (PostgreSQL حقيقي)", "value": 229}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "GitHub Actions مع كل دفع", "steps": ["flutter analyze · 0 مشكلة", "flutter test", "اختبارات API على Postgres 16"], "caption": "تعمل اختبارات الواجهة البرمجية على خدمة PostgreSQL حقيقية لا على محاكاة.", "span": 3}, {"type": "checks", "eyebrow": "الأمان", "icon": "shield-check", "items": ["JWT لمدة 15 دقيقة + رموز تحديث", "سجل الدخول وتنبيه الجهاز الجديد", "دخول بيومتري بمفاتيح الأجهزة", "عزل حسب شركة التأمين (companyScope)"], "span": 2}, {"type": "checks", "eyebrow": "الخصوصية · القانون 2004-63", "icon": "lock", "items": ["موافقة مؤرخة على تحليل الوجه", "حذف صور الوجه بعد القرار", "لا تُخزَّن أي بصمة للوجه", "تصدير البيانات وحذف الحساب"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up --build", "✓ postgres:16 · api :3000", "✓ migrations + demo accounts", "✓ whatsapp gateway (optional profile)"], "span": 2}, {"type": "chips", "eyebrow": "عقد الواجهة والترجمة", "icon": "file-check", "title": "موثقة ومترجمة", "chips": ["OpenAPI / Swagger", "اختبار وجود المسارات", "Français", "English", "العربية · RTL", "1173 مفتاحاً لكل لغة", "رموز الوضع الداكن"], "span": 6}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>آلة حالات مشتركة بين العميل والخادم</strong> (الحالات التسع نفسها في Dart وJavaScript) تلغي الأخطاء التي تعرض فيها الواجهة إجراءً ترفضه الواجهة البرمجية.", "تصميم ميزات الذكاء الاصطناعي مع <strong>بديل دون ذكاء اصطناعي</strong> جعل التطبيق قابلاً للعرض في أي مكان وأسهل كثيراً في الاختبار."], "next": ["تدريب النموذج وتقييمه على بيانات تأمين حقيقية مجهولة الهوية ونشر دقته الفعلية؛ فهو اليوم يتعلم من حالات اصطناعية فقط.", "نشر عرض عام مع مراقبة وسجلات منظمة وتتبع للأخطاء."]}'></div>
+<!-- /wp:html -->

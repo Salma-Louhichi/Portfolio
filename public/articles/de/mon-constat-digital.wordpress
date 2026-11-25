@@ -1,0 +1,84 @@
+Mon Constat Digital — digitaler Unfallbericht und Schadensfälle für tunesische Fahrer und Versicherer
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Überblick</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "In Tunesien füllen Fahrer nach einem Unfall noch einen Unfallbericht auf Papier aus und verfolgen ihren Schadensfall dann per Telefon. Mon Constat Digital ersetzt beides: Zwei Fahrer füllen den Bericht auf ihren Handys aus, unterschreiben und versiegeln ihn kryptografisch, und der Agent der Versicherung bearbeitet den Fall in Echtzeit, mit Nachrichten, Gutachterterminen und KI-Schätzungen. Ein Studienprojekt an der ESPRIT.", "links": [{"kind": "github", "label": "Code ansehen", "href": "https://github.com/Salma-Louhichi/MonConstatDigital"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "102", "label": "REST-Routen in 5 Modulen"}, {"value": "21", "label": "Prisma-Modelle, 20 Migrationen"}, {"value": "467", "label": "automatisierte Tests, grün in der CI"}, {"value": "9", "label": "Status in einer gemeinsamen Zustandsmaschine"}, {"value": "3", "label": "Sprachen inkl. Arabisch (RTL)"}, {"value": "0", "label": "API-Schlüssel nötig: Die KI fällt auf Regeln zurück"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/mon-constat-digital/1.webp", "alt": "Arbeitsbereich der Agentin — zu bearbeitende Fälle nach Priorität, mit KI-Schätzungen zu Risiko und Entschädigung"}, {"src": "/project-photos/mon-constat-digital/2.webp", "alt": "Admin-Warteschlange der KI-Identitätsprüfungen — Gesichtsabgleich, Dokumentauslesung und Entscheidung mit einem Klick"}, {"src": "/project-photos/mon-constat-digital/3.webp", "alt": "Ein Fall von Anfang bis Ende — versiegelter Bericht, Live-Zeitleiste, KI-Schätzung, Gutachtertermin und Chat mit dem Fahrer"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Was ich gebaut habe</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Bericht <b>versiegeln</b> → Fall <b>verfolgen</b> → mit KI-Hilfe <b>entscheiden</b> — auch offline.", "items": [{"icon": "file-check", "title": "Fälschungssicherer Bericht", "text": "Beide Fahrer kreuzen die 17 offiziellen Umstände an und unterschreiben; ein ECDSA-P-256-Siegel bricht bei jeder späteren Änderung."}, {"icon": "qr-code", "title": "Offline-Prüfung", "text": "Jeder scannt den QR-Code oder legt das PDF in eine eigenständige PWA, die die Signatur im Browser prüft."}, {"icon": "route", "title": "Live-Verfolgung", "text": "9 Status in einer Zustandsmaschine, die Dart und JavaScript teilen; Socket.io hält Fahrer und Agent synchron."}, {"icon": "sparkles", "title": "KI-Hilfe für Agenten", "text": "Ein selbst trainiertes Modell schätzt Ablehnungsrisiko (AUC 0,83), eine TND-Spanne (±326 TND) und verbleibende Tage, gemessen an synthetischen Daten; LLMs schreiben Zusammenfassungen, mit Regel-Fallback."}, {"icon": "scan-face", "title": "KI-Identitätsprüfung", "text": "Gesichtsabgleich, Lebendigkeit, MRZ und arabische Namen werden in der API gelesen; unklare Fälle gehen an einen Admin."}, {"icon": "wifi-off", "title": "Offline-first", "text": "drift (SQLite, auch im Web) stellt Schreibvorgänge in eine Warteschlange; Idempotenzschlüssel verhindern doppelte Ausführung."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architektur</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ein <strong>modularer Monolith</strong>: Eine Express-API bindet 5 Module an eine PostgreSQL-Datenbank, und die Flutter-App spiegelt dieselben Module. Gesichtserkennung und OCR laufen im API-Prozess, kein Foto verlässt den Server. Spielen Sie eine Anfrage ab, um eine Dokumentanforderung vom Tippen der Agentin bis zum Handy des Fahrers zu verfolgen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Datenmodell</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualität, Sicherheit & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "467", "caption": "automatisierte Tests, alle grün in der CI", "parts": [{"label": "Flutter", "value": 238}, {"label": "API (echtes PostgreSQL)", "value": 229}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "GitHub Actions bei jedem Push", "steps": ["flutter analyze · 0 Probleme", "flutter test", "API-Tests auf Postgres 16"], "caption": "Die API-Tests laufen gegen einen echten PostgreSQL-Dienst, nicht gegen Mocks.", "span": 3}, {"type": "checks", "eyebrow": "Sicherheit", "icon": "shield-check", "items": ["15-Min-JWT + Refresh-Tokens", "Anmeldeverlauf, Warnung bei neuem Gerät", "Biometrische Anmeldung mit Geräteschlüsseln", "Trennung nach Versicherer (companyScope)"], "span": 2}, {"type": "checks", "eyebrow": "Datenschutz · Gesetz 2004-63", "icon": "lock", "items": ["Datierte Einwilligung zur Gesichtsanalyse", "Gesichtsfotos nach der Entscheidung gelöscht", "Kein Gesichtsmerkmal gespeichert", "Datenexport und Kontolöschung"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up --build", "✓ postgres:16 · api :3000", "✓ migrations + demo accounts", "✓ whatsapp gateway (optional profile)"], "span": 2}, {"type": "chips", "eyebrow": "API-Vertrag &amp; i18n", "icon": "file-check", "title": "Dokumentiert und übersetzt", "chips": ["OpenAPI / Swagger", "Test: jede Route existiert", "Français", "English", "العربية · RTL", "je 1.173 Schlüssel", "Dark-Mode-Tokens"], "span": 6}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Fazit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Eine <strong>von Client und Server geteilte Zustandsmaschine</strong> (dieselben 9 Status in Dart und JavaScript) beseitigt die Fehler, bei denen die Oberfläche eine Aktion anbietet, die die API ablehnt.", "KI-Funktionen mit einem <strong>Fallback ohne KI</strong> zu entwerfen, machte die App überall vorführbar und viel leichter testbar."], "next": ["Das Modell mit echten, anonymisierten Versicherungsdaten trainieren und bewerten und seine echte Genauigkeit veröffentlichen; heute lernt es nur aus synthetischen Fällen.", "Eine öffentliche Demo mit Monitoring, strukturierten Logs und Fehlerverfolgung bereitstellen."]}'></div>
+<!-- /wp:html -->

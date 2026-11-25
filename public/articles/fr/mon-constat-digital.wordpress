@@ -1,0 +1,84 @@
+Mon Constat Digital — constat amiable et sinistres numériques pour conducteurs et assureurs tunisiens
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Aperçu</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "En Tunisie, après un accident, les conducteurs remplissent encore un constat amiable papier, puis suivent leur sinistre par téléphone. Mon Constat Digital remplace les deux : deux conducteurs remplissent, signent et scellent cryptographiquement le constat sur leur téléphone, et l&#39;agent de l&#39;assureur traite le sinistre en temps réel, avec messagerie, rendez-vous d&#39;expertise et estimations par IA. Un projet académique à ESPRIT.", "links": [{"kind": "github", "label": "Voir le code", "href": "https://github.com/Salma-Louhichi/MonConstatDigital"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "102", "label": "routes REST sur 5 modules"}, {"value": "21", "label": "modèles Prisma, 20 migrations"}, {"value": "467", "label": "tests automatisés, au vert en CI"}, {"value": "9", "label": "statuts dans une machine à états partagée"}, {"value": "3", "label": "langues dont l&#39;arabe de droite à gauche"}, {"value": "0", "label": "clé d&#39;API nécessaire : l&#39;IA se replie sur des règles"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/mon-constat-digital/1.webp", "alt": "Espace agent — les sinistres à traiter, classés par priorité, avec les estimations IA du risque et de l&#39;indemnisation"}, {"src": "/project-photos/mon-constat-digital/2.webp", "alt": "File admin des vérifications d&#39;identité par IA — score de correspondance du visage, lecture du document et décision en un clic"}, {"src": "/project-photos/mon-constat-digital/3.webp", "alt": "Un sinistre de bout en bout — constat scellé, chronologie en direct, estimation IA, rendez-vous d&#39;expertise et messagerie avec le conducteur"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Ce que j'ai construit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "<b>Sceller</b> le constat → <b>suivre</b> le sinistre → <b>décider</b> avec l&#39;aide de l&#39;IA — même hors ligne.", "items": [{"icon": "file-check", "title": "Constat infalsifiable", "text": "Les deux conducteurs cochent les 17 circonstances officielles et signent ; un sceau ECDSA P-256 casse si quoi que ce soit change ensuite."}, {"icon": "qr-code", "title": "Vérification hors ligne", "text": "N&#39;importe qui scanne le QR code ou dépose le PDF dans une PWA autonome qui vérifie la signature dans le navigateur."}, {"icon": "route", "title": "Suivi en direct", "text": "9 statuts dans une machine à états partagée entre Dart et JavaScript ; Socket.io synchronise conducteur et agent."}, {"icon": "sparkles", "title": "Aide IA aux agents", "text": "Un modèle entraîné en interne estime le risque de rejet (AUC 0,83), une fourchette en TND (±326 TND) et les jours restants, mesurés sur données synthétiques ; les LLM rédigent les résumés, avec repli sur des règles."}, {"icon": "scan-face", "title": "Vérification d&#39;identité par IA", "text": "Correspondance du visage, vivacité, MRZ et noms arabes lus dans l&#39;API ; les cas incertains vont dans une file admin."}, {"icon": "wifi-off", "title": "Hors ligne d&#39;abord", "text": "drift (SQLite, aussi sur le web) met les écritures en file ; les clés d&#39;idempotence empêchent qu&#39;une relance s&#39;applique deux fois."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Un <strong>monolithe modulaire</strong> : une API Express monte 5 modules sur une seule base PostgreSQL, et l'application Flutter reprend les mêmes modules. La reconnaissance faciale et l'OCR tournent dans le processus de l'API, donc aucune photo ne quitte le serveur. Rejouez une requête pour suivre une demande de document, du geste de l'agent jusqu'au téléphone du conducteur.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Modèle de données</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "mon-constat-digital-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualité, sécurité & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "467", "caption": "tests automatisés, tous au vert en CI", "parts": [{"label": "Flutter", "value": 238}, {"label": "API (vrai PostgreSQL)", "value": 229}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "GitHub Actions à chaque push", "steps": ["flutter analyze · 0 problème", "flutter test", "Tests API sur Postgres 16"], "caption": "Les tests de l&#39;API tournent sur un vrai service PostgreSQL, pas sur des mocks.", "span": 3}, {"type": "checks", "eyebrow": "Sécurité", "icon": "shield-check", "items": ["JWT de 15 min + jetons de rafraîchissement", "Historique de connexion, alerte nouvel appareil", "Connexion biométrique par clés d&#39;appareil", "Isolation par assureur (companyScope)"], "span": 2}, {"type": "checks", "eyebrow": "Vie privée · loi 2004-63", "icon": "lock", "items": ["Consentement daté pour l&#39;analyse du visage", "Photos du visage supprimées après la décision", "Aucune empreinte faciale stockée", "Export des données et suppression du compte"], "span": 2}, {"type": "terminal", "eyebrow": "Docker", "icon": "terminal", "lines": ["$ docker compose up --build", "✓ postgres:16 · api :3000", "✓ migrations + demo accounts", "✓ whatsapp gateway (optional profile)"], "span": 2}, {"type": "chips", "eyebrow": "Contrat d&#39;API &amp; i18n", "icon": "file-check", "title": "Documentée et traduite", "chips": ["OpenAPI / Swagger", "Test d&#39;existence des routes", "Français", "English", "العربية · RTL", "1 173 clés chacune", "Jetons de mode sombre"], "span": 6}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>À retenir</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Une <strong>machine à états partagée par le client et le serveur</strong> (les mêmes 9 statuts en Dart et en JavaScript) supprime les bugs où l&#39;interface propose une action que l&#39;API refuse.", "Concevoir les fonctions d&#39;IA avec un <strong>repli sans IA</strong> a rendu l&#39;application démontrable partout et bien plus facile à tester."], "next": ["Entraîner et évaluer le modèle sur de vraies données d&#39;assureur anonymisées et publier sa précision réelle ; aujourd&#39;hui, il n&#39;apprend que sur des cas synthétiques.", "Déployer une démo publique avec supervision, journaux structurés et suivi des erreurs."]}'></div>
+<!-- /wp:html -->
