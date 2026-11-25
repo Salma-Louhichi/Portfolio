@@ -1,0 +1,84 @@
+PatchProof — وكلاء ذكاء اصطناعي يثبتون الثغرات ويصلحونها
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "تُغرق أدوات التحليل الثابت فرق Python بتنبيهات أمنية معظمها إيجابيات كاذبة. يمرّر PatchProof كل تنبيه على وكيلين ذكيين داخل بيئة Docker معزولة دون شبكة: المهاجم يكتب اختبار pytest يستغل الثغرة، والمدافع يقترح تعديلاً صغيراً، والكود — لا النموذج — يقبل الإصلاح فقط إذا حُجب الاستغلال ونجحت الاختبارات الموجودة واختفى التنبيه. مشروع أكاديمي في ESPRIT تحوّل إلى منتج: واجهة جديدة وثلاث لغات وتحصين للإنتاج.", "links": [{"kind": "github", "label": "عرض الكود", "href": "https://github.com/Salma-Louhichi/PatchProof"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "17 ث", "label": "بكلفة 0.08 دولار لإثبات حقن SQL الحقيقي في تطبيق العرض"}, {"value": "4 / 6", "label": "تنبيهات أُثبتت حقيقتها، و2 استُبعدا كإيجابيات كاذبة"}, {"value": "91", "label": "اختباراً للخلفية (pytest)"}, {"value": "34", "label": "نقطة API (33 REST + 1 WebSocket)"}, {"value": "3", "label": "لغات منها العربية من اليمين إلى اليسار"}, {"value": "3", "label": "شروط يجب أن يجتازها الإصلاح، يحكم فيها الكود"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/patchproof/1.webp", "alt": "تحليل مباشر — وكيلان ذكيان يثبتان كل تنبيه ويصلحانه، مع بث كل استدعاء أداة من البيئة المعزولة"}, {"src": "/project-photos/patchproof/2.webp", "alt": "استيراد مستودع Flask أو FastAPI من GitHub أو ملف ZIP؛ يُتحقق من الإطار والحجم والاختبارات عند الرفع"}, {"src": "/project-photos/patchproof/3.webp", "alt": "المراجعة البشرية — الإصلاحات التي لم يتمكن الوكلاء من التحقق منها، مع اختبار الإثبات والتعديل والشرط الذي فشل"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "الفحص ← <b>الإثبات</b> (المهاجم) ← <b>الإصلاح</b> (المدافع) ← <b>التحقق</b> (3 شروط) ← <b>التسليم</b>.", "items": [{"icon": "file-archive", "title": "استيراد المشاريع", "text": "من GitHub أو ZIP، مع اكتشاف Flask / FastAPI وحجب zip-slip والروابط الرمزية، ورفض المشاريع الأكبر من 5000 سطر بخطأ مُنمَّط."}, {"icon": "key-round", "title": "الحسابات والأدوار", "text": "bcrypt وJWT لمدة 12 ساعة، و3 أدوار هرمية، ورمز GitHub مشفّر بـ Fernet، وحدود يعدّلها المشرف."}, {"icon": "bot", "title": "فرز بالإثبات", "text": "يكتب المهاجم اختبار إثبات ويشغّله في البيئة المعزولة؛ وبعد 3 محاولات فاشلة يُعدّ التنبيه إيجابياً كاذباً مع تبرير مكتوب."}, {"icon": "shield-check", "title": "إصلاحات مُتحقَّق منها", "text": "لا يُقبل التعديل إلا إذا فشل الإثبات الآن ونجحت الاختبارات القديمة واختفى التنبيه؛ وإلا يقرر إنسان."}, {"icon": "radio", "title": "وحدة تحكم مباشرة للوكلاء", "text": "كل استدعاء للنموذج أو لأداة يُبث عبر WebSocket في أقل من ثانية، مع إعادة تحميل السجل وإعادة الاتصال تلقائياً."}, {"icon": "languages", "title": "واجهة المنتج بثلاث لغات", "text": "صفحة رئيسية، وتسجيل دخول بشاشة مقسومة، وسمة فاتحة / داكنة؛ الإنجليزية والفرنسية والعربية RTL بمفاتيح مُنمَّطة."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p><strong>بنية أحادية معيارية مع عامل غير متزامن</strong>: الواجهة البرمجية تضع التحليلات في طابور Redis فقط، وعامل يقود الوكيلين، ولا يعمل الكود المحلَّل إلا داخل حاوية Docker مؤقتة ودون شبكة. أعد تشغيل تحليل لتتابع تنبيهاً من الاكتشاف حتى الإصلاح المُتحقَّق منه.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "الاختبارات", "icon": "list-checks", "value": "91", "caption": "اختباراً pytest للخلفية، مع بدائل للبيئة المعزولة وللنموذج", "parts": [{"label": "النواة", "value": 50}, {"label": "الاكتشاف", "value": 11}, {"label": "الحسابات", "value": 9}, {"label": "البيئة المعزولة", "value": 7}, {"label": "التنسيق", "value": 5}, {"label": "أخرى", "value": 9}], "span": 3}, {"type": "terminal", "eyebrow": "البيئة المعزولة", "icon": "terminal", "lines": ["$ docker run patchproof-sandbox", "✓ network detached before project code", "✓ 2 GB RAM · 120 s / command · 256 PIDs", "✓ non-root · cap_drop=ALL · read-only fs"], "span": 3}, {"type": "checks", "eyebrow": "ضوابط النموذج اللغوي", "icon": "bot", "items": ["إخفاء الأسرار قبل كل استدعاء", "كل جواب يُتحقق منه بمخطط Pydantic", "مهلة 60 ثانية · 3 إعادات", "ميزانية 400 ألف رمز لكل تحليل"], "span": 2}, {"type": "checks", "eyebrow": "المصادقة", "icon": "shield-check", "items": ["bcrypt · JWT HS256 (12 ساعة)", "3 أدوار + التحقق من الملكية", "رمز GitHub مشفّر (Fernet)", "رفض الأسرار الضعيفة في الإنتاج"], "span": 2}, {"type": "chips", "eyebrow": "جودة الكود وإمكانية الوصول", "icon": "git-pull-request", "title": "يُفحص قبل كل بناء", "chips": ["ruff", "ESLint", "TypeScript صارم", "مفاتيح ترجمة مُنمَّطة", "إطار تركيز ظاهر", "تسميات aria", "حركة مخففة"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["لا يفيد النموذج اللغوي في مسار أمني إلا إذا وُضع <strong>شيء حتمي</strong> بين مخرجاته والكود: هنا ثلاثة شروط اختبار وبصمة لمجلد الاختبارات.", "التصميم <strong>للكتابة من اليمين إلى اليسار منذ البداية</strong> قليل الكلفة مع خصائص CSS المنطقية؛ أما إضافته لاحقاً إلى أنماط left / right فيعني إعادة كتابة معظمها."], "next": ["إضافة مسار GitHub Actions (pytest وruff وlint والبناء) وترحيلات Alembic بدل create_all.", "قياس 5 تشغيلات كاملة على تطبيق العرض (الدقة ونسبة الإصلاح والكلفة والمدة) وجعل الوكلاء يجيبون بلغة المستخدم."]}'></div>
+<!-- /wp:html -->

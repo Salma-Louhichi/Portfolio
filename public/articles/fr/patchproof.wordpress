@@ -1,0 +1,84 @@
+PatchProof — des agents LLM qui prouvent et corrigent les failles
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Aperçu</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Les outils d&#39;analyse statique inondent les équipes Python d&#39;alertes de sécurité, pour la plupart des faux positifs. PatchProof fait passer chaque alerte par deux agents LLM dans un bac à sable Docker sans réseau : l&#39;Attaquant écrit un test pytest qui exploite la faille, le Défenseur propose un diff minimal, et c&#39;est le code, pas le modèle, qui accepte le correctif seulement si l&#39;exploit est bloqué, que les tests existants passent et que l&#39;alerte a disparu. Un projet académique à ESPRIT, transformé en produit : nouvelle interface, trois langues et durcissement pour la production.", "links": [{"kind": "github", "label": "Voir le code", "href": "https://github.com/Salma-Louhichi/PatchProof"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "17 s", "label": "et 0,08 $ pour prouver la vraie injection SQL de la démo"}, {"value": "4 / 6", "label": "alertes de la démo prouvées, 2 écartées comme faux positifs"}, {"value": "91", "label": "tests backend (pytest)"}, {"value": "34", "label": "endpoints d&#39;API (33 REST + 1 WebSocket)"}, {"value": "3", "label": "langues dont l&#39;arabe de droite à gauche"}, {"value": "3", "label": "conditions qu&#39;un correctif doit remplir, vérifiées par le code"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/patchproof/1.webp", "alt": "Analyse en direct — deux agents IA prouvent et corrigent chaque alerte, chaque appel d&#39;outil diffusé depuis le bac à sable"}, {"src": "/project-photos/patchproof/2.webp", "alt": "Importer un dépôt Flask ou FastAPI depuis GitHub ou un ZIP ; framework, taille et tests vérifiés à l&#39;import"}, {"src": "/project-photos/patchproof/3.webp", "alt": "Revue humaine — les correctifs que les agents n&#39;ont pas pu valider, avec le test de preuve, le diff et la condition qui a échoué"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Ce que j'ai construit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Scanner → <b>prouver</b> (Attaquant) → <b>corriger</b> (Défenseur) → <b>valider</b> (3 conditions) → <b>livrer</b>.", "items": [{"icon": "file-archive", "title": "Import de projets", "text": "GitHub ou ZIP, Flask / FastAPI détecté, zip-slip et liens symboliques bloqués, projets de plus de 5 000 lignes refusés avec une erreur typée."}, {"icon": "key-round", "title": "Comptes et rôles", "text": "bcrypt et JWT de 12 h, 3 rôles hiérarchiques, jeton GitHub chiffré avec Fernet, limites modifiables par l&#39;admin."}, {"icon": "bot", "title": "Tri par la preuve", "text": "L&#39;Attaquant écrit un test de preuve et le lance dans le bac à sable ; après 3 échecs, l&#39;alerte est un faux positif avec une justification écrite."}, {"icon": "shield-check", "title": "Correctifs validés", "text": "Un diff n&#39;est accepté que si la preuve échoue désormais, que les anciens tests passent et que l&#39;alerte a disparu ; sinon, un humain décide."}, {"icon": "radio", "title": "Console des agents en direct", "text": "Chaque appel LLM et outil diffusé par WebSocket en moins d&#39;1 s, avec rechargement de l&#39;historique et reconnexion automatique."}, {"icon": "languages", "title": "Interface produit en 3 langues", "text": "Page d&#39;accueil, connexion en écran partagé, thème clair / sombre ; anglais, français et arabe RTL avec des clés typées."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Un <strong>monolithe modulaire avec un worker asynchrone</strong> : l'API ne fait que mettre les analyses en file sur Redis, un worker pilote les deux agents, et le code analysé ne tourne jamais ailleurs que dans un conteneur Docker jetable et sans réseau. Rejouez une analyse pour suivre une alerte de la détection jusqu'au correctif validé.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Modèle de données</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualité, sécurité & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "91", "caption": "tests pytest du backend, avec des doublures du bac à sable et du LLM", "parts": [{"label": "Cœur", "value": 50}, {"label": "Détection", "value": 11}, {"label": "Comptes", "value": 9}, {"label": "Bac à sable", "value": 7}, {"label": "Orchestration", "value": 5}, {"label": "Autres", "value": 9}], "span": 3}, {"type": "terminal", "eyebrow": "Bac à sable", "icon": "terminal", "lines": ["$ docker run patchproof-sandbox", "✓ network detached before project code", "✓ 2 GB RAM · 120 s / command · 256 PIDs", "✓ non-root · cap_drop=ALL · read-only fs"], "span": 3}, {"type": "checks", "eyebrow": "Garde-fous LLM", "icon": "bot", "items": ["Secrets masqués avant chaque appel", "Chaque réponse validée par un schéma Pydantic", "Délai de 60 s · 3 nouvelles tentatives", "Budget de 400 000 jetons par analyse"], "span": 2}, {"type": "checks", "eyebrow": "Authentification", "icon": "shield-check", "items": ["bcrypt · JWT HS256 (12 h)", "3 rôles + contrôle de propriété", "Jeton GitHub chiffré (Fernet)", "Refuse les secrets faibles en production"], "span": 2}, {"type": "chips", "eyebrow": "Qualité du code &amp; accessibilité", "icon": "git-pull-request", "title": "Vérifié avant chaque build", "chips": ["ruff", "ESLint", "TypeScript strict", "Clés i18n typées", "Focus visible", "Libellés aria", "Animations réduites"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>À retenir</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Un LLM n&#39;est utile dans un processus de sécurité que si <strong>quelque chose de déterministe</strong> se place entre sa sortie et le code : ici, trois conditions de test et une empreinte du dossier de tests.", "Concevoir pour <strong>la droite-à-gauche dès le départ</strong> coûte peu avec les propriétés CSS logiques ; l&#39;ajouter après coup à une feuille de style en left / right oblige à en réécrire l&#39;essentiel."], "next": ["Ajouter un pipeline GitHub Actions (pytest, ruff, lint, build) et des migrations Alembic à la place de create_all.", "Mesurer 5 exécutions complètes sur l&#39;application de démo (précision, taux de correction, coût, durée) et faire répondre les agents dans la langue de l&#39;utilisateur."]}'></div>
+<!-- /wp:html -->

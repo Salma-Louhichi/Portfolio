@@ -1,0 +1,84 @@
+PatchProof — LLM agents that prove and fix vulnerabilities
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Static analysis tools flood Python teams with security alerts, most of them false positives. PatchProof runs each alert through two LLM agents in a network-less Docker sandbox: the Attacker writes a pytest that exploits the flaw, the Defender proposes a minimal diff, and code, not the model, accepts the fix only if the exploit is blocked, the existing tests pass and the alert is gone. An academic project at ESPRIT, turned into a product: new UI, three languages and production hardening.", "links": [{"kind": "github", "label": "View code", "href": "https://github.com/Salma-Louhichi/PatchProof"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "17 s", "label": "and $0.08 to prove the demo&#39;s real SQL injection"}, {"value": "4 / 6", "label": "demo alerts proved real, 2 dismissed as false positives"}, {"value": "91", "label": "backend tests (pytest)"}, {"value": "34", "label": "API endpoints (33 REST + 1 WebSocket)"}, {"value": "3", "label": "languages incl. Arabic right-to-left"}, {"value": "3", "label": "checks a fix must pass, decided by code"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/patchproof/1.webp", "alt": "Live analysis — two AI agents prove and patch each alert, with every tool call streamed from the sandbox"}, {"src": "/project-photos/patchproof/2.webp", "alt": "Import a Flask or FastAPI repo from GitHub or a ZIP; framework, size and tests are checked on upload"}, {"src": "/project-photos/patchproof/3.webp", "alt": "Human review — fixes the agents couldn&#39;t validate, with the proof test, the diff and which of the 3 checks failed"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Scan → <b>prove</b> (Attacker) → <b>fix</b> (Defender) → <b>validate</b> (3 checks) → <b>deliver</b>.", "items": [{"icon": "file-archive", "title": "Project import", "text": "GitHub or ZIP, Flask / FastAPI detected, zip-slip and symlinks blocked, projects over 5,000 lines refused with a typed error."}, {"icon": "key-round", "title": "Accounts &amp; roles", "text": "bcrypt and 12-hour JWTs, 3 hierarchical roles, GitHub token encrypted with Fernet, admin-editable limits."}, {"icon": "bot", "title": "Proof-driven triage", "text": "The Attacker writes a proof test and runs it in the sandbox; after 3 failed tries, the alert is a false positive with a written reason."}, {"icon": "shield-check", "title": "Validated fixes", "text": "A diff is accepted only if the proof now fails, the old tests pass and the alert is gone; otherwise a human decides."}, {"icon": "radio", "title": "Live agent console", "text": "Every LLM and tool call streamed over WebSocket in under 1 s, with history reload and automatic reconnect."}, {"icon": "languages", "title": "Product UI in 3 languages", "text": "Landing page, split-screen sign-in, light / dark theme; English, French and Arabic RTL with typed keys."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A <strong>modular monolith with an async worker</strong>: the API only queues analyses on Redis, a worker drives the two agents, and the analyzed code only ever runs in a throwaway, network-less Docker container. Replay an analysis to follow an alert from detection to a validated fix.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "91", "caption": "backend pytest tests, with fake sandbox and LLM doubles", "parts": [{"label": "Core", "value": 50}, {"label": "Detection", "value": 11}, {"label": "Accounts", "value": 9}, {"label": "Sandbox", "value": 7}, {"label": "Orchestration", "value": 5}, {"label": "Other", "value": 9}], "span": 3}, {"type": "terminal", "eyebrow": "Sandbox", "icon": "terminal", "lines": ["$ docker run patchproof-sandbox", "✓ network detached before project code", "✓ 2 GB RAM · 120 s / command · 256 PIDs", "✓ non-root · cap_drop=ALL · read-only fs"], "span": 3}, {"type": "checks", "eyebrow": "LLM guardrails", "icon": "bot", "items": ["Secrets masked before every call", "Every answer checked by a Pydantic schema", "60 s timeout · 3 retries", "400k-token budget per analysis"], "span": 2}, {"type": "checks", "eyebrow": "Auth", "icon": "shield-check", "items": ["bcrypt · HS256 JWT (12 h)", "3 roles + ownership checks", "GitHub token encrypted (Fernet)", "Refuses weak secrets in production"], "span": 2}, {"type": "chips", "eyebrow": "Code quality &amp; a11y", "icon": "git-pull-request", "title": "Checked before every build", "chips": ["ruff", "ESLint", "strict TypeScript", "Typed i18n keys", "Focus rings", "aria labels", "Reduced motion"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["An LLM is only useful in a security workflow when <strong>something deterministic</strong> sits between its output and the codebase: here, three test conditions and a hash of the tests folder.", "Designing for <strong>right-to-left from the start</strong> costs little with CSS logical properties; retrofitting left / right styles means rewriting most of the stylesheet."], "next": ["Add a GitHub Actions pipeline (pytest, ruff, lint, build) and Alembic migrations instead of create_all.", "Measure 5 full runs on the demo app (precision, fix rate, cost, duration) and make the agents answer in the user&#39;s language."]}'></div>
+<!-- /wp:html -->

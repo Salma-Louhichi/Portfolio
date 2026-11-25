@@ -1,0 +1,84 @@
+PatchProof — LLM-Agenten, die Schwachstellen beweisen und beheben
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Überblick</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Statische Analysetools überfluten Python-Teams mit Sicherheitswarnungen, meist Fehlalarmen. PatchProof schickt jede Warnung durch zwei LLM-Agenten in einer Docker-Sandbox ohne Netzwerk: Der Angreifer schreibt einen pytest-Test, der die Lücke ausnutzt, der Verteidiger schlägt einen minimalen Diff vor, und Code, nicht das Modell, nimmt den Fix nur an, wenn der Exploit blockiert ist, die bestehenden Tests bestehen und die Warnung verschwunden ist. Ein Studienprojekt an der ESPRIT, zu einem Produkt ausgebaut: neue Oberfläche, drei Sprachen und Härtung für die Produktion.", "links": [{"kind": "github", "label": "Code ansehen", "href": "https://github.com/Salma-Louhichi/PatchProof"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "17 s", "label": "und 0,08 $, um die echte SQL-Injection der Demo zu beweisen"}, {"value": "4 / 6", "label": "Demo-Warnungen als echt bewiesen, 2 als Fehlalarm verworfen"}, {"value": "91", "label": "Backend-Tests (pytest)"}, {"value": "34", "label": "API-Endpunkte (33 REST + 1 WebSocket)"}, {"value": "3", "label": "Sprachen inkl. Arabisch (RTL)"}, {"value": "3", "label": "Prüfungen, die ein Fix bestehen muss, entschieden durch Code"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/patchproof/1.webp", "alt": "Live-Analyse — zwei KI-Agenten beweisen und beheben jede Warnung, jeder Tool-Aufruf wird aus der Sandbox gestreamt"}, {"src": "/project-photos/patchproof/2.webp", "alt": "Ein Flask- oder FastAPI-Repository von GitHub oder als ZIP importieren; Framework, Größe und Tests werden beim Upload geprüft"}, {"src": "/project-photos/patchproof/3.webp", "alt": "Menschliche Prüfung — Fixes, die die Agenten nicht bestätigen konnten, mit Beweistest, Diff und der fehlgeschlagenen Prüfung"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Was ich gebaut habe</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Scannen → <b>beweisen</b> (Angreifer) → <b>beheben</b> (Verteidiger) → <b>prüfen</b> (3 Bedingungen) → <b>liefern</b>.", "items": [{"icon": "file-archive", "title": "Projektimport", "text": "GitHub oder ZIP, Flask / FastAPI erkannt, Zip-Slip und Symlinks blockiert, Projekte über 5.000 Zeilen mit typisiertem Fehler abgelehnt."}, {"icon": "key-round", "title": "Konten &amp; Rollen", "text": "bcrypt und 12-Stunden-JWTs, 3 hierarchische Rollen, GitHub-Token mit Fernet verschlüsselt, vom Admin änderbare Limits."}, {"icon": "bot", "title": "Triage durch Beweis", "text": "Der Angreifer schreibt einen Beweistest und führt ihn in der Sandbox aus; nach 3 Fehlversuchen gilt die Warnung als Fehlalarm, mit schriftlicher Begründung."}, {"icon": "shield-check", "title": "Geprüfte Fixes", "text": "Ein Diff wird nur angenommen, wenn der Beweis nun fehlschlägt, die alten Tests bestehen und die Warnung weg ist; sonst entscheidet ein Mensch."}, {"icon": "radio", "title": "Live-Konsole der Agenten", "text": "Jeder LLM- und Tool-Aufruf in unter 1 s per WebSocket gestreamt, mit Verlauf und automatischer Wiederverbindung."}, {"icon": "languages", "title": "Produktoberfläche in 3 Sprachen", "text": "Startseite, geteilte Anmeldeseite, helles / dunkles Theme; Englisch, Französisch und Arabisch (RTL) mit typisierten Schlüsseln."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architektur</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Ein <strong>modularer Monolith mit asynchronem Worker</strong>: Die API stellt Analysen nur in eine Redis-Warteschlange, ein Worker steuert die beiden Agenten, und der analysierte Code läuft ausschließlich in einem Wegwerf-Docker-Container ohne Netzwerk. Spielen Sie eine Analyse ab, um eine Warnung von der Erkennung bis zum geprüften Fix zu verfolgen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Datenmodell</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "patchproof-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualität, Sicherheit & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "91", "caption": "pytest-Tests im Backend, mit Test-Doubles für Sandbox und LLM", "parts": [{"label": "Kern", "value": 50}, {"label": "Erkennung", "value": 11}, {"label": "Konten", "value": 9}, {"label": "Sandbox", "value": 7}, {"label": "Orchestrierung", "value": 5}, {"label": "Sonstige", "value": 9}], "span": 3}, {"type": "terminal", "eyebrow": "Sandbox", "icon": "terminal", "lines": ["$ docker run patchproof-sandbox", "✓ network detached before project code", "✓ 2 GB RAM · 120 s / command · 256 PIDs", "✓ non-root · cap_drop=ALL · read-only fs"], "span": 3}, {"type": "checks", "eyebrow": "LLM-Leitplanken", "icon": "bot", "items": ["Geheimnisse vor jedem Aufruf maskiert", "Jede Antwort per Pydantic-Schema geprüft", "60 s Timeout · 3 Wiederholungen", "400k-Token-Budget pro Analyse"], "span": 2}, {"type": "checks", "eyebrow": "Authentifizierung", "icon": "shield-check", "items": ["bcrypt · HS256-JWT (12 h)", "3 Rollen + Eigentümerprüfung", "GitHub-Token verschlüsselt (Fernet)", "Lehnt schwache Secrets in Produktion ab"], "span": 2}, {"type": "chips", "eyebrow": "Codequalität &amp; Barrierefreiheit", "icon": "git-pull-request", "title": "Vor jedem Build geprüft", "chips": ["ruff", "ESLint", "Striktes TypeScript", "Typisierte i18n-Schlüssel", "Fokusrahmen", "aria-Labels", "Reduzierte Bewegung"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Fazit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["Ein LLM ist in einem Sicherheitsablauf nur nützlich, wenn <strong>etwas Deterministisches</strong> zwischen seiner Ausgabe und dem Code steht: hier drei Testbedingungen und ein Hash des Testordners.", "<strong>Von Anfang an für Rechts-nach-links</strong> zu entwerfen kostet mit logischen CSS-Eigenschaften wenig; es nachträglich in ein Stylesheet mit left / right einzubauen, heißt das meiste neu zu schreiben."], "next": ["Eine GitHub-Actions-Pipeline (pytest, ruff, Lint, Build) und Alembic-Migrationen statt create_all hinzufügen.", "5 vollständige Läufe auf der Demo-App messen (Präzision, Fix-Rate, Kosten, Dauer) und die Agenten in der Sprache der Nutzer antworten lassen."]}'></div>
+<!-- /wp:html -->
