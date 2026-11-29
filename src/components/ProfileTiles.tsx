@@ -99,7 +99,7 @@ export const ResumeTile = () => {
           </div>
         ) : (
           <>
-            <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-2">
+            <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-3">
               {t.contact.resumeTile}
             </span>
             <div className="flex flex-wrap gap-1.5 mt-1">
@@ -205,7 +205,7 @@ export const EducationTile = ({ className }: { className?: string }) => {
         <span className="text-lg font-semibold tracking-tight leading-tight">
           {t.contact.educationTitle}
         </span>
-        <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-2">
+        <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-3">
           {t.contact.educationDegree}
         </span>
         <span className="text-xs font-medium">
@@ -263,7 +263,7 @@ export const AiTile = () => {
         <span className="text-lg font-semibold tracking-tight leading-tight">
           {t.contact.aiTileTitle}
         </span>
-        <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-2">
+        <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-3">
           {t.contact.aiTileDesc}
         </span>
       </div>
@@ -328,7 +328,7 @@ export const CertificateTile = ({
         {course}
       </span>
       {about && (
-        <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-2">
+        <span className="text-xs leading-snug text-zinc-600 dark:text-zinc-300 line-clamp-3">
           {about}
         </span>
       )}

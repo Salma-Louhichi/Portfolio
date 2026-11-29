@@ -49,7 +49,7 @@ const ar: Translations = {
   contact: {
     resumeTile: "سيرتي الذاتية: المهارات والتقنيات والتكوين.",
     aiTileTitle: "ميزات الذكاء الاصطناعي",
-    aiTileDesc: "أدمج مساعدات LLM ووكلاء الذكاء الاصطناعي ونماذج التعلم الآلي في منتجات حقيقية.",
+    aiTileDesc: "مساعدات LLM ووكلاء ذكاء اصطناعي ونماذج تعلّم آلي في منتجات حقيقية.",
     nvidiaTileDesc: "معتمد من معهد التعلم العميق التابع لـ NVIDIA.",
     experiencesTile: "4 تربصات في بناء منصات ويب، من MERN إلى خدمات NestJS المصغرة.",
     educationTitle: "التكوين",

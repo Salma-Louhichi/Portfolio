@@ -49,7 +49,7 @@ const de: Translations = {
   contact: {
     resumeTile: "Mein Lebenslauf mit Skills, Stack und Ausbildung.",
     aiTileTitle: "KI-Funktionen",
-    aiTileDesc: "Ich integriere LLM-Assistenten, KI-Agenten und ML-Modelle in echte Produkte.",
+    aiTileDesc: "LLM-Assistenten, KI-Agenten und ML-Modelle in echten Produkten.",
     nvidiaTileDesc: "Zertifiziert vom NVIDIA Deep Learning Institute.",
     experiencesTile: "4 Praktika, in denen ich Webplattformen gebaut habe – von MERN bis NestJS-Microservices.",
     educationTitle: "Ausbildung",

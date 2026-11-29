@@ -49,7 +49,7 @@ const fr: Translations = {
   contact: {
     resumeTile: "Mon CV : compétences, stack et formation.",
     aiTileTitle: "Fonctionnalités IA",
-    aiTileDesc: "J’intègre des assistants LLM, des agents IA et des modèles ML dans de vrais produits.",
+    aiTileDesc: "Assistants LLM, agents IA et modèles ML dans de vrais produits.",
     nvidiaTileDesc: "Certifié par le Deep Learning Institute de NVIDIA.",
     experiencesTile: "4 stages à construire des plateformes web, du MERN aux microservices NestJS.",
     educationTitle: "Formation",
