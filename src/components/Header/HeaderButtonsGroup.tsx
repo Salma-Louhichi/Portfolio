@@ -9,20 +9,10 @@ import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import { useTranslation } from "@/hooks/useTranslation";
 
-// Maps app lang codes → restcountries translations keys (ISO 639-3)
-const LANG_TO_ISO3: Partial<Record<string, string>> = {
-  fr: "fra",
-  de: "deu",
-  ar: "ara",
-};
-
+/** Country name in the visitor's language, translated by the browser (no network call) */
 const getCountryNameInLang = async (countryCode: string, lang: string, fallback: string): Promise<string> => {
-  const iso3 = LANG_TO_ISO3[lang];
-  if (!iso3) return fallback;
   try {
-    const res = await fetch(`https://restcountries.com/v3.1/alpha/${countryCode}?fields=translations`);
-    const data = await res.json();
-    return data?.translations?.[iso3]?.common ?? fallback;
+    return new Intl.DisplayNames([lang], { type: "region" }).of(countryCode.toUpperCase()) ?? fallback;
   } catch {
     return fallback;
   }
@@ -43,7 +33,9 @@ const HeaderButtonGroups = () => {
     fetch("/api/ip-info").then((res) =>
       res.json().then(async (ipInfo) => {
         dispatch(appActions.setCountry(ipInfo));
-        if (!Cookies.get("lang") && ipInfo.countryCode) {
+        // `?country=XX` in the URL simulates a visit from that country, even if a language was already chosen
+        const testing = new URLSearchParams(window.location.search).has("country");
+        if ((testing || !Cookies.get("lang")) && ipInfo.countryCode) {
           const detected = detectLangFromCountry(ipInfo.countryCode);
           dispatch(appActions.setLanguage(detected));
           if (detected !== "en") {
