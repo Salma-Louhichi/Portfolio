@@ -1,6 +1,6 @@
 # Salma Louhichi — Portfolio
 
-Personal portfolio of Salma Louhichi, Full-Stack Software Engineer (Next.js 16, React 19, Tailwind).
+Personal portfolio of Salma Louhichi, Software Engineer (Next.js 16, React 19, Tailwind).
 
 ## Run locally
 

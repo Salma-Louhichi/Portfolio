@@ -21,7 +21,7 @@ const ar: Translations = {
     facts: { basedIn: "مقيمة في", speaks: "تتحدث", experience: "الخبرة", currentlyAt: "تدرس في", certifications: "الشهادات" },
     eyebrow: "أهلاً وسهلاً",
     name: "سلمى الوحيشي",
-    tagline: "مهندسة برمجيات Full-Stack · Node.js / NestJS / React",
+    tagline: "مهندسة برمجيات · Node.js / NestJS / React",
     pills: { location: "تونس", languages: "AR · EN · FR", experience: "4 تربصات" },
     capabilities: [
       { label: "تطوير متكامل", desc: "من نموذج البيانات إلى الإنتاج" },

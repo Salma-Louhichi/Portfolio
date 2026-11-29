@@ -56,9 +56,9 @@ const nameCombinations = [
 
 // SEO copy, kept in line with the CV
 const SEO_DESCRIPTION =
-  "Full-Stack Software Engineer and final-year software engineering student at Esprit. Builds scalable web applications with Node.js, NestJS, React/Next.js and Spring Boot, and integrates AI features. Based in Tunis.";
+  "Software Engineer and final-year software engineering student at Esprit. Builds scalable web applications with Node.js, NestJS, React/Next.js and Spring Boot, and integrates AI features. Based in Tunis.";
 const SEO_SHORT =
-  "Full-Stack Software Engineer (Node.js, NestJS, React/Next.js, Spring Boot) seeking an end-of-studies internship. Microservices, AI agents and LLM integration.";
+  "Software Engineer (Node.js, NestJS, React/Next.js, Spring Boot) seeking an end-of-studies internship. Microservices, AI agents and LLM integration.";
 const OG_LOCALES = {
   en: "en_US",
   fr: "fr_FR",
@@ -88,6 +88,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: SEO_DESCRIPTION,
     keywords: [
       "Salma Louhichi",
+      "Software Engineer",
       "Full-Stack Software Engineer",
       "Full Stack Developer",
       "Software Engineering Student",
@@ -131,7 +132,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: "/images/favicon.png",
           width: 800,
           height: 800,
-          alt: "Salma Louhichi – Full-Stack Software Engineer",
+          alt: "Salma Louhichi – Software Engineer",
         },
       ],
     },
@@ -213,7 +214,7 @@ export default async function RootLayout({
                 name: "Salma Louhichi",
                 url: BASE_URL,
                 image: `${BASE_URL}/images/favicon.png`,
-                jobTitle: "Full-Stack Software Engineer",
+                jobTitle: "Software Engineer",
                 description: SEO_DESCRIPTION,
                 alumniOf: [
                   {

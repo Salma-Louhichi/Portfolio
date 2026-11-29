@@ -21,7 +21,7 @@ const fr: Translations = {
     facts: { basedIn: "Basée à", speaks: "Parle", experience: "Expérience", currentlyAt: "Étudiante à", certifications: "Certificats" },
     eyebrow: "Bienvenue",
     name: "Salma Louhichi",
-    tagline: "Ingénieure Logiciel Full-Stack · Node.js / NestJS / React",
+    tagline: "Ingénieure Logiciel · Node.js / NestJS / React",
     pills: { location: "Tunis, Tunisie", languages: "AR · FR · EN", experience: "4 stages" },
     capabilities: [
       { label: "Livraison full-stack", desc: "du modèle de données à la production" },

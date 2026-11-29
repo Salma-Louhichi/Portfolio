@@ -21,7 +21,7 @@ const en: Translations = {
     facts: { basedIn: "Based in", speaks: "Speaks", experience: "Experience", currentlyAt: "Studying at", certifications: "Certificates" },
     eyebrow: "Welcome",
     name: "Salma Louhichi",
-    tagline: "Full-Stack Software Engineer · Node.js / NestJS / React",
+    tagline: "Software Engineer · Node.js / NestJS / React",
     pills: { location: "Tunis, Tunisia", languages: "AR · EN · FR", experience: "4 internships" },
     capabilities: [
       { label: "Full-stack delivery", desc: "from the data model to production" },

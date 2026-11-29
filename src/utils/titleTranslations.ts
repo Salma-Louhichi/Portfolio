@@ -8,10 +8,10 @@ export function validateLang(v: string | undefined): Lang {
 
 export const pageTitles = {
   home: {
-    en: "Full-Stack Software Engineer",
-    fr: "Ingénieure Logiciel Full-Stack",
-    de: "Full-Stack-Softwareentwicklerin",
-    ar: "مهندسة برمجيات Full-Stack",
+    en: "Software Engineer",
+    fr: "Ingénieure Logiciel",
+    de: "Softwareingenieurin",
+    ar: "مهندسة برمجيات",
   },
   projects: {
     en: "Projects",
