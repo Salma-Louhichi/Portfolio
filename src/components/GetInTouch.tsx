@@ -368,8 +368,8 @@ export const GetInTouch = () => {
                 <EducationTile className="md:row-start-1 md:col-start-1" />
               )}
               <ResumeTile />
-              <AiTile />
               <ExperiencesTile />
+              <AiTile />
             </>
           }
         />
