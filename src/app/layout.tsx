@@ -202,12 +202,6 @@ export default async function RootLayout({
           process.env.NEXT_PUBLIC_GA_ID && (
             <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
           )}
-        <link
-          rel="preload"
-          as="image"
-          href="/images/favicon.png"
-          fetchPriority="high"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
