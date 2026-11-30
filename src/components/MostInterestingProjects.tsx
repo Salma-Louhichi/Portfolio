@@ -190,7 +190,7 @@ export const MostInterestingProjects = () => {
       // desktop: visible so the cards' shadows aren't cut into squares; the content card clips the slides
       className="relative text-foreground !w-full p-0 flex flex-col normal-case gap-0 font-poppins !overflow-hidden md:!overflow-visible"
     >
-      <div className="hidden md:flex !mb-6 px-4 md:px-0 items-center gap-2">
+      <div className="hidden md:flex !mb-3 px-4 md:px-0 items-center gap-2">
         <div className="flex items-center gap-2.5">
           <SectionLabel>{t.featured.title}</SectionLabel>
         </div>

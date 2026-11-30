@@ -49,7 +49,7 @@ export const DesktopHeader = () => {
             ? "fixed left-1/2 top-3 z-50 -translate-x-1/2 gap-5 rounded-full border border-zinc-500/20 bg-background/75 py-1.5 pe-1.5 ps-1.5 shadow-[0_12px_40px_-12px_rgba(236,72,153,0.35)] backdrop-blur-xl backdrop-saturate-150 animate-[header-pill-in_.55s_cubic-bezier(.2,.8,.2,1)_both]"
             : cn(
                 // default bar: same layout as before
-                "relative w-full md:!w-[840px] lg:!w-5/12 lg:!min-w-[840px] py-5 !justify-between",
+                "relative w-full md:!w-[840px] lg:!w-5/12 lg:!min-w-[840px] py-3 !justify-between",
                 wasCompact.current && "animate-[header-bar-in_.45s_ease-out_both]",
               ),
         )}

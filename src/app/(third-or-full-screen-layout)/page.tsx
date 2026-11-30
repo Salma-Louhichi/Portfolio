@@ -47,7 +47,7 @@ const NewsLetter = () =>
 
 export default function Home() {
   return (
-    <div className="!flex flex-col items-center justify-center md:items-center md:justify-center gap-10 md:gap-12 !pb-0">
+    <div className="!flex flex-col items-center justify-center md:items-center md:justify-center gap-10 md:gap-7 !pb-0">
       <AboutMe />
       {/* Desktop only (hidden on mobile): avatar + certificates bento, right after the hero */}
       <GetInTouch />
