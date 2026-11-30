@@ -94,18 +94,20 @@ body {
   95% { background-position: 10% 50%; }
   100% { background-position: 0% 50%; }
 }
-/* Moving border: a solid ink segment that travels around the element's border at constant speed.
-   Drawn as an SVG stroke dash (pathLength=100) so speed follows the perimeter, not an angle. */
-@keyframes moving-border-dash {
-  to { stroke-dashoffset: -100; }
+/* Pink moving line (search bar): travels slowly around the border, growing and shrinking as it goes */
+@keyframes moving-border-pink-run { to { stroke-dashoffset: -100; } }
+@keyframes moving-border-pink-breathe {
+  0%, 100% { stroke-dasharray: 6 94; opacity: 0.55; }
+  50% { stroke-dasharray: 34 66; opacity: 1; }
 }
-.moving-border-dash {
-  stroke: rgb(var(--foreground)); /* black in light, white in dark */
-  stroke-dasharray: 18 82;
-  animation: moving-border-dash 3s linear infinite;
+.moving-border-pink {
+  stroke: #ec4899;
+  filter: drop-shadow(0 0 3px rgba(236, 72, 153, 0.6));
+  stroke-dasharray: 6 94;
+  animation: moving-border-pink-run 12s linear infinite, moving-border-pink-breathe 6s ease-in-out infinite;
 }
 @media (prefers-reduced-motion: reduce) {
-  .moving-border-dash { animation: none; }
+  .moving-border-pink { animation: none; stroke-dasharray: 20 80; opacity: 1; }
 }
 
 /* Pink accent for selected text */

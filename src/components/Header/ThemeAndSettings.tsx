@@ -67,7 +67,7 @@ const ThemeAndSettings = () => {
           onClick={openSearch}
           className="group flex items-center gap-2.5 pl-3.5 pr-2 h-10 min-w-[230px] group-data-[compact=true]/header:min-w-0 group-data-[compact=true]/header:w-10 group-data-[compact=true]/header:px-0 group-data-[compact=true]/header:justify-center rounded-full relative border border-zinc-300 dark:border-zinc-700 bg-card shadow-sm hover:shadow-md transition-shadow cursor-pointer"
         >
-          {/* Ink segment circling the border at constant speed */}
+          {/* Pink segment circling the border slowly, growing and shrinking */}
           <svg
             aria-hidden="true"
             className="absolute -inset-px w-[calc(100%+2px)] h-[calc(100%+2px)] overflow-visible pointer-events-none group-data-[compact=true]/header:hidden"
@@ -80,7 +80,7 @@ const ThemeAndSettings = () => {
               fill="none"
               strokeWidth="1.5"
               strokeLinecap="round"
-              className="moving-border-dash"
+              className="moving-border-pink"
               style={{ width: "calc(100% - 1.5px)", height: "calc(100% - 1.5px)" }}
             />
           </svg>
