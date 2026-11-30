@@ -48,6 +48,7 @@ const fr: Translations = {
   },
   contact: {
     resumeTile: "Mon CV : compétences, stack et formation.",
+    projectsTileDesc: "5 études de cas, chacune avec un schéma d’architecture interactif.",
     aiTileTitle: "Fonctionnalités IA",
     aiTileDesc: "Assistants LLM, agents IA et modèles ML dans de vrais produits.",
     nvidiaTileDesc: "Certifié par le Deep Learning Institute de NVIDIA.",

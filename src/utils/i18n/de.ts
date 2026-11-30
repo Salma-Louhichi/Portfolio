@@ -48,6 +48,7 @@ const de: Translations = {
   },
   contact: {
     resumeTile: "Mein Lebenslauf mit Skills, Stack und Ausbildung.",
+    projectsTileDesc: "5 Fallstudien, jede mit interaktivem Architekturdiagramm.",
     aiTileTitle: "KI-Funktionen",
     aiTileDesc: "LLM-Assistenten, KI-Agenten und ML-Modelle in echten Produkten.",
     nvidiaTileDesc: "Zertifiziert vom NVIDIA Deep Learning Institute.",

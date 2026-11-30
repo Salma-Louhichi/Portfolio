@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   ArrowDownToLine,
   ArrowLeft,
@@ -78,7 +79,7 @@ export const ResumeTile = () => {
       </div>
       <div className="flex flex-col gap-1 font-poppins">
         {!picking && (
-          <span className="text-lg font-semibold tracking-tight leading-tight">
+          <span className="text-lg font-semibold tracking-tight leading-tight hover:text-pink-600 transition-colors w-fit">
             {t.common.resume}
           </span>
         )}
@@ -152,7 +153,7 @@ export const ExperiencesTile = () => {
       <div className="flex flex-col gap-1 w-full font-poppins">
         <span
           title={t.contact.experiencesTile}
-          className="text-lg font-semibold tracking-tight leading-tight"
+          className="text-lg font-semibold tracking-tight leading-tight hover:text-pink-600 transition-colors w-fit"
         >
           {t.common.experiences}
         </span>
@@ -335,3 +336,48 @@ export const CertificateTile = ({
     </div>
   </button>
 );
+
+/** Projects tile: laid out like Internships (title, a hairline, then the description),
+ *  with the floating AI marks on top */
+export const ProjectsTile = () => {
+  const { t } = useTranslation();
+
+  // the whole tile is one link to the projects page
+  return (
+    <Link href="/projects" className={cn(tileClass, "relative bg-card text-card-foreground border-border cursor-pointer")}>
+      <div className="flex items-start justify-between w-full">
+        <span aria-hidden="true" className="flex items-center gap-2.5 h-9">
+          {AI_TOOLS.map(({ name, path, tone }, i) => (
+            <span
+              key={name}
+              className="flex size-7 animate-float motion-reduce:animate-none"
+              style={{ animationDelay: `${i * 0.35}s` }}
+            >
+              <AiToolIcon
+                path={path}
+                className={cn("size-full group-hover/tile:scale-110 transition-transform duration-300", tone)}
+              />
+            </span>
+          ))}
+        </span>
+        <span
+          aria-hidden="true"
+          className={cn(
+            goCircle,
+            "border-border group-hover/tile:translate-x-0.5 group-hover/tile:-translate-y-0.5",
+          )}
+        >
+          <ArrowUpRight size={14} className="rtl:-scale-x-100" />
+        </span>
+      </div>
+      <div className="flex flex-col gap-1 w-full font-poppins">
+        <span className="text-lg font-semibold tracking-tight leading-tight hover:text-pink-600 transition-colors w-fit">
+          {t.pages.projects}
+        </span>
+        <span className="mt-1.5 pt-2 border-t border-border text-xs leading-snug text-zinc-600 dark:text-zinc-300">
+          {t.contact.projectsTileDesc}
+        </span>
+      </div>
+    </Link>
+  );
+};

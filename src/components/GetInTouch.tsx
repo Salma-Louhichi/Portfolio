@@ -7,7 +7,7 @@ import Image from "next/image";
 import { cn } from "@/utils/cn";
 import { useTranslation } from "@/hooks/useTranslation";
 import {
-  AiTile,
+  ProjectsTile,
   ResumeTile,
   EducationTile,
   ExperiencesTile,
@@ -154,7 +154,7 @@ export const WithImages = ({
       <div
         className={cn(
           "group/awards grid grid-cols-2 md:grid-cols-12 gap-3 md:grow",
-          bento && "md:grid-cols-4 md:auto-rows-[13.5rem]",
+          bento && "md:grid-cols-4 md:auto-rows-[11.5rem]",
         )}
       >
         {images.map((e, i) => {
@@ -369,7 +369,7 @@ export const GetInTouch = () => {
               )}
               <ResumeTile />
               <ExperiencesTile />
-              <AiTile />
+              <ProjectsTile />
             </>
           }
         />

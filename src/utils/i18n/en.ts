@@ -48,6 +48,7 @@ const en: Translations = {
   },
   contact: {
     resumeTile: "My CV with skills, stack and education.",
+    projectsTileDesc: "5 case studies, each with an interactive architecture diagram.",
     aiTileTitle: "AI-powered features",
     aiTileDesc: "I integrate LLM assistants, AI agents and ML models into real products.",
     nvidiaTileDesc: "Certified by NVIDIA’s Deep Learning Institute.",

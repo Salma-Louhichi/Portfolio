@@ -43,6 +43,7 @@ export interface Translations {
   };
   contact: {
     resumeTile: string;
+    projectsTileDesc: string;
     aiTileTitle: string;
     aiTileDesc: string;
     nvidiaTileDesc: string;

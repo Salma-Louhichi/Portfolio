@@ -48,6 +48,7 @@ const ar: Translations = {
   },
   contact: {
     resumeTile: "سيرتي الذاتية: المهارات والتقنيات والتكوين.",
+    projectsTileDesc: "5 دراسات حالة، لكل منها مخطط بنية تفاعلي.",
     aiTileTitle: "ميزات الذكاء الاصطناعي",
     aiTileDesc: "مساعدات LLM ووكلاء ذكاء اصطناعي ونماذج تعلّم آلي في منتجات حقيقية.",
     nvidiaTileDesc: "معتمد من معهد التعلم العميق التابع لـ NVIDIA.",
