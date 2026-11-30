@@ -121,7 +121,20 @@ export const AboutMe = () => {
               <dt className="text-[12px] text-zinc-600 dark:text-zinc-300">
                 {caption}
               </dt>
-              <dd className="text-xs font-semibold text-foreground">{value}</dd>
+              <dd className="text-xs font-semibold text-foreground">
+                {/* "4 internships" opens the internships panel */}
+                {caption === t.about.facts.experience ? (
+                  <button
+                    type="button"
+                    onClick={() => dispatch(appActions.openExperience("all"))}
+                    className="block p-0 [font:inherit] leading-[inherit] text-inherit underline-offset-2 hover:underline hover:text-pink-600 cursor-pointer"
+                  >
+                    {value}
+                  </button>
+                ) : (
+                  value
+                )}
+              </dd>
             </div>
           ))}
           <div className="contents">
@@ -131,17 +144,7 @@ export const AboutMe = () => {
             <dt className="text-[12px] text-zinc-600 dark:text-zinc-300">
               {t.about.facts.currentlyAt}
             </dt>
-            <dd className="text-xs font-semibold text-foreground">
-              <button
-                type="button"
-                onClick={() =>
-                  dispatch(appActions.openExperience("all"))
-                }
-                className="block p-0 [font:inherit] leading-[inherit] text-inherit underline-offset-2 hover:underline cursor-pointer"
-              >
-                Esprit
-              </button>
-            </dd>
+            <dd className="text-xs font-semibold text-foreground">Esprit</dd>
           </div>
         </dl>
         {/* ── Heading + Role Pills ── */}
@@ -149,7 +152,6 @@ export const AboutMe = () => {
           {/* Name heading */}
           <h1 className="text-2xl md:text-3xl font-bold leading-tight">
             <span className="text-foreground">{t.about.name}</span>
-            <span className="text-pink-500">.</span>
           </h1>
           {/* Positioning tagline */}
           <p className="text-sm md:text-base text-foreground/80 font-medium leading-snug">
@@ -284,10 +286,20 @@ export const AboutMe = () => {
                       value: t.about.pills.experience,
                     },
                   ] as const
-                ).map(({ Icon, caption, value }) => (
-                  <div
+                ).map(({ Icon, caption, value }) => {
+                  // "4 internships" opens the internships panel
+                  const opensInternships = caption === t.about.facts.experience;
+                  const Cell = opensInternships ? "button" : "div";
+                  return (
+                  <Cell
                     key={caption}
-                    className="flex-1 min-h-0 flex items-center justify-between gap-2 px-3"
+                    {...(opensInternships
+                      ? { type: "button" as const, onClick: () => dispatch(appActions.openExperience("all")) }
+                      : {})}
+                    className={cn(
+                      "flex-1 min-h-0 flex items-center justify-between gap-2 px-3 text-start",
+                      opensInternships && "active:bg-pink-500/10 transition-colors",
+                    )}
                   >
                     <div className="min-w-0 flex flex-col">
                       <dt className="text-[10px] uppercase tracking-[0.12em] text-zinc-600 dark:text-zinc-300 leading-tight">
@@ -297,12 +309,17 @@ export const AboutMe = () => {
                         {value}
                       </dd>
                     </div>
-                    <Icon
-                      size={13}
-                      className="shrink-0 text-muted-foreground/70"
-                    />
-                  </div>
-                ))}
+                    {opensInternships ? (
+                      <ArrowUpRight size={13} className="shrink-0 text-pink-500" />
+                    ) : (
+                      <Icon
+                        size={13}
+                        className="shrink-0 text-muted-foreground/70"
+                      />
+                    )}
+                  </Cell>
+                  );
+                })}
                 {/* Featured certificate: logo + issuer, opens the slow-load notice, then the credential */}
                 {featuredCertificate && (
                   <button
@@ -338,13 +355,7 @@ export const AboutMe = () => {
                     />
                   </button>
                 )}
-                <button
-                  type="button"
-                  onClick={() =>
-                    dispatch(appActions.openExperience("all"))
-                  }
-                  className="flex-1 min-h-0 flex items-center justify-between gap-2 px-3 bg-foreground text-background text-start active:opacity-80 transition-opacity"
-                >
+                <div className="flex-1 min-h-0 flex items-center justify-between gap-2 px-3 bg-foreground text-background text-start">
                   <span className="min-w-0 flex flex-col">
                     <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-background/80 leading-tight">
                       <span className="size-1.5 rounded-full bg-pink-400 animate-pulse" />
@@ -354,8 +365,7 @@ export const AboutMe = () => {
                       Esprit
                     </span>
                   </span>
-                  <ArrowUpRight size={13} className="shrink-0" />
-                </button>
+                </div>
               </dl>
             </div>
             {/* Actions (mobile only), one row: Let's talk is the CTA; Resume and Experiences as separate secondary buttons */}
