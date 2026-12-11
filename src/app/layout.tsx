@@ -14,7 +14,9 @@ import { Header } from "@components/Header";
 import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import Script from "next/script";
 import { CSSProperties } from "react";
-import { Poppins, Stick_No_Bills, Cairo } from "next/font/google";
+import { Poppins, Stick_No_Bills } from "next/font/google";
+// Cairo (Arabic) ships with the site: Google serves it at a URL next/font cannot build from
+import "@fontsource-variable/cairo";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -28,13 +30,6 @@ const stickNoBills = Stick_No_Bills({
   subsets: ["latin"],
   weight: ["200", "300", "400", "500", "600", "700", "800"],
   variable: "--font-stick-no-bills",
-  display: "swap",
-});
-
-const cairo = Cairo({
-  subsets: ["arabic", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-cairo",
   display: "swap",
 });
 
@@ -189,7 +184,7 @@ export default async function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning={true}
-      className={`${poppins.variable} ${stickNoBills.variable} ${cairo.variable}`}
+      className={`${poppins.variable} ${stickNoBills.variable}`}
     >
       <head>
         <title>{`Salma Louhichi | ${jobTitle}`}</title>

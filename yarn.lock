@@ -82,6 +82,11 @@
     "@eslint/core" "^0.10.0"
     levn "^0.4.1"
 
+"@fontsource-variable/cairo@^5.3.1":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource-variable/cairo/-/cairo-5.3.1.tgz#bee54bdf88e9d23da684aefc3f13059c8f6d9476"
+  integrity sha512-OK1b4jHy0QU2Wuf/+BvO2rMjQjU9cXiiAq1D0tYewk6IS8ryLhbZf4JO8kbOQVu1DY34TcW9M90KTHk2e1DlMA==
+
 "@humanfs/core@^0.19.1":
   version "0.19.1"
   resolved "https://registry.yarnpkg.com/@humanfs/core/-/core-0.19.1.tgz#17c55ca7d426733fe3c561906b8173c336b40a77"
