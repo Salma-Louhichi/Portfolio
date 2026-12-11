@@ -37,6 +37,10 @@ import {
   WifiOff,
   Zap,
   QrCode,
+  Hand,
+  Layers,
+  Orbit,
+  Package,
   ScanFace,
   Languages,
   ArrowRight,
@@ -57,6 +61,7 @@ const ICONS: Record<string, LucideIcon> = {
   "shield-check": ShieldCheck, sparkles: Sparkles, swords: Swords, terminal: Terminal,
   trophy: Trophy, "user-plus": UserPlus, users: Users, "wifi-off": WifiOff, zap: Zap,
   "qr-code": QrCode, "scan-face": ScanFace, languages: Languages, lock: Lock,
+  hand: Hand, layers: Layers, orbit: Orbit,
 };
 const Icon = ({ name, ...p }: { name?: string } & React.ComponentProps<LucideIcon>) => {
   const C = (name && ICONS[name]) || Zap;
@@ -100,11 +105,12 @@ export function ProjectFacts({ items }: { items: Fact[] }) {
 
 // ─── Intro: links on top, then the summary ──────────────────────────────────
 
-type IntroLink = { kind: "github" | "live" | "private"; label: string; href?: string };
+type IntroLink = { kind: "github" | "live" | "npm" | "private"; label: string; href?: string };
 
 const LINK_STYLE: Record<IntroLink["kind"], { Icon: LucideIcon; cls: string }> = {
   github: { Icon: Github, cls: "border border-zinc-500/25 bg-white/85 text-foreground hover:border-pink-500/50 hover:text-pink-600 dark:bg-zinc-900/60 dark:hover:text-pink-400" },
   live: { Icon: Globe, cls: "bg-pink-500 text-white hover:bg-pink-600" },
+  npm: { Icon: Package, cls: "border border-zinc-500/25 bg-white/85 text-foreground hover:border-pink-500/50 hover:text-pink-600 dark:bg-zinc-900/60 dark:hover:text-pink-400" },
   private: { Icon: Lock, cls: "border border-zinc-500/25 text-muted-foreground" },
 };
 
@@ -143,7 +149,7 @@ export function KeyNumbers({ items }: { items: { value: string; label: string }[
     <div className="not-prose grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-zinc-500/15 bg-zinc-500/10 font-poppins sm:grid-cols-3 xl:grid-cols-6">
       {items.map((n) => (
         <div key={n.label} className="flex flex-col gap-1 bg-white/85 px-5 py-4 dark:bg-zinc-900/60">
-          <span className="text-[28px] font-bold leading-none tracking-tight text-foreground tabular-nums">{n.value}</span>
+          <span className="text-[28px] font-bold leading-none tracking-tight text-foreground tabular-nums"><bdi dir="ltr">{n.value}</bdi></span>
           <span className="text-[13px] leading-snug text-muted-foreground">{n.label}</span>
         </div>
       ))}

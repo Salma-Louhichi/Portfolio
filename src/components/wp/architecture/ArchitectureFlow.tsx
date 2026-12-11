@@ -107,6 +107,12 @@ const KIND: Record<NodeKind, { color: string; label: string }> = {
 
 const NODE_W = 168;
 const NODE_H = 56;
+/** Sizes are known, so React Flow must not hide and re-measure the boxes each time they change
+ *  (they sometimes stayed hidden) */
+const fixedSize = (width: number, height: number) => ({
+  style: { width, height },
+  measured: { width, height },
+});
 const PINK = "#ec4899";
 // keeps the drawing clear of the zoom buttons on the left
 const FIT_PADDING = { top: "16px", bottom: "16px", left: "52px", right: "16px" } as const;
@@ -273,7 +279,7 @@ const nodeTypes = { box: BoxNode, layer: LayerNode };
 
 // ─── Replay of a request (walks the steps in dependency order) ──────────────
 
-type LogLine = { t: number; node: string; text: string; done?: boolean };
+type LogLine = { id?: string; t: number; node: string; text: string; done?: boolean };
 
 const useSimulation = (graph: ArchitectureGraph) => {
   const [status, setStatus] = useState<Record<string, Status>>({});
@@ -312,7 +318,7 @@ const useSimulation = (graph: ArchitectureGraph) => {
         setActiveEdges((a) => [...a, ...edges]);
         setLog((l) => [
           ...l,
-          { t: performance.now() - t0, node: s.node, text: s.log },
+          { t: performance.now() - t0, id: s.id, node: s.node, text: s.log },
         ]);
         const [min, max] = s.ms ?? [650, 1050];
         timers.current.push(
@@ -428,7 +434,7 @@ const Canvas = ({
       type: "layer",
       position: { x: g.x, y: g.y },
       data: { label: g.label, kind: g.kind, dimmed: false },
-      style: { width: g.w, height: g.h },
+      ...fixedSize(g.w, g.h),
       selectable: false,
       draggable: false,
       zIndex: 0,
@@ -446,7 +452,7 @@ const Canvas = ({
         dimmed: simOn && !involved.has(n.id),
         selected: selected === n.id,
       },
-      style: { width: n.w ?? NODE_W, height: NODE_H },
+      ...fixedSize(n.w ?? NODE_W, NODE_H),
       zIndex: 1,
     }));
     return [...groups, ...boxes];
@@ -642,7 +648,8 @@ const Feed = ({ graph, sim }: { graph: ArchitectureGraph; sim: SimState }) => {
           >
             <span dir="ltr" className="inline-block text-zinc-500">{fmt(l.t)}</span>{" "}
             {!l.done && <span className="text-pink-400">{label(l.node)} </span>}
-            {l.done ? simT?.done : l.text}
+            {/* looked up here: the replay can start before the translation has loaded */}
+            {l.done ? simT?.done : (graph.sim?.steps.find((s) => s.id === l.id)?.log ?? l.text)}
           </p>
         ))}
       </div>
