@@ -2,6 +2,28 @@
 type Lang = "en" | "fr" | "de" | "ar";
 
 export const FEATURED_TEXTS: Record<string, Record<Lang, string[]>> = {
+  proofline: {
+    en: [
+      "<b>Six AI agents</b> turn user stories and an OpenAPI spec into API and browser tests, run them in a <b>sandbox</b> and sort every failure.",
+      "Bug reports are filed <b>only after a person approves them</b>; on 20 planted bugs the reference run found <b>14</b>, for <b>$0.24</b>.",
+      "Multi-company service with FastAPI, PostgreSQL, Playwright and MCP, deployed on <b>Azure with Terraform</b>.",
+    ],
+    fr: [
+      "<b>Six agents IA</b> transforment des user stories et une spec OpenAPI en tests API et navigateur, les exécutent dans un <b>bac à sable</b> et trient chaque échec.",
+      "Les rapports de bug ne sont déposés <b>qu'après validation par une personne</b> ; sur 20 bugs plantés, le run de référence en trouve <b>14</b>, pour <b>0,24 $</b>.",
+      "Service multi-entreprise avec FastAPI, PostgreSQL, Playwright et MCP, déployé sur <b>Azure avec Terraform</b>.",
+    ],
+    de: [
+      "<b>Sechs KI-Agenten</b> machen aus User Stories und einer OpenAPI-Spezifikation API- und Browsertests, führen sie in einer <b>Sandbox</b> aus und ordnen jeden Fehlschlag ein.",
+      "Bugreports werden <b>erst nach Freigabe durch einen Menschen</b> eingereicht; von 20 eingebauten Bugs fand der Referenzlauf <b>14</b>, für <b>0,24 $</b>.",
+      "Mandantenfähiger Dienst mit FastAPI, PostgreSQL, Playwright und MCP, auf <b>Azure mit Terraform</b> bereitgestellt.",
+    ],
+    ar: [
+      "<b>ستة وكلاء ذكاء اصطناعي</b> يحوّلون قصص المستخدم ومواصفات OpenAPI إلى اختبارات API ومتصفح، ويشغّلونها في <b>بيئة معزولة</b> ويصنّفون كل فشل.",
+      "لا تُرفع تقارير الأخطاء <b>إلا بعد موافقة شخص عليها</b>؛ ومن 20 خطأً مزروعاً وجد التشغيل المرجعي <b>14</b> بتكلفة <b>0.24 دولار</b>.",
+      "خدمة متعددة الشركات بـ FastAPI وPostgreSQL وPlaywright وMCP، منشورة على <b>Azure باستخدام Terraform</b>.",
+    ],
+  },
   talentyz: {
     en: [
       "Multi-tenant talent-development platform built at JeelQuest, <b>from design to production</b>.",

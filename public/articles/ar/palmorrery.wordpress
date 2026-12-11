@@ -16,7 +16,7 @@ Palmorrery — نظام شمسي ثلاثي الأبعاد تقوده بيدك
 <!-- /wp:spacer -->
 
 <!-- wp:html -->
-<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "النظام الشمسي باليد — كسوف الشمس القادم محسوباً في المتصفح"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "تعليم إيماءة — نموذجان يتعلمان إشارة جديدة في المتصفح ثم يعرضان نتيجتهما"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "صف مباشر — طالبة تتحكم في عرض الجميع دون خادم خاص"}]}'></div>
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "النظام الشمسي باليد — كسوف الشمس القادم محسوباً في المتصفح"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "تعليم إيماءة — نموذجان يتعلمان إشارة جديدة في المتصفح ثم يعرضان نتيجتهما"}]}'></div>
 <!-- /wp:html -->
 
 <!-- wp:spacer {"height":"32px"} -->

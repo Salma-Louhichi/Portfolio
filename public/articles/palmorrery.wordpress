@@ -16,7 +16,7 @@ Palmorrery — a 3D solar system you steer with your hand
 <!-- /wp:spacer -->
 
 <!-- wp:html -->
-<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Solar System, steered by hand — the next solar eclipse, calculated in the browser"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Teach a gesture — two models learn a new hand sign in the browser, then show how well they did"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "Live classroom — a student takes control of everyone&#39;s view, with no server of its own"}]}'></div>
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Solar System, steered by hand — the next solar eclipse, calculated in the browser"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Teach a gesture — two models learn a new hand sign in the browser, then show how well they did"}]}'></div>
 <!-- /wp:html -->
 
 <!-- wp:spacer {"height":"32px"} -->

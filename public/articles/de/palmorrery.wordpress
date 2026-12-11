@@ -16,7 +16,7 @@ Palmorrery — ein 3D-Sonnensystem, das du mit der Hand steuerst
 <!-- /wp:spacer -->
 
 <!-- wp:html -->
-<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Das Sonnensystem, mit der Hand gesteuert — die nächste Sonnenfinsternis, im Browser berechnet"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Eine Geste beibringen — zwei Modelle lernen im Browser ein neues Handzeichen und zeigen ihr Ergebnis"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "Live-Unterricht — eine Schülerin steuert die Ansicht aller, ganz ohne eigenen Server"}]}'></div>
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Das Sonnensystem, mit der Hand gesteuert — die nächste Sonnenfinsternis, im Browser berechnet"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Eine Geste beibringen — zwei Modelle lernen im Browser ein neues Handzeichen und zeigen ihr Ergebnis"}]}'></div>
 <!-- /wp:html -->
 
 <!-- wp:spacer {"height":"32px"} -->

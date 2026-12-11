@@ -16,7 +16,7 @@ Palmorrery — un système solaire 3D piloté de la main
 <!-- /wp:spacer -->
 
 <!-- wp:html -->
-<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Le système solaire piloté de la main — la prochaine éclipse solaire, calculée dans le navigateur"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Apprendre un geste — deux modèles apprennent un nouveau signe dans le navigateur, puis montrent leurs résultats"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "Classe en direct — un élève prend le contrôle de la vue de tous, sans serveur dédié"}]}'></div>
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Le système solaire piloté de la main — la prochaine éclipse solaire, calculée dans le navigateur"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Apprendre un geste — deux modèles apprennent un nouveau signe dans le navigateur, puis montrent leurs résultats"}]}'></div>
 <!-- /wp:html -->
 
 <!-- wp:spacer {"height":"32px"} -->
