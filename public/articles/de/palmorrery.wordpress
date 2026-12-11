@@ -1,0 +1,84 @@
+Palmorrery — ein 3D-Sonnensystem, das du mit der Hand steuerst
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Überblick</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Öffne die Hand, um ein Planetensystem zu zerlegen, greife ein Teil mit zwei Fingern heraus, drehe die Faust, um durch die Zeit zu reisen. Palmorrery ist eine per Webcam gesteuerte 3D-App, deren Handerkennung komplett im Browser läuft: Das Video verlässt das Gerät nie. Die Planetenpositionen sind mit NASA-Daten geprüft, und der Betrieb kostet nichts. Die App ist auf Englisch, Französisch und Arabisch online und funktioniert auch mit Maus, Touch oder Tastatur.", "links": [{"kind": "live", "label": "Live-Demo", "href": "https://salma-louhichi.github.io/Palmorrery/"}, {"kind": "github", "label": "Code ansehen", "href": "https://github.com/Salma-Louhichi/Palmorrery"}, {"kind": "npm", "label": "npm", "href": "https://www.npmjs.com/package/@palmorrery/gesture-engine"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "60 fps", "label": "während der Handerkennung (M1 MacBook Air, echte Webcam)"}, {"value": "65 ms", "label": "mittlere Verzögerung (Median) von der Kamera zur 3D-Szene"}, {"value": "93,6 %", "label": "von 3.662 bewerteten Bildern richtig erkannt, in 4 Aufnahmen einer einzigen Person"}, {"value": "54 / 54", "label": "Finsternisse von 2017 bis 2028 berechnet, wie im Katalog der NASA"}, {"value": "472", "label": "automatisierte Tests: 441 Unit-Tests, 31 im echten Browser"}, {"value": "3", "label": "Sprachen der App, inkl. Arabisch (RTL)"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Das Sonnensystem, mit der Hand gesteuert — die nächste Sonnenfinsternis, im Browser berechnet"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Eine Geste beibringen — zwei Modelle lernen im Browser ein neues Handzeichen und zeigen ihr Ergebnis"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "Live-Unterricht — eine Schülerin steuert die Ansicht aller, ganz ohne eigenen Server"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Was ich gebaut habe</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Hand öffnen zum <b>Zerlegen</b>, zugreifen zum <b>Herausziehen</b>, Faust drehen für die <b>Zeitreise</b>.", "items": [{"icon": "hand", "title": "Acht Handgesten", "text": "Meine Gesten-Engine macht aus den 21 erkannten Punkten einer Hand Merkmale, die nicht von Größe, Position und Drehung abhängen, und wendet dann Regeln und Glättung an."}, {"icon": "orbit", "title": "Der echte Himmel, 1800 bis 2050", "text": "Die Planetenpositionen stammen aus Bahnelementen des NASA JPL und einem Löser für die Kepler-Gleichung. Finsternisse werden im Browser berechnet, nicht aus einer Tabelle gelesen."}, {"icon": "sparkles", "title": "Eigene Gesten beibringen", "text": "Ein Zeichen ist in etwa 20 Sekunden aufgenommen. Zwei Modelle trainieren nebeneinander im Browser, werden an ungesehenen Bildern getestet, und das bessere bleibt."}, {"icon": "users", "title": "Live-Unterricht", "text": "Bis zu 60 Lernende folgen nach einem QR-Scan der Ansicht der Lehrkraft, direkt von Browser zu Browser über WebRTC. Die Lehrkraft kann die Steuerung abgeben."}, {"icon": "layers", "title": "Vier Partikelmodelle", "text": "Sonnensystem, Milchstraße, Erdinneres und Sonne lassen sich zerlegen, mit bis zu 112.000 Partikeln gleichzeitig."}, {"icon": "wifi-off", "title": "Drei Sprachen, offline", "text": "Englisch, Französisch und Arabisch mit gespiegeltem Layout. Die App ist installierbar und funktioniert nach dem ersten Besuch offline."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architektur</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Eine <strong>reine Client-App ohne Backend</strong>: eine Vite-App und drei TypeScript-Pakete, die nichts von der Seite wissen. Handerkennung, maschinelles Lernen und Bahnberechnungen laufen im Browser der Besucher, das hält das Video privat und das Hosting kostenlos. Die Gesten-Engine ist <strong>auf npm veröffentlicht</strong>. Spiele die Lektion ab, um zu sehen, wie die App ein neues Zeichen lernt.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Datenmodell</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualität, Sicherheit & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "472", "caption": "automatisierte Tests (Vitest und Playwright)", "parts": [{"label": "Unit", "value": 441}, {"label": "Browser", "value": 31}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "Bei jedem Push auf main", "steps": ["Lint + Typen", "Tests", "Build", "Größenprüfung", "Deployment", "Tests der Live-Seite"], "caption": "Genau der geprüfte Build wird ausgeliefert, danach laufen die Browsertests erneut auf der Live-Seite", "span": 3}, {"type": "checks", "eyebrow": "Datenschutz &amp; Sicherheit", "icon": "shield-check", "items": ["Kein Konto, kein Tracking, kein Video-Upload", "Strikte Content Security Policy, ohne eval", "Jede Unterrichtsnachricht mit Zod geprüft", "Nur wer die Steuerung hat, bewegt die Ansicht"], "span": 2}, {"type": "chips", "eyebrow": "Performance", "icon": "gauge", "title": "Gemessen, mit Grenzen in der CI", "chips": ["182 KB Startcode", "Grenze: 250 KB", "Lighthouse 94–95 (lokal, mobil)", "Erkennung im Web Worker", "83 ms Verzögerung im p95"], "span": 2}, {"type": "checks", "eyebrow": "Sprachen &amp; Barrierefreiheit", "icon": "languages", "items": ["Über 400 Texte in 3 Sprachen; fehlt einer, scheitert der Build", "axe-core prüft WCAG-2.1-Regeln A und AA", "Maus, Touch und Tastatur", "Reduzierte Bewegung wird unterstützt"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Fazit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Ein lokal bestandener Test kann einen Produktionsfehler verbergen.</strong> Mein Offline-Modus war nur auf der Live-Seite defekt; die Tests nach dem Deployment fanden es, und der Build prüft es jetzt.", "<strong>Maschinelles Lernen ist nicht automatisch besser.</strong> In meinen Aufnahmen lagen einfache Regeln (92,3 %) gleichauf mit k-NN (92,6 %) und einem neuronalen Netz (92,4 %); ich nutze es daher nur für selbst erstellte Gesten."], "next": ["Aufnahmen mit mehreren Personen, Hauttönen und Lichtverhältnissen machen: Die Genauigkeit über die Hände einer Person hinaus ist noch unbekannt.", "Zwei Personen im Unterricht gemeinsam steuern lassen, mit Regeln für widersprüchliche Bewegungen."]}'></div>
+<!-- /wp:html -->

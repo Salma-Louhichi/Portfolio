@@ -4,6 +4,8 @@ import { igamezArchitecture, igamezDataModel } from "./igamez";
 import { mcdArchitecture, mcdDataModel } from "./mon-constat-digital";
 import { patchproofArchitecture, patchproofDataModel } from "./patchproof";
 import { alzcareArchitecture, alzcareDataModel } from "./alzcare";
+import { prooflineArchitecture, prooflineDataModel } from "./proofline";
+import { palmorreryArchitecture, palmorreryDataModel } from "./palmorrery";
 
 /** Diagrams that articles can embed with data-props='{"graph": "<id>"}' */
 export const architectureGraphs: Record<string, ArchitectureGraph> = {
@@ -15,6 +17,10 @@ export const architectureGraphs: Record<string, ArchitectureGraph> = {
   [mcdDataModel.id]: mcdDataModel,
   [patchproofArchitecture.id]: patchproofArchitecture,
   [patchproofDataModel.id]: patchproofDataModel,
+  [prooflineArchitecture.id]: prooflineArchitecture,
+  [prooflineDataModel.id]: prooflineDataModel,
+  [palmorreryArchitecture.id]: palmorreryArchitecture,
+  [palmorreryDataModel.id]: palmorreryDataModel,
   [alzcareArchitecture.id]: alzcareArchitecture,
   [alzcareDataModel.id]: alzcareDataModel,
 };

@@ -1,0 +1,84 @@
+Palmorrery — a 3D solar system you steer with your hand
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Open your hand to take a planet system apart, pinch to pull a piece out, twist your fist to travel in time. Palmorrery is a 3D app controlled through a webcam, with all hand tracking running inside the browser: the video never leaves the device. Planet positions are checked against NASA data, and the whole project runs for $0. It is live in English, French and Arabic, and also works with a mouse, touch or the keyboard.", "links": [{"kind": "live", "label": "Live demo", "href": "https://salma-louhichi.github.io/Palmorrery/"}, {"kind": "github", "label": "View code", "href": "https://github.com/Salma-Louhichi/Palmorrery"}, {"kind": "npm", "label": "npm", "href": "https://www.npmjs.com/package/@palmorrery/gesture-engine"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "60 fps", "label": "while tracking a hand (M1 MacBook Air, real webcam)"}, {"value": "65 ms", "label": "median delay from camera to 3D scene"}, {"value": "93.6%", "label": "of 3,662 scored frames recognised correctly, in 4 sessions recorded by one person"}, {"value": "54 / 54", "label": "eclipses from 2017 to 2028 found by calculation, matching NASA&#39;s catalogue"}, {"value": "472", "label": "automated tests: 441 unit, 31 in a real browser"}, {"value": "3", "label": "interface languages, incl. Arabic right-to-left"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Solar System, steered by hand — the next solar eclipse, calculated in the browser"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Teach a gesture — two models learn a new hand sign in the browser, then show how well they did"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "Live classroom — a student takes control of everyone&#39;s view, with no server of its own"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Open your hand to <b>explode</b>, pinch to <b>pull out</b>, twist your fist to <b>travel in time</b>.", "items": [{"icon": "hand", "title": "Eight hand gestures", "text": "My gesture engine turns the 21 points found on a hand into features that ignore its size, position and rotation, then applies rules and smoothing."}, {"icon": "orbit", "title": "The real sky, 1800 to 2050", "text": "Planet positions come from NASA JPL orbital elements and a Kepler equation solver. Eclipses are calculated in the browser, not read from a table."}, {"icon": "sparkles", "title": "Teach your own gesture", "text": "Record a sign in about 20 seconds. Two models train side by side in the browser, are tested on frames they have not seen, and the better one is kept."}, {"icon": "users", "title": "Live classroom", "text": "Up to 60 students follow the teacher&#39;s view after scanning a QR code, browser to browser over WebRTC. The teacher can hand control to a student."}, {"icon": "layers", "title": "Four particle models", "text": "Solar System, Milky Way, Earth Interior and the Sun can each be taken apart, with up to 112,000 particles drawn at once."}, {"icon": "wifi-off", "title": "Three languages, offline", "text": "English, French and Arabic with a mirrored layout. The app can be installed and works offline after the first visit."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>A <strong>client-only app with no back end</strong>: one Vite app and three TypeScript packages that know nothing about the page. Hand tracking, machine learning and orbital calculations all run in the visitor's browser, which keeps the video private and hosting free. The gesture engine is <strong>published on npm</strong>. Replay the lesson to see how the app learns a new sign.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "472", "caption": "automated tests (Vitest and Playwright)", "parts": [{"label": "Unit", "value": 441}, {"label": "Browser", "value": 31}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "Every push to main", "steps": ["Lint + types", "Tests", "Build", "Size check", "Deploy", "Live site tests"], "caption": "The exact build that passed is deployed, then the browser tests run again on the live site", "span": 3}, {"type": "checks", "eyebrow": "Privacy &amp; security", "icon": "shield-check", "items": ["No account, no tracking, no video upload", "Strict Content Security Policy, without eval", "Every classroom message validated with Zod", "Only the student in control can move the view"], "span": 2}, {"type": "chips", "eyebrow": "Performance", "icon": "gauge", "title": "Measured, with limits in CI", "chips": ["182 KB start-up code", "250 KB limit", "Lighthouse 94–95 (local, mobile)", "Tracking in a Web Worker", "83 ms delay at p95"], "span": 2}, {"type": "checks", "eyebrow": "Languages &amp; accessibility", "icon": "languages", "items": ["400+ messages in 3 languages; a missing one fails the build", "axe-core checks WCAG 2.1 A and AA rules", "Mouse, touch and keyboard controls", "Reduced motion supported"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>A test that passes locally can hide a production bug.</strong> My offline mode broke on the live site only; the tests that run after deployment caught it, and the build now checks for it.", "<strong>Machine learning is not automatically better.</strong> On my recordings, simple rules (92.3%) matched k-NN (92.6%) and a neural network (92.4%), so I use learning only for the gestures visitors create."], "next": ["Record sessions with several people, skin tones and lighting conditions: accuracy beyond one person&#39;s hands is still unknown.", "Let two people steer together in a class, with rules for conflicting movements."]}'></div>
+<!-- /wp:html -->

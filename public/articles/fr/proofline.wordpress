@@ -1,0 +1,84 @@
+Proofline — des agents IA, des user stories aux tests exécutés et aux bugs validés par un humain
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Aperçu</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Écrire des tests à partir des exigences prend du temps, et les tests écrits par une IA échouent souvent parce que c&#39;est le test qui est faux, pas l&#39;application. Proofline est un service web multi-entreprise où six agents IA planifient, écrivent et exécutent des tests d&#39;API et de navigateur dans un bac à sable, trient chaque échec et rédigent des rapports de bugs qu&#39;une personne doit approuver. Sur un benchmark de 20 bugs introduits volontairement, l&#39;exécution de référence en a trouvé 14, avec 3 faux rapports, pour 0,24 $. Le projet est en cours : déployé sur Azure, sans client externe pour l&#39;instant.", "links": [{"kind": "github", "label": "Voir le code", "href": "https://github.com/Salma-Louhichi/Proofline"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "14 / 20", "label": "bugs introduits trouvés par l&#39;exécution de référence, avec 3 faux rapports (14 à 18 ensuite)"}, {"value": "2 / 20", "label": "trouvés par Schemathesis, un générateur de tests sans IA, avec 11 faux rapports"}, {"value": "0,24 $", "label": "coût du modèle pour cette exécution de référence"}, {"value": "6", "label": "agents IA spécialisés"}, {"value": "594", "label": "tests automatisés, dont 17 sur de vrais conteneurs Docker"}, {"value": "4", "label": "langues sur le site public, dont l&#39;arabe de droite à gauche"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/proofline/1.webp", "alt": "Tableau de bord du projet — critères d&#39;acceptation validés, bugs trouvés, temps gagné et coût au fil des exécutions nocturnes"}, {"src": "/project-photos/proofline/2.webp", "alt": "Journal d&#39;audit — qui s&#39;est connecté, a lancé des exécutions et approuvé chaque rapport ; en ajout seul, exportable en CSV ou JSON"}, {"src": "/project-photos/proofline/3.webp", "alt": "Revue d&#39;une exécution — les rapports de bugs attendent une personne, avec leurs preuves et une approbation signée"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Ce que j'ai construit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "User stories → <b>planifier</b> → <b>écrire</b> → <b>exécuter</b> en bac à sable → <b>trier</b> → une personne <b>approuve</b>.", "items": [{"icon": "file-check", "title": "Des tests issus des exigences", "text": "Les user stories et un document OpenAPI deviennent des tests d&#39;API pytest et des tests de navigateur Playwright. Une recherche hybride (BM25 + vecteurs) trouve les opérations utiles."}, {"icon": "lock", "title": "Exécution isolée", "text": "En local, chaque lot de tests écrits par l&#39;IA tourne dans un conteneur Docker non-root, en lecture seule, qui n&#39;atteint que l&#39;application testée."}, {"icon": "radar", "title": "Tri avec preuves", "text": "Le code traite d&#39;abord les tests instables et les endpoints inventés ; un agent analyste juge le reste. Le relecteur voit la vraie requête, la réponse et les captures."}, {"icon": "key-round", "title": "Approbation humaine signée", "text": "Chaque approbation est une signature Ed25519 sur le titre et le texte exacts : un seul mot changé ensuite, et le dépôt du rapport est refusé."}, {"icon": "line-chart", "title": "Historique entre exécutions", "text": "Nouveaux échecs, corrigés, toujours en échec. Les bugs connus renvoient à leur premier rapport ; les tests instables dans 2 des 5 dernières exécutions sont mis en quarantaine."}, {"icon": "building-2", "title": "Espaces par entreprise", "text": "Projets, quatre rôles, clés d&#39;API, limites mensuelles et journal d&#39;audit exportable par organisation. Une GitHub Action rend compte sur les pull requests."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Un seul code Python, <strong>deux processus principaux</strong> : un service web FastAPI et un worker en arrière-plan. PostgreSQL conserve l'état et sert aussi de file d'attente, donc aucun broker de messages. Les agents n'atteignent leurs outils que par des <strong>serveurs MCP</strong>, ce qui limite ce qu'un modèle peut faire. Rejouez une approbation pour suivre un rapport de bug, du clic du relecteur au ticket créé.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Modèle de données</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualité, sécurité & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "594", "caption": "tests automatisés, avec un seuil de couverture de 85 %", "parts": [{"label": "Unitaires &amp; web", "value": 577}, {"label": "Intégration Docker", "value": 17}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "Chaque fusion dans main est déployée", "steps": ["ruff + mypy", "pytest", "pip-audit", "gitleaks", "Terraform", "Smoke test"], "caption": "GitHub se connecte à Azure par OIDC, sans mot de passe cloud stocké", "span": 3}, {"type": "checks", "eyebrow": "Sécurité de l&#39;IA", "icon": "lock", "items": ["Les tests générés ne tournent que dans le bac à sable", "Coût plafonné par exécution (1,50 $ par défaut)", "Une application piège teste l&#39;injection de prompt", "Secrets masqués dans les requêtes enregistrées"], "span": 2}, {"type": "checks", "eyebrow": "Accès &amp; secrets", "icon": "shield-check", "items": ["OpenID Connect, sessions côté serveur", "Sécurité au niveau des lignes entre entreprises", "Clés d&#39;API hachées, sans droit d&#39;approuver", "Jetons des clients chiffrés (AES-256-GCM)"], "span": 2}, {"type": "chips", "eyebrow": "Benchmark", "icon": "gauge", "title": "20 bugs introduits, résultats dans le dépôt", "chips": ["37 critères d&#39;acceptation", "Comparaison à Schemathesis", "Essais sans recherche, explorateur ou réparation", "Workflow planifié", "Coût par agent (OpenTelemetry)"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>À retenir</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Le nombre de bugs trouvés est un score trompeur à lui seul.</strong> Sans la spécification de l&#39;API, les agents « trouvaient » 19 bugs sur 20, mais avec 45 faux rapports : premiers sur le papier, les moins utilisables en pratique.", "Vérifier <strong>le système en marche, pas la configuration</strong>. Mon worker était réglé à zéro copie, mais Azure en gardait une active, à environ 2,60 $ par jour, jusqu&#39;à ce que je lise la facture."], "next": ["Créer un exécuteur hébergé par les clients : aujourd&#39;hui, la version Azure ne peut tester que la boutique d&#39;exemple, pas une application sur Internet.", "Lancer chaque configuration du benchmark plusieurs fois et publier des moyennes, car les résultats varient d&#39;une exécution à l&#39;autre."]}'></div>
+<!-- /wp:html -->

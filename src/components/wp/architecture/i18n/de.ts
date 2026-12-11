@@ -1185,6 +1185,358 @@ const overlays: GraphOverlays = {
   },
   "steps": {},
   "edges": {}
+ },
+ "proofline": {
+  "groups": {
+   "g-data": "Daten",
+   "g-client": "Clients",
+   "g-gateway": "Webprozess · ohne Modellschlüssel und Docker-Zugriff",
+   "g-services": "Worker und seine Werkzeuge · MCP über stdio",
+   "g-run": "Testlauf · isoliert",
+   "g-ext": "Extern"
+  },
+  "nodes": {
+   "ci": {
+    "about": "Startet einen Lauf bei einem Pull Request oder nach einem Deployment und meldet sich mit einem Check und einem laufend aktualisierten Kommentar zurück.",
+    "points": [
+     "Ein API-Schlüssel kann Läufe starten und lesen, aber nichts freigeben"
+    ]
+   },
+   "browser": {
+    "about": "Hier werden Belege gelesen, Bugreports bearbeitet und dann freigegeben oder abgelehnt.",
+    "points": [
+     "Helles und dunkles Design",
+     "Öffentliche Seiten auf Englisch, Französisch, Deutsch und Arabisch"
+    ],
+    "talksTo": [
+     "API und Web-App",
+     "Identitätsanbieter"
+    ]
+   },
+   "api": {
+    "about": "Liefert die Seiten und die REST-API, verwaltet Anmeldung und Rollen und signiert Freigaben. Dieser Prozess hat weder Modellschlüssel noch Docker-Zugriff.",
+    "points": [
+     "Vier Rollen: Owner, Admin, Reviewer, Viewer",
+     "Freigaben mit Ed25519 über den exakten Titel und Text signiert"
+    ],
+    "talksTo": [
+     "PostgreSQL",
+     "Browser",
+     "CI"
+    ]
+   },
+   "pg": {
+    "about": "Läufe, Berichte, Organisationen und das Audit-Log. Zugleich die Warteschlange, daher ist kein Message-Broker nötig.",
+    "points": [
+     "Row-Level-Security trennt die Daten der Organisationen",
+     "Die Anwendung kann Audit-Einträge hinzufügen, aber nicht ändern oder löschen"
+    ]
+   },
+   "search": {
+    "about": "Findet die User Storys und API-Operationen, die für einen Test wichtig sind: Stichwort- (BM25) und Vektortreffer, per Reciprocal Rank Fusion vereint."
+   },
+   "worker": {
+    "about": "Übernimmt Läufe und führt sie Schritt für Schritt aus: planen, erkunden, schreiben, ausführen, einordnen, berichten. Jeder Schritt kann nach einem Absturz fortgesetzt werden.",
+    "points": [
+     "Was beweisbar ist (instabile Tests, erfundene Endpunkte), entscheidet der Code, bevor ein Modell gefragt wird",
+     "Ein Kostenlimit pro Lauf, standardmäßig 1,50 $"
+    ],
+    "talksTo": [
+     "PostgreSQL",
+     "Azure OpenAI",
+     "MCP-Server"
+    ]
+   },
+   "specs": {
+    "about": "Lässt einen Agenten die Storys und die Operationen des OpenAPI-Dokuments durchsuchen.",
+    "talksTo": [
+     "Exportierter Suchindex"
+    ]
+   },
+   "pw": {
+    "about": "Lässt den Explorer-Agenten die Anwendung durchgehen und eine Sitemap erstellen. Braucht Docker, daher ist dieser Schritt auf Azure aus.",
+    "talksTo": [
+     "Getestete Anwendung"
+    ]
+   },
+   "runnermcp": {
+    "about": "Schreibt die Testdateien und startet isolierte Ausführungen.",
+    "talksTo": [
+     "Docker oder der Azure-Job"
+    ]
+   },
+   "trackermcp": {
+    "about": "Legt Tickets und den Pull Request mit Tests an, aber nur mit gültiger signierter Freigabe. Nachträglich geänderter Inhalt wird abgelehnt."
+   },
+   "app": {
+    "about": "Die geprüfte Anwendung. ShopLite, ein kleiner Beispielshop, ist das Benchmark-Ziel: 20 Bugs wurden darin eingebaut."
+   },
+   "runner": {
+    "about": "Führt einen Stapel KI-geschriebener Tests isoliert aus und zeichnet jede HTTP-Anfrage auf, mit maskierten Geheimnissen.",
+    "points": [
+     "Lokal: ein schreibgeschützter Docker-Container ohne Root-Rechte, der nur die getestete Anwendung erreicht",
+     "Auf Azure: ein eigener Container-Apps-Job, der seine Tests mit einem Einmal-Token holt; die Isolation ist schwächer als mit lokalem Docker"
+    ],
+    "talksTo": [
+     "Getestete Anwendung"
+    ]
+   },
+   "idp": {
+    "about": "Anmeldung für Unternehmen. Das Deployment hinterlegt die öffentlichen Schlüssel des Anbieters, daher muss der Server ihn nie aufrufen und das Azure-Netz bleibt geschlossen."
+   },
+   "otel": {
+    "about": "Traces jedes Schritts, mit Tokens und Kosten pro Agent."
+   },
+   "aoai": {
+    "about": "Das Modell hinter den Agenten: Planung, Schreiben, Einordnung und Berichte."
+   },
+   "trackers": {
+    "about": "Freigegebene Bugs werden hier zu Tickets. Das Token jedes Projekts ist mit AES-256-GCM verschlüsselt."
+   }
+  },
+  "steps": {
+   "s1": "„Approve and file“ → POST /review/{run_id}/bugs/{bug_id} mit bearbeitetem Titel und Text",
+   "s2": "Sitzung, Reviewer-Rolle, Herkunft der Anfrage und Organisation geprüft",
+   "s3": "Titel und Text mit SHA-256 gehasht · Freigabe mit Ed25519 signiert",
+   "s4": "Freigabe in approvals gespeichert · Entscheidung in audit_events ergänzt",
+   "s5": "Nur die aktualisierte Bug-Karte kommt zurück; HTMX tauscht sie in der Seite aus",
+   "s6": "Alles entschieden → der Lauf geht in die Veröffentlichung, übernommen mit einem bedingten SQL-UPDATE",
+   "s7": "Signatur mit dem öffentlichen Schlüssel geprüft; geänderter Inhalt würde abgelehnt",
+   "s8": "Ticket in GitHub, Jira oder Linear angelegt",
+   "s9": "Ticket-URL in bug_reports gespeichert",
+   "s10": "Die offene Seite fragt alle 5 Sekunden nach Neuem und zeigt den Link"
+  },
+  "edges": {
+   "ci>api": "REST · API-Schlüssel",
+   "api>otel": "Traces",
+   "worker>otel": "Traces",
+   "worker>pg": "SQL · Lease, Heartbeat",
+   "runnermcp>runner": "docker run · Azure-Job"
+  }
+ },
+ "proofline-data": {
+  "groups": {
+   "d-org": "Organisation",
+   "d-run": "Projekte & Läufe",
+   "d-res": "Ergebnisse & Entscheidungen"
+  },
+  "nodes": {
+   "user": {
+    "about": "Eine über den Identitätsanbieter angemeldete Person. Eine Mitgliedschaft verbindet sie mit jeder Organisation, mit einer Rolle: Owner, Admin, Reviewer oder Viewer."
+   },
+   "key": {
+    "about": "Lässt die CI Läufe starten und lesen. Einmal angezeigt, als Hash gespeichert, widerrufbar."
+   },
+   "org": {
+    "about": "Ein Kunde. Kundenzeilen tragen seine ID, und PostgreSQL prüft sie per Row-Level-Security hinter dem Filter der Anwendung noch einmal.",
+    "points": [
+     "Anfragen beginnen ohne Zugriff auf eine Organisation",
+     "Eine Abfrage ohne Filter liefert keine Zeilen"
+    ]
+   },
+   "audit": {
+    "about": "Wer was wann getan hat: Anmeldungen, Mitglieder, Schlüssel, Läufe und jede Entscheidung. Export als CSV oder JSON."
+   },
+   "project": {
+    "about": "Eine zu testende Anwendung: Basis-URL, User Storys, OpenAPI-Dokument, Testzugang und Zeitplan."
+   },
+   "run": {
+    "about": "Eine Ausführung der Pipeline. Sie behält eine eingefrorene Kopie der Projektkonfiguration, spätere Änderungen wirken nicht zurück."
+   },
+   "file": {
+    "about": "Ein generiertes Testmodul. Unveränderte Storys behalten die Dateien des vorherigen Laufs."
+   },
+   "failure": {
+    "about": "Ein fehlgeschlagener Test mit Wiederholungen, aufgezeichneten Anfragen und einem Urteil: Produktfehler, kaputter Test, instabil oder Umgebung."
+   },
+   "approval": {
+    "about": "Eine signierte Entscheidung über den SHA-256-Hash des exakten Inhalts."
+   },
+   "bug": {
+    "about": "Ein Berichtsentwurf zu einer User Story und einem Akzeptanzkriterium, mit Belegen und nach dem Einreichen der Ticket-URL."
+   }
+  },
+  "steps": {},
+  "edges": {}
+ },
+ "palmorrery": {
+  "groups": {
+   "g-client": "Besuch",
+   "g-app": "Browser · apps/web",
+   "g-pkg": "Pakete · ohne DOM",
+   "g-more": "Ebenfalls im Browser",
+   "g-data": "Browserspeicher",
+   "g-ext": "Außerhalb"
+  },
+  "nodes": {
+   "cam": {
+    "about": "Optional: Die App funktioniert auch mit Maus, Touch und Tastatur. Das Video wird nie hochgeladen.",
+    "talksTo": [
+     "Tracking-Worker"
+    ]
+   },
+   "input": {
+    "about": "Jede Geste hat eine Entsprechung ohne Kamera: ziehen, zoomen, ein Teil anklicken oder die Tastatur nutzen.",
+    "talksTo": [
+     "3D-Bühne"
+    ]
+   },
+   "worker": {
+    "about": "Findet 21 Punkte pro Hand in jedem Kamerabild, abseits des Hauptthreads, damit die 3D-Szene nie einfriert.",
+    "points": [
+     "Etwa 33 ms pro Bild mit einer echten Webcam",
+     "Immer nur ein Bild in Arbeit: verspätete Bilder werden verworfen, nicht eingereiht"
+    ],
+    "talksTo": [
+     "gesture-engine, per postMessage"
+    ]
+   },
+   "control": {
+    "about": "Macht aus einer stabilen Geste eine Aktion: zerlegen, zusammensetzen, drehen, ansehen, herausziehen, zoomen, Modell wechseln oder durch die Zeit reisen.",
+    "talksTo": [
+     "3D-Bühne"
+    ]
+   },
+   "stage": {
+    "about": "Zeichnet Sonnensystem, Milchstraße, Erdinneres und Sonne als Partikel, die sich zerlegen lassen.",
+    "points": [
+     "Etwa 47.000 Partikel im Sonnensystem, 112.000 in der Milchstraße",
+     "60 fps während der Handerkennung (M1 MacBook Air)"
+    ]
+   },
+   "class": {
+    "about": "Die Ansicht der Lehrkraft geht direkt an die Browser der Lernenden: Nachrichten von etwa 200 Byte, 15-mal pro Sekunde.",
+    "points": [
+     "Bis zu 60 Zuschauende pro Klasse",
+     "Die Lehrkraft kann die Steuerung abgeben und zurücknehmen"
+    ],
+    "talksTo": [
+     "Browser der Lernenden",
+     "PeerJS-Server"
+    ]
+   },
+   "engine": {
+    "about": "Macht aus den 21 Punkten Merkmale, die nicht von Größe, Position und Drehung der Hand abhängen; danach folgen Regeln, 120 ms Haltezeit und ein One-Euro-Filter.",
+    "points": [
+     "93,6 % von 3.662 bewerteten Bildern richtig, in 4 Aufnahmen einer einzigen Person",
+     "Die Aufnahmen werden in der CI erneut abgespielt"
+    ]
+   },
+   "orbital": {
+    "about": "Positionen der Planeten und des Mondes für jedes Datum von 1800 bis 2050 sowie die Suche nach Finsternissen.",
+    "points": [
+     "Größter Planetenfehler etwa 0,17° über 80 NASA-Referenzpositionen",
+     "Alle 54 Finsternisse von 2017 bis 2028, wie im NASA-Katalog"
+    ]
+   },
+   "protocol": {
+    "about": "Die Nachrichtenschemas, Raumcodes und die Ratenbegrenzung des Unterrichts. Jede Nachricht wird beim Eintreffen geprüft.",
+    "points": [
+     "8 Nachrichtentypen, je höchstens 4.096 Byte"
+    ]
+   },
+   "trainer": {
+    "about": "Lernt ein eigenes Handzeichen in etwa 20 Sekunden. Zwei Modelle trainieren nebeneinander, das bessere bleibt.",
+    "points": [
+     "Trainiert mit den ersten 80 % jeder Aufnahme, getestet mit den letzten 20 %",
+     "Nur Handpunkte werden behalten, nie ein Bild"
+    ]
+   },
+   "sw": {
+    "about": "Macht die App installierbar und nach dem ersten Besuch offline nutzbar."
+   },
+   "recite": {
+    "about": "Optionale Koranrezitation mit Untertiteln. Vor dem Einschalten wird nichts angefragt.",
+    "talksTo": [
+     "Vers- und Audiodienste"
+    ]
+   },
+   "idb": {
+    "about": "Die beigebrachten Gesten mit ihren Beispielen und dem trainierten Modell. Sie bleiben in diesem Browser."
+   },
+   "ls": {
+    "about": "Die gewählten Sprachen und der Kamerawinkel jedes 3D-Modells."
+   },
+   "cache": {
+    "about": "Die Dateien der App für die Offline-Nutzung."
+   },
+   "students": {
+    "about": "Sie treten per Code, Link oder QR-Code bei und folgen der Ansicht der Lehrkraft.",
+    "talksTo": [
+     "Unterricht (WebRTC)",
+     "PeerJS-Server"
+    ]
+   },
+   "peer": {
+    "about": "Macht die Browser nur miteinander bekannt. Der Unterricht selbst läuft nicht darüber."
+   },
+   "quran": {
+    "about": "Verstexte und Übersetzungen (alquran.cloud) und Audio (cdn.islamic.network), über HTTPS."
+   },
+   "pages": {
+    "about": "Liefert die statische App, kostenlos. Genau der Build, der die CI bestanden hat, wird ausgeliefert."
+   }
+  },
+  "steps": {
+   "s1": "„Eine Geste beibringen…“ → Aktion „Vorheriges Modell“ → Aufnehmen · 1,5 s Countdown, dann 3 s Aufnahme",
+   "s2": "MediaPipe findet 21 Punkte pro Bild; nur die Punkte bleiben, nie das Bild",
+   "s3": "3 weitere Sekunden mit anderen Bewegungen, damit die App lernt, was sie ignorieren soll",
+   "s4": "Jede aufgenommene Hand wird zu 78 Zahlen",
+   "s5": "k-NN und ein neuronales Netz trainieren mit den ersten 80 % und werden mit den letzten 20 % getestet",
+   "s6": "Das genauere Modell wird gewählt · das Zeichen wird live ausprobiert",
+   "s7": "Speichern → Geste, Beispiele und Modell in IndexedDB geschrieben",
+   "s8": "Nächster Besuch: Der Eintrag wird gelesen und seine Struktur geprüft",
+   "s9": "Zeichen 0,4 s gehalten → Aktion ausgelöst",
+   "s10": "Das vorherige 3D-Modell kommt zurück"
+  },
+  "edges": {
+   "input>stage": "DOM-Ereignisse",
+   "worker>engine": "21 Handpunkte",
+   "engine>control": "Gesten",
+   "orbital>stage": "Positionen",
+   "protocol>class": "Prüfung",
+   "engine>trainer": "78 Merkmale",
+   "trainer>idb": "speichern · laden",
+   "stage>ls": "Einstellungen"
+  }
+ },
+ "palmorrery-data": {
+  "groups": {
+   "d-train": "Beigebrachte Gesten · IndexedDB",
+   "d-scene": "3D-Modelle · im Code",
+   "d-class": "Unterricht · nur Nachrichten"
+  },
+  "nodes": {
+   "saved": {
+    "about": "Alles, was der App beigebracht wurde. Die Struktur wird bei jedem Einlesen geprüft."
+   },
+   "gesture": {
+    "about": "Ein Handzeichen mit Namen und einer von 8 Aktionen."
+   },
+   "sample": {
+    "about": "Eine aufgenommene Hand: Bezeichnung, links oder rechts, und 21 Punkte in 3D. Nie ein Bild."
+   },
+   "model": {
+    "about": "Das bessere der beiden trainierten Modelle."
+   },
+   "scene": {
+    "about": "Sonnensystem, Milchstraße, Erdinneres oder Sonne."
+   },
+   "part": {
+    "about": "Ein Teil zum Herausziehen und Nachlesen: ein Planet, ein Spiralarm oder eine Erdschicht."
+   },
+   "room": {
+    "about": "Eine Live-Stunde, in der höchstens eine Person aus der Klasse steuert. Auf einem Server wird nichts gespeichert."
+   },
+   "viewer": {
+    "about": "Folgt der Ansicht der Lehrkraft, kann zeigen, sich melden und die Steuerung erhalten."
+   },
+   "message": {
+    "about": "JSON, höchstens 4.096 Byte, beim Eintreffen mit Zod geprüft."
+   }
+  },
+  "steps": {},
+  "edges": {}
  }
 };
 

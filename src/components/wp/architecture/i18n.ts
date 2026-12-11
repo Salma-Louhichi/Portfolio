@@ -91,4 +91,14 @@ export const SIM_I18N: Record<string, Partial<Record<ArchLang, SimText>>> = {
     de: { title: "Ein Sensor erkennt um 03:10 Bewegung an der Haustür", button: "Warnung abspielen", done: "Fertig: eine verlässliche Warnung für die Ärztin — nie doppelt, nie verloren" },
     ar: { title: "حساس يكشف حركة عند الباب الأمامي في 03:10", button: "إعادة تشغيل تنبيه", done: "انتهى: تنبيه موثوق للطبيب — دون تكرار ودون ضياع" },
   },
+  proofline: {
+    fr: { title: "Une personne approuve un rapport de bug", button: "Rejouer une approbation", done: "Terminé : le ticket contient exactement ce qui a été signé, et la décision figure dans le journal d'audit" },
+    de: { title: "Ein Bugreport wird freigegeben", button: "Freigabe abspielen", done: "Fertig: Das Ticket enthält genau das, was signiert wurde, und die Entscheidung steht im Audit-Log" },
+    ar: { title: "مراجع يعتمد تقرير خطأ", button: "إعادة تشغيل اعتماد", done: "انتهى: تحتوي التذكرة على ما وُقّع بالضبط، والقرار مسجل في سجل التدقيق" },
+  },
+  palmorrery: {
+    fr: { title: "Un visiteur apprend « pouce levé » à l'application", button: "Rejouer la leçon", done: "Terminé : un nouveau geste appris, testé et enregistré sans qu'aucune image ne quitte le navigateur" },
+    de: { title: "Der App wird „Daumen hoch“ beigebracht", button: "Lektion abspielen", done: "Fertig: eine neue Geste gelernt, getestet und gespeichert, ohne dass ein Bild den Browser verlässt" },
+    ar: { title: "زائر يعلّم التطبيق إشارة «إبهام مرفوع»", button: "إعادة تشغيل الدرس", done: "انتهى: إيماءة جديدة تعلّمها التطبيق واختبرها وحفظها دون أن تغادر أي صورة المتصفح" },
+  },
 };

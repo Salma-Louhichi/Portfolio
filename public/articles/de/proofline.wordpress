@@ -1,0 +1,84 @@
+Proofline — KI-Agenten, die aus User Storys Tests und von Menschen freigegebene Bugreports machen
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Überblick</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Tests aus Anforderungen zu schreiben dauert lange, und von KI geschriebene Tests scheitern oft, weil der Test falsch ist, nicht die Anwendung. Proofline ist ein Webdienst für mehrere Unternehmen, in dem sechs KI-Agenten API- und Browsertests planen, schreiben und in einer Sandbox ausführen, jeden Fehler einordnen und Bugreports entwerfen, die ein Mensch freigeben muss. In einem Benchmark mit 20 absichtlich eingebauten Bugs fand der Referenzlauf 14, mit 3 falschen Meldungen, für 0,24 $. Das Projekt ist in Arbeit: auf Azure bereitgestellt, noch ohne externe Kunden.", "links": [{"kind": "github", "label": "Code ansehen", "href": "https://github.com/Salma-Louhichi/Proofline"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "14 / 20", "label": "eingebaute Bugs im Referenzlauf gefunden, mit 3 falschen Meldungen (später 14 bis 18)"}, {"value": "2 / 20", "label": "gefunden von Schemathesis, einem Testgenerator ohne KI, mit 11 falschen Meldungen"}, {"value": "0,24 $", "label": "Modellkosten dieses Referenzlaufs"}, {"value": "6", "label": "spezialisierte KI-Agenten"}, {"value": "594", "label": "automatisierte Tests, davon 17 gegen echte Docker-Container"}, {"value": "4", "label": "Sprachen auf der öffentlichen Website, inkl. Arabisch (RTL)"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/proofline/1.webp", "alt": "Projekt-Dashboard — erfüllte Akzeptanzkriterien, gefundene Bugs, gesparte Zeit und Kosten der nächtlichen KI-Testläufe"}, {"src": "/project-photos/proofline/2.webp", "alt": "Audit-Log — wer sich angemeldet, Läufe gestartet und Bugreports freigegeben hat; nur anfügbar, als CSV oder JSON exportierbar"}, {"src": "/project-photos/proofline/3.webp", "alt": "Prüfung eines Laufs — entworfene Bugreports warten auf einen Menschen, mit Belegen und signierter Freigabe"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Was ich gebaut habe</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Storys → <b>planen</b> → <b>schreiben</b> → in der Sandbox <b>ausführen</b> → <b>einordnen</b> → ein Mensch <b>gibt frei</b>.", "items": [{"icon": "file-check", "title": "Tests aus Anforderungen", "text": "Aus User Storys und einem OpenAPI-Dokument werden pytest-API-Tests und Playwright-Browsertests. Eine hybride Suche (BM25 + Vektoren) findet die passenden Operationen."}, {"icon": "lock", "title": "Abgeschottete Ausführung", "text": "Lokal läuft jeder Stapel KI-geschriebener Tests in einem schreibgeschützten Docker-Container ohne Root-Rechte, der nur die getestete Anwendung erreicht."}, {"icon": "radar", "title": "Einordnung mit Belegen", "text": "Instabile Tests und erfundene Endpunkte erkennt zuerst der Code; den Rest beurteilt ein Analyse-Agent. Prüfende sehen die echte Anfrage, die Antwort und Screenshots."}, {"icon": "key-round", "title": "Signierte Freigabe", "text": "Jede Freigabe ist eine Ed25519-Signatur über den exakten Titel und Text: Wird danach ein Wort geändert, wird das Einreichen abgelehnt."}, {"icon": "line-chart", "title": "Verlauf über Läufe hinweg", "text": "Neu fehlerhaft, behoben, weiterhin fehlerhaft. Bekannte Bugs verweisen auf den ersten Bericht; Tests, die in 2 der letzten 5 Läufe instabil waren, kommen in Quarantäne."}, {"icon": "building-2", "title": "Bereiche für Unternehmen", "text": "Projekte, vier Rollen, API-Schlüssel, Monatslimits und ein exportierbares Audit-Log pro Organisation. Eine GitHub Action berichtet in Pull Requests."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architektur</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Eine Python-Codebasis, <strong>zwei Hauptprozesse</strong>: ein FastAPI-Webdienst und ein Hintergrund-Worker. PostgreSQL speichert den Zustand und dient zugleich als Warteschlange, ein Message-Broker ist nicht nötig. Agenten erreichen ihre Werkzeuge nur über <strong>MCP-Server</strong>, was die Möglichkeiten eines Modells begrenzt. Spiele eine Freigabe ab, um einen Bugreport vom Klick bis zum angelegten Ticket zu verfolgen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Datenmodell</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualität, Sicherheit & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "594", "caption": "automatisierte Tests, mit 85 % Mindestabdeckung", "parts": [{"label": "Unit &amp; Web", "value": 577}, {"label": "Docker-Integration", "value": 17}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "Jeder Merge in main wird ausgeliefert", "steps": ["ruff + mypy", "pytest", "pip-audit", "gitleaks", "Terraform", "Smoke-Test"], "caption": "GitHub meldet sich per OIDC bei Azure an, ohne gespeichertes Cloud-Passwort", "span": 3}, {"type": "checks", "eyebrow": "KI-Sicherheit", "icon": "lock", "items": ["Generierte Tests laufen nur in der Sandbox", "Kostenlimit pro Lauf (standardmäßig 1,50 $)", "Eine Fallen-App testet Prompt-Injection", "Geheimnisse in aufgezeichneten Anfragen maskiert"], "span": 2}, {"type": "checks", "eyebrow": "Zugriff &amp; Geheimnisse", "icon": "shield-check", "items": ["OpenID Connect, serverseitige Sitzungen", "Row-Level-Security zwischen Unternehmen", "API-Schlüssel gehasht, ohne Freigaberecht", "Kundentokens verschlüsselt (AES-256-GCM)"], "span": 2}, {"type": "chips", "eyebrow": "Benchmark", "icon": "gauge", "title": "20 eingebaute Bugs, Ergebnisse im Repository", "chips": ["37 Akzeptanzkriterien", "Vergleich mit Schemathesis", "Läufe ohne Suche, Explorer oder Reparatur", "Geplanter Workflow", "Kosten pro Agent (OpenTelemetry)"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Fazit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Die Zahl gefundener Bugs allein führt in die Irre.</strong> Ohne die API-Spezifikation „fanden“ die Agenten 19 von 20 Bugs, aber mit 45 falschen Meldungen: auf dem Papier vorn, in der Praxis am wenigsten brauchbar.", "<strong>Das laufende System prüfen, nicht die Konfiguration.</strong> Mein Worker war auf null Kopien gestellt, doch Azure ließ eine für etwa 2,60 $ am Tag weiterlaufen, bis ich die Rechnung las."], "next": ["Einen Runner bauen, den Kunden selbst hosten: Heute kann die Azure-Version nur den Beispielshop testen, keine Anwendung im Internet.", "Jede Benchmark-Konfiguration mehrmals ausführen und Durchschnittswerte veröffentlichen, weil die Ergebnisse zwischen Läufen schwanken."]}'></div>
+<!-- /wp:html -->

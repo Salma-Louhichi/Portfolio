@@ -4,6 +4,8 @@ const base = process.env.PUBLIC_DOMAIN as string;
 
 const projectSlugs = [
   "patchproof",
+  "proofline",
+  "palmorrery",
   "talentyz",
   "mon-constat-digital",
   "alzcare",

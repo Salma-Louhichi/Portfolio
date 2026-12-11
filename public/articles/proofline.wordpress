@@ -1,0 +1,84 @@
+Proofline — AI agents that turn user stories into tests and human-approved bug reports
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Writing tests from requirements is slow, and AI-written tests often fail because the test is wrong, not the application. Proofline is a multi-company web service where six AI agents plan, write and run API and browser tests in a sandbox, sort every failure, and draft bug reports that a person must approve. On a benchmark of 20 planted bugs, the reference run found 14 with 3 false reports, for $0.24. The project is in progress: deployed on Azure, with no outside customer yet.", "links": [{"kind": "github", "label": "View code", "href": "https://github.com/Salma-Louhichi/Proofline"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "14 / 20", "label": "planted bugs found in the reference run, with 3 false reports (14 to 18 in later runs)"}, {"value": "2 / 20", "label": "found by Schemathesis, a test generator without AI, with 11 false reports"}, {"value": "$0.24", "label": "model cost of that reference run"}, {"value": "6", "label": "specialised AI agents"}, {"value": "594", "label": "automated tests, 17 of them against real Docker containers"}, {"value": "4", "label": "languages on the public site, incl. Arabic right-to-left"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/proofline/1.webp", "alt": "Project dashboard — acceptance criteria passing, bugs caught, time saved and cost across nightly AI test runs"}, {"src": "/project-photos/proofline/2.webp", "alt": "Audit log — who signed in, started runs and approved each bug report; append-only, exportable as CSV or JSON"}, {"src": "/project-photos/proofline/3.webp", "alt": "Run review — drafted bug reports wait for a person, with the evidence behind them and a signed approval"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Stories → <b>plan</b> → <b>write</b> → <b>run</b> in a sandbox → <b>triage</b> → a person <b>approves</b>.", "items": [{"icon": "file-check", "title": "Tests from requirements", "text": "User stories and an OpenAPI document become pytest API tests and Playwright browser tests. Hybrid search (BM25 + vectors) finds the operations that matter."}, {"icon": "lock", "title": "Sealed execution", "text": "Locally, each batch of AI-written tests runs in a non-root, read-only Docker container that can reach only the application under test."}, {"icon": "radar", "title": "Triage with evidence", "text": "Code handles flaky tests and invented endpoints first; an AI analyst judges the rest. Reviewers see the real request, response and screenshots."}, {"icon": "key-round", "title": "Signed human approval", "text": "Each approval is an Ed25519 signature over the exact title and text: change one word afterwards and it is refused when the report is filed."}, {"icon": "line-chart", "title": "History across runs", "text": "Newly failing, fixed, still failing. Known bugs link to their first report, and tests flaky in 2 of the last 5 runs are quarantined."}, {"icon": "building-2", "title": "Workspaces for companies", "text": "Projects, four roles, API keys, monthly limits and an exportable audit log per organization. A GitHub Action reports on pull requests."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>One Python codebase, <strong>two main processes</strong>: a FastAPI web service and a background worker. PostgreSQL holds the state and is also the work queue, so there is no message broker. Agents reach their tools only through <strong>MCP servers</strong>, which limits what a model can do. Replay an approval to follow a bug report from a reviewer's click to a filed issue.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "594", "caption": "automated tests, with a coverage gate of 85%", "parts": [{"label": "Unit &amp; web", "value": 577}, {"label": "Docker integration", "value": 17}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "Every merge to main is deployed", "steps": ["ruff + mypy", "pytest", "pip-audit", "gitleaks", "Terraform", "Smoke test"], "caption": "GitHub signs in to Azure through OIDC, with no stored cloud password", "span": 3}, {"type": "checks", "eyebrow": "AI safety", "icon": "lock", "items": ["Generated tests run only in the sandbox", "Cost limit per run ($1.50 by default)", "A trap application tests prompt injection", "Secrets masked in recorded requests"], "span": 2}, {"type": "checks", "eyebrow": "Access &amp; secrets", "icon": "shield-check", "items": ["OpenID Connect, server-side sessions", "Row-level security between companies", "API keys hashed, and unable to approve", "Customer tokens encrypted (AES-256-GCM)"], "span": 2}, {"type": "chips", "eyebrow": "Benchmark", "icon": "gauge", "title": "20 planted bugs, results in the repo", "chips": ["37 acceptance criteria", "Schemathesis baseline", "Runs without search, explorer or repair", "Scheduled workflow", "OpenTelemetry cost per agent"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Bugs found is a misleading score on its own.</strong> Without the API specification, the agents “found” 19 of 20 bugs, but with 45 false reports: first on paper, least usable in practice.", "Check <strong>the running system, not the configuration</strong>. My worker was set to zero copies, but Azure kept one running at about $2.60 a day until I read the bill."], "next": ["Build a runner that customers host themselves: today, the Azure version can test only the sample shop, not an application on the internet.", "Run each benchmark configuration several times and publish averages, because results vary between runs."]}'></div>
+<!-- /wp:html -->

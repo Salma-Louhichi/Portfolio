@@ -1,0 +1,84 @@
+Proofline — وكلاء ذكاء اصطناعي يحوّلون قصص المستخدم إلى اختبارات وتقارير أخطاء يعتمدها إنسان
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "كتابة الاختبارات انطلاقاً من المتطلبات بطيئة، والاختبارات التي يكتبها الذكاء الاصطناعي تفشل غالباً لأن الاختبار نفسه خاطئ لا التطبيق. Proofline خدمة ويب متعددة الشركات يخطط فيها ستة وكلاء أذكياء لاختبارات الواجهات البرمجية والمتصفح ويكتبونها ويشغّلونها في بيئة معزولة، ثم يفرزون كل فشل ويصوغون تقارير أخطاء لا بد أن يعتمدها إنسان. في اختبار معياري من 20 خطأ مزروعاً، وجد التشغيل المرجعي 14 خطأ مع 3 بلاغات خاطئة بتكلفة 0.24 دولار. المشروع قيد التطوير: منشور على Azure، دون عملاء خارجيين حتى الآن.", "links": [{"kind": "github", "label": "عرض الكود", "href": "https://github.com/Salma-Louhichi/Proofline"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "14 / 20", "label": "خطأ مزروعاً اكتُشف في التشغيل المرجعي مع 3 بلاغات خاطئة (من 14 إلى 18 لاحقاً)"}, {"value": "2 / 20", "label": "اكتشفها Schemathesis، وهو مولّد اختبارات دون ذكاء اصطناعي، مع 11 بلاغاً خاطئاً"}, {"value": "$0.24", "label": "تكلفة النموذج لذلك التشغيل المرجعي"}, {"value": "6", "label": "وكلاء ذكاء اصطناعي متخصصين"}, {"value": "594", "label": "اختباراً آلياً، منها 17 على حاويات Docker حقيقية"}, {"value": "4", "label": "لغات في الموقع العام، منها العربية من اليمين إلى اليسار"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/proofline/1.webp", "alt": "لوحة المشروع — معايير القبول الناجحة والأخطاء المكتشفة والوقت الموفَّر والتكلفة عبر عمليات التشغيل الليلية"}, {"src": "/project-photos/proofline/2.webp", "alt": "سجل التدقيق — من سجّل الدخول وشغّل الاختبارات واعتمد كل تقرير؛ للإضافة فقط وقابل للتصدير بصيغة CSV أو JSON"}, {"src": "/project-photos/proofline/3.webp", "alt": "مراجعة عملية تشغيل — تقارير الأخطاء تنتظر إنساناً، مع أدلتها واعتماد موقّع"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "قصص المستخدم ← <b>تخطيط</b> ← <b>كتابة</b> ← <b>تشغيل</b> في بيئة معزولة ← <b>فرز</b> ← إنسان <b>يعتمد</b>.", "items": [{"icon": "file-check", "title": "اختبارات من المتطلبات", "text": "تتحول قصص المستخدم ومستند OpenAPI إلى اختبارات pytest للواجهات واختبارات Playwright للمتصفح. بحث هجين (BM25 ومتجهات) يجد العمليات المناسبة."}, {"icon": "lock", "title": "تشغيل معزول", "text": "محلياً، تعمل كل دفعة من الاختبارات التي كتبها الذكاء الاصطناعي في حاوية Docker للقراءة فقط ودون صلاحيات root، لا تصل إلا إلى التطبيق المختبَر."}, {"icon": "radar", "title": "فرز مدعوم بالأدلة", "text": "يعالج الكود أولاً الاختبارات المتذبذبة ونقاط الوصول المختلقة، ثم يحكم وكيل محلل على الباقي. يرى المراجع الطلب الحقيقي والاستجابة ولقطات الشاشة."}, {"icon": "key-round", "title": "اعتماد بشري موقّع", "text": "كل اعتماد توقيع Ed25519 على العنوان والنص بحرفيتهما: إذا تغيرت كلمة بعد ذلك رُفض إرسال التقرير."}, {"icon": "line-chart", "title": "سجل بين عمليات التشغيل", "text": "فشل جديد، مُصلَح، ما زال يفشل. تُربط الأخطاء المعروفة بتقريرها الأول، وتُعزل الاختبارات المتذبذبة في 2 من آخر 5 عمليات تشغيل."}, {"icon": "building-2", "title": "مساحات للشركات", "text": "مشاريع وأربعة أدوار ومفاتيح API وحدود شهرية وسجل تدقيق قابل للتصدير لكل مؤسسة. وتنشر GitHub Action النتائج على طلبات الدمج."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>قاعدة كود Python واحدة و<strong>عمليتان رئيسيتان</strong>: خدمة ويب FastAPI وعامل في الخلفية. يحفظ PostgreSQL الحالة ويعمل أيضاً كطابور مهام، فلا حاجة إلى وسيط رسائل. لا يصل الوكلاء إلى أدواتهم إلا عبر <strong>خوادم MCP</strong>، مما يحد مما يستطيع النموذج فعله. أعد تشغيل عملية اعتماد لتتبع تقرير خطأ من نقرة المراجع إلى إنشاء التذكرة.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "proofline-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "الاختبارات", "icon": "list-checks", "value": "594", "caption": "اختباراً آلياً، مع حد أدنى للتغطية 85%", "parts": [{"label": "وحدات وويب", "value": 577}, {"label": "تكامل Docker", "value": 17}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "كل دمج في main يُنشر", "steps": ["ruff + mypy", "pytest", "pip-audit", "gitleaks", "Terraform", "اختبار سريع"], "caption": "يسجل GitHub الدخول إلى Azure عبر OIDC دون كلمة مرور سحابية مخزنة", "span": 3}, {"type": "checks", "eyebrow": "أمان الذكاء الاصطناعي", "icon": "lock", "items": ["الاختبارات المولّدة تعمل في البيئة المعزولة فقط", "حد للتكلفة لكل تشغيل (1.50 دولار افتراضياً)", "تطبيق فخّ يختبر حقن الأوامر", "إخفاء الأسرار في الطلبات المسجلة"], "span": 2}, {"type": "checks", "eyebrow": "الوصول والأسرار", "icon": "shield-check", "items": ["OpenID Connect وجلسات على الخادم", "أمان على مستوى الصفوف بين الشركات", "مفاتيح API مجزأة ولا يمكنها الاعتماد", "رموز العملاء مشفرة (AES-256-GCM)"], "span": 2}, {"type": "chips", "eyebrow": "الاختبار المعياري", "icon": "gauge", "title": "20 خطأ مزروعاً، والنتائج في المستودع", "chips": ["37 معيار قبول", "مقارنة مع Schemathesis", "تشغيل دون بحث أو مستكشف أو إصلاح", "تشغيل مجدول", "تكلفة كل وكيل (OpenTelemetry)"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>عدد الأخطاء المكتشفة وحده مقياس مضلل.</strong> دون مواصفات الواجهة «وجد» الوكلاء 19 خطأ من 20، لكن مع 45 بلاغاً خاطئاً: الأول على الورق والأقل فائدة عملياً.", "تحقق من <strong>النظام العامل لا من الإعدادات</strong>. كان العامل مضبوطاً على صفر نسخ، لكن Azure أبقى نسخة تعمل بنحو 2.60 دولار يومياً إلى أن قرأت الفاتورة."], "next": ["بناء مشغّل يستضيفه العملاء بأنفسهم: نسخة Azure اليوم تختبر المتجر النموذجي فقط، لا تطبيقاً على الإنترنت.", "تشغيل كل إعداد من الاختبار المعياري عدة مرات ونشر المتوسطات، لأن النتائج تختلف من تشغيل إلى آخر."]}'></div>
+<!-- /wp:html -->

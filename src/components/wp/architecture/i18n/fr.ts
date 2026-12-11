@@ -1185,6 +1185,354 @@ const overlays: GraphOverlays = {
   },
   "steps": {},
   "edges": {}
+ },
+ "proofline": {
+  "groups": {
+   "g-data": "Données",
+   "g-client": "Clients",
+   "g-gateway": "Processus web · sans clé de modèle ni accès Docker",
+   "g-services": "Worker et ses outils · MCP via stdio",
+   "g-run": "Exécution des tests · isolée",
+   "g-ext": "Externe"
+  },
+  "nodes": {
+   "ci": {
+    "about": "Lance une exécution sur une pull request ou après un déploiement, puis rend compte par un statut et un commentaire unique tenu à jour.",
+    "points": [
+     "Une clé d'API peut lancer et lire des exécutions, mais rien approuver"
+    ]
+   },
+   "browser": {
+    "about": "Là où l'on lit les preuves, modifie un rapport de bug, puis l'approuve ou le rejette.",
+    "points": [
+     "Thèmes clair et sombre",
+     "Pages publiques en anglais, français, allemand et arabe"
+    ],
+    "talksTo": [
+     "API et application web",
+     "Fournisseur d'identité"
+    ]
+   },
+   "api": {
+    "about": "Sert les pages et l'API REST, gère la connexion et les rôles, et signe les approbations. Ce processus n'a ni clé de modèle ni accès à Docker.",
+    "points": [
+     "Quatre rôles : propriétaire, admin, relecteur, lecteur",
+     "Approbations signées en Ed25519 sur le titre et le texte exacts"
+    ],
+    "talksTo": [
+     "PostgreSQL",
+     "Navigateur",
+     "CI"
+    ]
+   },
+   "pg": {
+    "about": "Exécutions, rapports, organisations et journal d'audit. C'est aussi la file d'attente : aucun broker de messages à gérer.",
+    "points": [
+     "La sécurité au niveau des lignes sépare les données de chaque organisation",
+     "L'application peut ajouter des entrées d'audit, pas les modifier ni les supprimer"
+    ]
+   },
+   "search": {
+    "about": "Trouve les user stories et les opérations d'API utiles à un test : résultats par mots-clés (BM25) et par vecteurs, fusionnés par rang réciproque."
+   },
+   "worker": {
+    "about": "Prend les exécutions et les mène étape par étape : planifier, explorer, écrire, exécuter, trier, rapporter. Chaque étape peut reprendre après un plantage.",
+    "points": [
+     "Le code décide de ce qu'il peut prouver (tests instables, endpoints inventés) avant d'interroger un modèle",
+     "Un coût plafonné par exécution, 1,50 $ par défaut"
+    ],
+    "talksTo": [
+     "PostgreSQL",
+     "Azure OpenAI",
+     "Serveurs MCP"
+    ]
+   },
+   "specs": {
+    "about": "Permet à un agent de chercher dans les user stories et les opérations du document OpenAPI.",
+    "talksTo": [
+     "Index de recherche exporté"
+    ]
+   },
+   "pw": {
+    "about": "Permet à l'agent Explorateur de parcourir l'application et d'en dresser le plan. Il a besoin de Docker : cette étape est désactivée sur Azure.",
+    "talksTo": [
+     "Application testée"
+    ]
+   },
+   "runnermcp": {
+    "about": "Écrit les fichiers de test et lance les exécutions isolées.",
+    "talksTo": [
+     "Docker, ou le job Azure"
+    ]
+   },
+   "trackermcp": {
+    "about": "Crée les tickets et la pull request de tests, mais seulement avec une approbation signée valide. Un contenu modifié après l'approbation est refusé."
+   },
+   "app": {
+    "about": "L'application contrôlée. ShopLite, une petite boutique d'exemple, sert au benchmark : 20 bugs y ont été introduits."
+   },
+   "runner": {
+    "about": "Exécute un lot de tests écrits par l'IA de façon isolée et enregistre chaque requête HTTP, secrets masqués.",
+    "points": [
+     "En local : un conteneur Docker non-root, en lecture seule, qui n'atteint que l'application testée",
+     "Sur Azure : un job Container Apps séparé qui récupère ses tests avec un jeton à usage unique ; l'isolation est plus faible qu'avec Docker en local"
+    ],
+    "talksTo": [
+     "Application testée"
+    ]
+   },
+   "idp": {
+    "about": "Connexion d'entreprise. Le déploiement fige les clés publiques du fournisseur : le serveur n'a jamais à l'appeler et le réseau Azure reste fermé."
+   },
+   "otel": {
+    "about": "Traces de chaque étape, avec les jetons et le coût par agent."
+   },
+   "aoai": {
+    "about": "Le modèle derrière les agents : planification, écriture, tri et rapports."
+   },
+   "trackers": {
+    "about": "Les bugs approuvés y deviennent des tickets. Le jeton de chaque projet est chiffré en AES-256-GCM."
+   }
+  },
+  "steps": {
+   "s1": "« Approve and file » → POST /review/{run_id}/bugs/{bug_id} avec le titre et le texte modifiés",
+   "s2": "Session, rôle de relecteur, origine de la requête et organisation vérifiés",
+   "s3": "Titre et texte hachés en SHA-256 · approbation signée en Ed25519",
+   "s4": "Approbation stockée dans approvals · décision ajoutée à audit_events",
+   "s5": "Seule la carte du bug mise à jour revient ; HTMX la remplace dans la page",
+   "s6": "Tout est décidé → l'exécution passe à la publication, prise par un seul UPDATE SQL conditionnel",
+   "s7": "Signature vérifiée avec la clé publique ; un contenu modifié serait refusé",
+   "s8": "Ticket créé dans GitHub, Jira ou Linear",
+   "s9": "URL du ticket enregistrée dans bug_reports",
+   "s10": "La page ouverte cherche les nouveautés toutes les 5 secondes et affiche le lien"
+  },
+  "edges": {
+   "ci>api": "REST · clé d'API",
+   "worker>pg": "SQL · bail, heartbeat",
+   "runnermcp>runner": "docker run · job Azure"
+  }
+ },
+ "proofline-data": {
+  "groups": {
+   "d-org": "Organisation",
+   "d-run": "Projets & exécutions",
+   "d-res": "Résultats & décisions"
+  },
+  "nodes": {
+   "user": {
+    "about": "Une personne connectée via le fournisseur d'identité. Une adhésion la relie à chaque organisation avec un rôle : propriétaire, admin, relecteur ou lecteur."
+   },
+   "key": {
+    "about": "Permet à la CI de lancer et lire des exécutions. Affichée une fois, stockée hachée, révocable."
+   },
+   "org": {
+    "about": "Un client. Les lignes des clients portent son identifiant, et la sécurité au niveau des lignes de PostgreSQL le revérifie derrière le filtre de l'application.",
+    "points": [
+     "Une requête démarre sans accès à aucune organisation",
+     "Une requête SQL qui oublie son filtre ne renvoie aucune ligne"
+    ]
+   },
+   "audit": {
+    "about": "Qui a fait quoi et quand : connexions, membres, clés, exécutions et chaque décision. Exporté en CSV ou JSON."
+   },
+   "project": {
+    "about": "Une application à tester : URL, user stories, document OpenAPI, accès de test et planification."
+   },
+   "run": {
+    "about": "Une exécution du pipeline. Elle garde une copie figée de la configuration du projet : les modifications suivantes ne la changent pas."
+   },
+   "file": {
+    "about": "Un module de test généré. Les user stories inchangées gardent les fichiers de l'exécution précédente."
+   },
+   "failure": {
+    "about": "Un test échoué, avec ses relances, ses requêtes enregistrées et un verdict : bug du produit, test cassé, instable ou environnement."
+   },
+   "approval": {
+    "about": "Une décision signée sur l'empreinte SHA-256 du contenu exact."
+   },
+   "bug": {
+    "about": "Un rapport rédigé, lié à une user story et à un critère d'acceptation, avec ses preuves et, une fois déposé, l'URL du ticket."
+   }
+  },
+  "steps": {},
+  "edges": {}
+ },
+ "palmorrery": {
+  "groups": {
+   "g-client": "Visiteur",
+   "g-app": "Navigateur du visiteur · apps/web",
+   "g-pkg": "Paquets · sans DOM",
+   "g-more": "Aussi dans le navigateur",
+   "g-data": "Stockage du navigateur",
+   "g-ext": "Extérieur"
+  },
+  "nodes": {
+   "cam": {
+    "about": "Facultative : l'application fonctionne aussi à la souris, au toucher et au clavier. La vidéo n'est jamais envoyée.",
+    "talksTo": [
+     "Worker de suivi"
+    ]
+   },
+   "input": {
+    "about": "Chaque geste a un équivalent sans caméra : glisser, zoomer, cliquer sur un élément, ou utiliser le clavier.",
+    "talksTo": [
+     "Scène 3D"
+    ]
+   },
+   "worker": {
+    "about": "Trouve 21 points par main dans chaque image, hors du fil principal de la page : la scène 3D ne se fige jamais.",
+    "points": [
+     "Environ 33 ms par image avec une vraie webcam",
+     "Une seule image traitée à la fois : les images en retard sont abandonnées, pas mises en file"
+    ],
+    "talksTo": [
+     "gesture-engine, par postMessage"
+    ]
+   },
+   "control": {
+    "about": "Transforme un geste stable en action : éclater, assembler, tourner, inspecter, extraire, zoomer, changer de modèle ou voyager dans le temps.",
+    "talksTo": [
+     "Scène 3D"
+    ]
+   },
+   "stage": {
+    "about": "Dessine le système solaire, la Voie lactée, l'intérieur de la Terre et le Soleil en particules que l'on peut séparer.",
+    "points": [
+     "Environ 47 000 particules pour le système solaire, 112 000 pour la Voie lactée",
+     "60 images/s pendant le suivi d'une main (MacBook Air M1)"
+    ]
+   },
+   "class": {
+    "about": "La vue de l'enseignant va directement aux navigateurs des élèves : des messages d'environ 200 octets, 15 fois par seconde.",
+    "points": [
+     "Jusqu'à 60 spectateurs par classe",
+     "L'enseignant peut donner la main à un élève, et la reprendre"
+    ],
+    "talksTo": [
+     "Navigateurs des élèves",
+     "Serveur PeerJS"
+    ]
+   },
+   "engine": {
+    "about": "Transforme les 21 points en caractéristiques indépendantes de la taille, de la position et de la rotation de la main, puis applique des règles, un maintien de 120 ms et un filtre One Euro.",
+    "points": [
+     "93,6 % de 3 662 images évaluées correctes, sur 4 sessions enregistrées par une seule personne",
+     "Les sessions enregistrées sont rejouées en CI"
+    ]
+   },
+   "orbital": {
+    "about": "Positions des planètes et de la Lune pour toute date de 1800 à 2050, et recherche des éclipses.",
+    "points": [
+     "Pire erreur sur une planète : environ 0,17° sur 80 positions de référence de la NASA",
+     "Les 54 éclipses de 2017 à 2028, comme dans le catalogue de la NASA"
+    ]
+   },
+   "protocol": {
+    "about": "Les schémas des messages de la classe, les codes de salle et le limiteur de débit. Chaque message est validé à l'arrivée.",
+    "points": [
+     "8 types de messages, 4 096 octets au maximum chacun"
+    ]
+   },
+   "trainer": {
+    "about": "Apprend le signe d'un visiteur en 20 secondes environ. Deux modèles s'entraînent côte à côte et le meilleur est gardé.",
+    "points": [
+     "Entraînés sur les premiers 80 % de chaque enregistrement, testés sur les derniers 20 %",
+     "Seuls les points de la main sont gardés, jamais une image"
+    ]
+   },
+   "sw": {
+    "about": "Rend l'application installable et utilisable hors ligne après la première visite."
+   },
+   "recite": {
+    "about": "Récitation du Coran facultative, avec sous-titres. Rien n'est demandé tant qu'elle n'est pas activée.",
+    "talksTo": [
+     "Services de versets et d'audio"
+    ]
+   },
+   "idb": {
+    "about": "Les gestes appris par un visiteur, avec leurs échantillons et le modèle entraîné. Ils restent dans ce navigateur."
+   },
+   "ls": {
+    "about": "Les langues choisies, et l'angle de caméra de chaque modèle 3D."
+   },
+   "cache": {
+    "about": "Les fichiers de l'application, gardés pour l'usage hors ligne."
+   },
+   "students": {
+    "about": "Ils rejoignent la classe par un code, un lien ou un QR code, et suivent la vue de l'enseignant.",
+    "talksTo": [
+     "Classe (WebRTC)",
+     "Serveur PeerJS"
+    ]
+   },
+   "peer": {
+    "about": "Met seulement les navigateurs en relation. La leçon elle-même n'y passe pas."
+   },
+   "quran": {
+    "about": "Texte des versets et traductions (alquran.cloud) et audio (cdn.islamic.network), en HTTPS."
+   },
+   "pages": {
+    "about": "Sert l'application statique, gratuitement. Le build exact qui a réussi la CI est celui qui est déployé."
+   }
+  },
+  "steps": {
+   "s1": "« Apprendre un geste… » → action « Modèle précédent » → Enregistrer · compte à rebours de 1,5 s, puis 3 s d'enregistrement",
+   "s2": "MediaPipe trouve 21 points par image ; seuls les points sont gardés, jamais l'image",
+   "s3": "3 secondes de plus d'autres mouvements, pour que l'app apprenne quoi ignorer",
+   "s4": "Chaque main enregistrée devient 78 nombres",
+   "s5": "k-NN et un réseau de neurones s'entraînent sur les premiers 80 % et sont testés sur les derniers 20 %",
+   "s6": "Le modèle le plus précis est choisi · le visiteur essaie le signe en direct",
+   "s7": "Enregistrer → geste, échantillons et modèle écrits dans IndexedDB",
+   "s8": "Visite suivante : l'enregistrement est relu et sa structure vérifiée",
+   "s9": "Signe tenu 0,4 s → action déclenchée",
+   "s10": "Le modèle 3D précédent revient"
+  },
+  "edges": {
+   "input>stage": "événements DOM",
+   "worker>engine": "21 points",
+   "engine>control": "gestes",
+   "engine>trainer": "78 caractéristiques",
+   "trainer>idb": "écrire · lire",
+   "stage>ls": "préférences"
+  }
+ },
+ "palmorrery-data": {
+  "groups": {
+   "d-train": "Gestes appris · IndexedDB",
+   "d-scene": "Modèles 3D · dans le code",
+   "d-class": "Classe · messages seulement"
+  },
+  "nodes": {
+   "saved": {
+    "about": "Tout ce qu'un visiteur a appris à l'application. Sa structure est vérifiée à chaque relecture."
+   },
+   "gesture": {
+    "about": "Un signe de la main avec son nom et l'une des 8 actions."
+   },
+   "sample": {
+    "about": "Une main enregistrée : son étiquette, gauche ou droite, et 21 points en 3D. Jamais une image."
+   },
+   "model": {
+    "about": "Le meilleur des deux modèles entraînés."
+   },
+   "scene": {
+    "about": "Système solaire, Voie lactée, intérieur de la Terre ou Soleil."
+   },
+   "part": {
+    "about": "Un élément que l'on peut extraire et découvrir : une planète, un bras spiral ou une couche de la Terre."
+   },
+   "room": {
+    "about": "Une leçon en direct, avec un seul élève aux commandes à la fois. Rien n'est stocké sur un serveur."
+   },
+   "viewer": {
+    "about": "Un élève qui suit la vue de l'enseignant. Il peut pointer, lever la main et recevoir le contrôle."
+   },
+   "message": {
+    "about": "Du JSON, 4 096 octets au maximum, validé avec Zod à l'arrivée."
+   }
+  },
+  "steps": {},
+  "edges": {}
  }
 };
 

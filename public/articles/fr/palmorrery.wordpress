@@ -1,0 +1,84 @@
+Palmorrery — un système solaire 3D piloté de la main
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Aperçu</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Ouvrez la main pour éclater un système planétaire, pincez pour en extraire un élément, tournez le poing pour voyager dans le temps. Palmorrery est une application 3D contrôlée par webcam, où tout le suivi de la main se fait dans le navigateur : la vidéo ne quitte jamais l&#39;appareil. Les positions des planètes sont vérifiées avec les données de la NASA, et le projet ne coûte rien à faire tourner. Il est en ligne en anglais, français et arabe, et fonctionne aussi à la souris, au toucher ou au clavier.", "links": [{"kind": "live", "label": "Démo en ligne", "href": "https://salma-louhichi.github.io/Palmorrery/"}, {"kind": "github", "label": "Voir le code", "href": "https://github.com/Salma-Louhichi/Palmorrery"}, {"kind": "npm", "label": "npm", "href": "https://www.npmjs.com/package/@palmorrery/gesture-engine"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "60 i/s", "label": "pendant le suivi de la main (MacBook Air M1, vraie webcam)"}, {"value": "65 ms", "label": "délai médian entre la caméra et la scène 3D"}, {"value": "93,6 %", "label": "de 3 662 images évaluées bien reconnues, sur 4 sessions enregistrées par une seule personne"}, {"value": "54 / 54", "label": "éclipses de 2017 à 2028 trouvées par calcul, conformes au catalogue de la NASA"}, {"value": "472", "label": "tests automatisés : 441 unitaires, 31 dans un vrai navigateur"}, {"value": "3", "label": "langues d&#39;interface, dont l&#39;arabe de droite à gauche"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "Le système solaire piloté de la main — la prochaine éclipse solaire, calculée dans le navigateur"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "Apprendre un geste — deux modèles apprennent un nouveau signe dans le navigateur, puis montrent leurs résultats"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "Classe en direct — un élève prend le contrôle de la vue de tous, sans serveur dédié"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Ce que j'ai construit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Main ouverte pour <b>éclater</b>, pincement pour <b>extraire</b>, poing tourné pour <b>voyager dans le temps</b>.", "items": [{"icon": "hand", "title": "Huit gestes de la main", "text": "Mon moteur de gestes transforme les 21 points détectés sur la main en caractéristiques indépendantes de sa taille, de sa position et de sa rotation, puis applique des règles et un lissage."}, {"icon": "orbit", "title": "Le vrai ciel, de 1800 à 2050", "text": "Les positions des planètes viennent des éléments orbitaux du JPL de la NASA et d&#39;un solveur de l&#39;équation de Kepler. Les éclipses sont calculées dans le navigateur, pas lues dans une table."}, {"icon": "sparkles", "title": "Apprendre son propre geste", "text": "Un signe s&#39;enregistre en 20 secondes environ. Deux modèles s&#39;entraînent côte à côte dans le navigateur, sont testés sur des images jamais vues, et le meilleur est gardé."}, {"icon": "users", "title": "Classe en direct", "text": "Jusqu&#39;à 60 élèves suivent la vue de l&#39;enseignant après avoir scanné un QR code, de navigateur à navigateur par WebRTC. L&#39;enseignant peut passer la main à un élève."}, {"icon": "layers", "title": "Quatre modèles en particules", "text": "Système solaire, Voie lactée, intérieur de la Terre et Soleil s&#39;ouvrent pièce par pièce, avec jusqu&#39;à 112 000 particules affichées à la fois."}, {"icon": "wifi-off", "title": "Trois langues, hors ligne", "text": "Anglais, français et arabe avec une mise en page miroir. L&#39;application s&#39;installe et fonctionne hors ligne après la première visite."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Une application <strong>entièrement côté client, sans back-end</strong> : une app Vite et trois paquets TypeScript qui ignorent tout de la page. Le suivi de la main, l'apprentissage automatique et les calculs d'orbites tournent dans le navigateur du visiteur, ce qui garde la vidéo privée et l'hébergement gratuit. Le moteur de gestes est <strong>publié sur npm</strong>. Rejouez la leçon pour voir comment l'app apprend un nouveau signe.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Modèle de données</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualité, sécurité & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "472", "caption": "tests automatisés (Vitest et Playwright)", "parts": [{"label": "Unitaires", "value": 441}, {"label": "Navigateur", "value": 31}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "À chaque push sur main", "steps": ["Lint + types", "Tests", "Build", "Contrôle de taille", "Déploiement", "Tests du site en ligne"], "caption": "Le build exact qui a réussi est déployé, puis les tests de navigateur repassent sur le site en ligne", "span": 3}, {"type": "checks", "eyebrow": "Vie privée &amp; sécurité", "icon": "shield-check", "items": ["Aucun compte, aucun suivi, aucun envoi de vidéo", "Content Security Policy stricte, sans eval", "Chaque message de la classe validé avec Zod", "Seul l&#39;élève qui a la main peut déplacer la vue"], "span": 2}, {"type": "chips", "eyebrow": "Performance", "icon": "gauge", "title": "Mesurée, avec des limites en CI", "chips": ["182 Ko de code au démarrage", "Limite de 250 Ko", "Lighthouse 94–95 (local, mobile)", "Suivi dans un Web Worker", "Délai de 83 ms au p95"], "span": 2}, {"type": "checks", "eyebrow": "Langues &amp; accessibilité", "icon": "languages", "items": ["Plus de 400 messages en 3 langues ; un oubli bloque le build", "axe-core vérifie les règles WCAG 2.1 A et AA", "Souris, toucher et clavier", "Animations réduites prises en charge"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>À retenir</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Un test qui passe en local peut cacher un bug de production.</strong> Mon mode hors ligne ne cassait que sur le site en ligne ; les tests lancés après le déploiement l&#39;ont détecté, et le build le vérifie désormais.", "<strong>L&#39;apprentissage automatique n&#39;est pas toujours meilleur.</strong> Sur mes enregistrements, de simples règles (92,3 %) font jeu égal avec k-NN (92,6 %) et un réseau de neurones (92,4 %) ; je ne l&#39;utilise donc que pour les gestes créés par les visiteurs."], "next": ["Enregistrer des sessions avec plusieurs personnes, couleurs de peau et éclairages : la précision au-delà des mains d&#39;une seule personne reste inconnue.", "Permettre à deux personnes de piloter ensemble pendant une classe, avec des règles pour les mouvements contradictoires."]}'></div>
+<!-- /wp:html -->

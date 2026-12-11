@@ -1,0 +1,84 @@
+Palmorrery — نظام شمسي ثلاثي الأبعاد تقوده بيدك
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "افتح يدك لتفكيك نظام كوكبي، واقرص بإصبعيك لسحب جزء منه، وأدر قبضتك للسفر عبر الزمن. Palmorrery تطبيق ثلاثي الأبعاد يُتحكم به عبر كاميرا الويب، ويجري تتبع اليد كله داخل المتصفح: لا يغادر الفيديو الجهاز أبداً. مواقع الكواكب مُتحقق منها ببيانات NASA، وتشغيل المشروع لا يكلف شيئاً. وهو متاح بالإنجليزية والفرنسية والعربية، ويعمل أيضاً بالفأرة واللمس ولوحة المفاتيح.", "links": [{"kind": "live", "label": "العرض المباشر", "href": "https://salma-louhichi.github.io/Palmorrery/"}, {"kind": "github", "label": "عرض الكود", "href": "https://github.com/Salma-Louhichi/Palmorrery"}, {"kind": "npm", "label": "npm", "href": "https://www.npmjs.com/package/@palmorrery/gesture-engine"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "60 fps", "label": "أثناء تتبع اليد (MacBook Air M1 وكاميرا حقيقية)"}, {"value": "65 ms", "label": "وسيط التأخير من الكاميرا إلى المشهد"}, {"value": "93.6%", "label": "من 3,662 إطاراً مُقيَّماً تم التعرف عليها بشكل صحيح، في 4 جلسات سجلها شخص واحد"}, {"value": "54 / 54", "label": "كسوفاً وخسوفاً من 2017 إلى 2028 حُسبت وطابقت فهرس NASA"}, {"value": "472", "label": "اختباراً آلياً: 441 للوحدات و31 في متصفح حقيقي"}, {"value": "3", "label": "لغات للواجهة، منها العربية من اليمين إلى اليسار"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/palmorrery/1.webp", "alt": "النظام الشمسي باليد — كسوف الشمس القادم محسوباً في المتصفح"}, {"src": "/project-photos/palmorrery/2.webp", "alt": "تعليم إيماءة — نموذجان يتعلمان إشارة جديدة في المتصفح ثم يعرضان نتيجتهما"}, {"src": "/project-photos/palmorrery/3.webp", "alt": "صف مباشر — طالبة تتحكم في عرض الجميع دون خادم خاص"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "افتح يدك <b>للتفكيك</b>، اقرص <b>للسحب</b>، أدر قبضتك <b>للسفر عبر الزمن</b>.", "items": [{"icon": "hand", "title": "ثماني إيماءات باليد", "text": "يحوّل محرك الإيماءات الذي بنيته النقاط الـ21 المكتشفة على اليد إلى خصائص لا تتأثر بحجمها أو موقعها أو دورانها، ثم يطبق قواعد وتنعيماً."}, {"icon": "orbit", "title": "السماء الحقيقية من 1800 إلى 2050", "text": "تأتي مواقع الكواكب من العناصر المدارية لمختبر NASA JPL ومن حل معادلة كبلر. ويُحسب الكسوف والخسوف في المتصفح ولا يُقرآن من جدول."}, {"icon": "sparkles", "title": "علّم التطبيق إيماءتك", "text": "سجّل إشارة في نحو 20 ثانية. يتدرب نموذجان جنباً إلى جنب في المتصفح، ويُختبران على إطارات لم يرياها، ويُحتفظ بالأفضل."}, {"icon": "users", "title": "صف مباشر", "text": "يتابع حتى 60 طالباً عرض المعلم بعد مسح رمز QR، من متصفح إلى متصفح عبر WebRTC. ويمكن للمعلم أن يسلّم التحكم لطالب."}, {"icon": "layers", "title": "أربعة نماذج من الجسيمات", "text": "النظام الشمسي ودرب التبانة وباطن الأرض والشمس، يمكن تفكيك كل منها، مع ما يصل إلى 112,000 جسيم في آن واحد."}, {"icon": "wifi-off", "title": "ثلاث لغات ودون اتصال", "text": "الإنجليزية والفرنسية والعربية بتخطيط معكوس. يمكن تثبيت التطبيق ويعمل دون اتصال بعد الزيارة الأولى."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>تطبيق <strong>يعمل بالكامل في المتصفح دون خادم خلفي</strong>: تطبيق Vite واحد وثلاث حزم TypeScript مستقلة عن الصفحة. تتبع اليد والتعلم الآلي وحسابات المدارات تجري كلها في متصفح الزائر، فيبقى الفيديو خاصاً والاستضافة مجانية. محرك الإيماءات <strong>منشور على npm</strong>. أعد تشغيل الدرس لترى كيف يتعلم التطبيق إشارة جديدة.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "palmorrery-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "الاختبارات", "icon": "list-checks", "value": "472", "caption": "اختباراً آلياً (Vitest وPlaywright)", "parts": [{"label": "وحدات", "value": 441}, {"label": "متصفح", "value": 31}], "span": 3}, {"type": "pipeline", "eyebrow": "CI/CD", "icon": "git-pull-request", "title": "مع كل دفع إلى main", "steps": ["الفحص والأنواع", "الاختبارات", "البناء", "فحص الحجم", "النشر", "اختبار الموقع المباشر"], "caption": "تُنشر النسخة التي نجحت نفسها، ثم تُعاد اختبارات المتصفح على الموقع المباشر", "span": 3}, {"type": "checks", "eyebrow": "الخصوصية والأمان", "icon": "shield-check", "items": ["لا حساب ولا تتبع ولا رفع للفيديو", "سياسة أمان محتوى صارمة دون eval", "كل رسالة في الصف يُتحقق منها بـ Zod", "الطالب المتحكم وحده يحرك العرض"], "span": 2}, {"type": "chips", "eyebrow": "الأداء", "icon": "gauge", "title": "مُقاس، مع حدود في CI", "chips": ["182 كيلوبايت عند البدء", "الحد 250 كيلوبايت", "Lighthouse 94–95 (محلياً، للجوال)", "التتبع في Web Worker", "تأخير 83 ms عند p95"], "span": 2}, {"type": "checks", "eyebrow": "اللغات وإمكانية الوصول", "icon": "languages", "items": ["أكثر من 400 نص بثلاث لغات؛ نقص أي نص يوقف البناء", "axe-core يفحص قواعد WCAG 2.1 A وAA", "الفأرة واللمس ولوحة المفاتيح", "دعم تقليل الحركة"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>اختبار ينجح محلياً قد يخفي خطأ في الإنتاج.</strong> تعطل وضع عدم الاتصال على الموقع المباشر فقط؛ كشفته الاختبارات التي تعمل بعد النشر، وأصبح البناء يتحقق منه.", "<strong>التعلم الآلي ليس الأفضل دائماً.</strong> في تسجيلاتي تعادلت قواعد بسيطة (92.3%) مع k-NN (92.6%) وشبكة عصبية (92.4%)، لذلك أستخدمه فقط للإيماءات التي ينشئها الزوار."], "next": ["تسجيل جلسات مع عدة أشخاص وألوان بشرة وظروف إضاءة: الدقة خارج يدي شخص واحد ما زالت مجهولة.", "السماح لشخصين بالقيادة معاً في الصف، مع قواعد للحركات المتعارضة."]}'></div>
+<!-- /wp:html -->
