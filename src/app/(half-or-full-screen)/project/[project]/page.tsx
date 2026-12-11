@@ -27,6 +27,8 @@ export async function generateStaticParams() {
     // when deployed to vercel
     return [
       { project: "patchproof" },
+      { project: "proofline" },
+      { project: "palmorrery" },
       { project: "talentyz" },
       { project: "mon-constat-digital" },
       { project: "alzcare" },
@@ -97,6 +99,20 @@ export const generateMetadata = async ({
   }
 };
 
+// screenshots found in public/project-photos at build time (next.config.ts)
+const photos = new Set((process.env.PROJECT_PHOTOS ?? "").split(","));
+
+/** Drops screenshots that are not in public/ yet, and the whole gallery when none is:
+ *  adding public/project-photos/<id>/<n>.webp is enough to make it appear */
+const withExistingImages = (html: string) =>
+  html.replace(/<div data-component="ImageSwiper" data-props='([^']*)'><\/div>/g, (block, json) => {
+    const { images } = JSON.parse(json) as { images: { src: string }[] };
+    const found = images.filter((i) => photos.has(i.src));
+    if (found.length === images.length) return block;
+    if (!found.length) return "";
+    return `<div data-component="ImageSwiper" data-props='${JSON.stringify({ images: found })}'></div>`;
+  });
+
 /** The same article in every language that has one (English is always there) */
 const readArticle = (id: string, lang: string) => {
   const file =
@@ -107,11 +123,13 @@ const readArticle = (id: string, lang: string) => {
     const raw = readFileSync(file, { encoding: "utf-8" });
     return {
       title: raw.split("\n")[0],
-      content: raw
-        .split("\n")
-        .slice(1)
-        .filter((e) => !e.match("wp:"))
-        .join(""),
+      content: withExistingImages(
+        raw
+          .split("\n")
+          .slice(1)
+          .filter((e) => !e.match("wp:"))
+          .join(""),
+      ),
     };
   } catch {
     return null;

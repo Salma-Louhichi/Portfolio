@@ -4,7 +4,17 @@ import {
   PHASE_PRODUCTION_BUILD,
   PHASE_PRODUCTION_SERVER,
 } from "next/constants";
+import { readdirSync } from "fs";
 import path from "path";
+
+/** "/project-photos/<id>/<n>.webp" of every screenshot in public/, comma-separated */
+const projectPhotos = () => {
+  const root = path.resolve(__dirname, "public/project-photos");
+  return readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .flatMap((d) => readdirSync(path.join(root, d.name)).map((f) => `/project-photos/${d.name}/${f}`))
+    .join(",");
+};
 
 const nextConfig = (phase: string): NextConfig => {
   return {
@@ -18,6 +28,8 @@ const nextConfig = (phase: string): NextConfig => {
       "/api/search": ["./public/articles/**"],
     },
     env: {
+      // case studies only show the screenshots that exist (restart `yarn dev` after adding one)
+      PROJECT_PHOTOS: projectPhotos(),
       WP_URL: 'http://localhost:8090',
       ARTICLES_PATH: path.resolve(__dirname, 'public/articles'),
       // Public URL of the site: set SITE_URL (e.g. https://your-domain.com); on Vercel it defaults to the production URL
