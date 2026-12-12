@@ -91,26 +91,4 @@ export const FEATURED_TEXTS: Record<string, Record<Lang, string[]>> = {
       "تحوّل إلى منتج: صفحة تعريفية وواجهة جديدة بـ<b>3 لغات</b> (منها العربية RTL) و<b>تحصين للإنتاج</b>.",
     ],
   },
-  igamez: {
-    en: [
-      "<b>Gamified</b> platform for university clubs, built during my internship at Pikoro: quests, XP, <b>101 levels</b> and leaderboards.",
-      "One <b>Express + TypeScript API</b> serving three React apps, for students, clubs and universities.",
-      "<b>Paid quests</b> with coupons, 19% VAT and a university payment review flow.",
-    ],
-    fr: [
-      "Plateforme <b>gamifiée</b> pour clubs universitaires, réalisée pendant mon stage chez Pikoro : quêtes, XP, <b>101 niveaux</b> et classements.",
-      "Une <b>API Express + TypeScript</b> qui sert trois applications React : étudiants, clubs et universités.",
-      "<b>Quêtes payantes</b> avec coupons, TVA à 19 % et validation des paiements par l'université.",
-    ],
-    de: [
-      "<b>Gamifizierte</b> Plattform für Hochschulclubs, entstanden in meinem Praktikum bei Pikoro: Quests, XP, <b>101 Level</b> und Ranglisten.",
-      "Eine <b>Express- + TypeScript-API</b> für drei React-Apps: Studierende, Clubs und Universitäten.",
-      "<b>Kostenpflichtige Quests</b> mit Gutscheinen, 19 % MwSt. und Zahlungsprüfung durch die Universität.",
-    ],
-    ar: [
-      "منصة <b>مُلعَّبة</b> للنوادي الجامعية بنيتها خلال تربصي في Pikoro: مهام ونقاط خبرة و<b>101 مستوى</b> وترتيبات.",
-      "<b>واجهة برمجية Express + TypeScript</b> واحدة تخدم ثلاثة تطبيقات React: للطلبة والنوادي والجامعات.",
-      "<b>مهام مدفوعة</b> مع قسائم وضريبة 19% ومسار لمراجعة الدفعات من الجامعة.",
-    ],
-  },
 };

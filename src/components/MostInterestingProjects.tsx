@@ -96,15 +96,6 @@ export const MostInterestingProjects = () => {
         link: "/project/alzcare",
         gallery: { images: projectGallery["alzcare"].map((i) => i.src) },
       },
-      {
-        id: "igamez",
-        role: "fullStackEngineer",
-        title: "iGamez",
-        expandItem: "iGamez",
-        description: <FeaturedBullets lines={FEATURED_TEXTS["igamez"][lang] ?? FEATURED_TEXTS["igamez"].en} />,
-        link: "/project/igamez",
-        gallery: { images: projectGallery["igamez"].map((i) => i.src) },
-      },
     ],
     [lang],
   );
