@@ -146,6 +146,7 @@ export const marqueeTextsExpanded: StackItem[] = [
   imageItem("azure.svg", "Azure", "Advanced"),
   imageItem("terraform.svg", "Terraform", "Advanced"),
   imageItem("nginx.svg", "Nginx", "Advanced"),
+  imageItem("zabbix.svg", "Zabbix", "Advanced"),
   // AI & ML
   imageItem("claude.svg", "Claude API", "Highly advanced"),
   emojiItem("🤖", "LLM agents", "Highly advanced"),
@@ -155,6 +156,7 @@ export const marqueeTextsExpanded: StackItem[] = [
   imageItem("azure.svg", "Azure OpenAI", "Advanced"),
   imageItem("tensorflow.svg", "TensorFlow.js", "Advanced"),
   imageItem({ light: "mediapipe-light.svg", dark: "mediapipe-dark.svg" }, "MediaPipe", "Advanced"),
+  imageItem({ light: "ollama-light.svg", dark: "ollama-dark.svg" }, "Ollama", "Advanced"),
   // Tools
   imageItem("postman.svg", "Postman", "Highly advanced"),
   imageItem("swagger.svg", "Swagger", "Highly advanced"),
@@ -164,4 +166,11 @@ export const marqueeTextsExpanded: StackItem[] = [
   imageItem("pytest.svg", "pytest", "Advanced"),
   imageItem("vitest.svg", "Vitest", "Advanced"),
   imageItem("jest.svg", "Jest", "Advanced"),
+  imageItem("espressif.svg", "ESP32-CAM", "Advanced"),
+  imageItem("trello.svg", "Trello", "Advanced"),
+  imageItem("cloudinary.svg", "Cloudinary", "Advanced"),
+  imageItem("twilio.svg", "Twilio", "Advanced"),
+  imageItem("sendgrid.svg", "SendGrid", "Advanced"),
+  imageItem("jitsi.svg", "Jitsi", "Advanced"),
+  emojiItem("💊", "OpenFDA", "Advanced"),
 ];

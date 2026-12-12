@@ -65,6 +65,15 @@ export const categoryOf: Record<string, Category> = {
   pytest: "tools",
   Vitest: "tools",
   Jest: "tools",
+  Zabbix: "devops",
+  Ollama: "ai",
+  "ESP32-CAM": "tools",
+  Trello: "tools",
+  Cloudinary: "tools",
+  Twilio: "tools",
+  SendGrid: "tools",
+  Jitsi: "tools",
+  OpenFDA: "tools",
 };
 
 export const categoryOrder: Category[] = [
