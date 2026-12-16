@@ -26,6 +26,7 @@ export async function generateStaticParams() {
   } catch (error) {
     // when deployed to vercel
     return [
+      { project: "roleminer" },
       { project: "patchproof" },
       { project: "proofline" },
       { project: "palmorrery" },

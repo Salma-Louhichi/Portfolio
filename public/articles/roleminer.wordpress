@@ -1,0 +1,84 @@
+RoleMiner — role mining and separation-of-duties checks on access data
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Overview</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Companies pile up thousands of individual access rights, which makes it hard to see who can do what, and who can both create and approve a payment. RoleMiner groups users with similar access into proposed roles, finds forbidden combinations of permissions, and checks a new access request before it is granted. On a synthetic company of 500 users, it found the 8 hidden roles and all 10 planted conflicts. It is a solo prototype, built with Claude Code as the AI coding tool.", "links": [{"kind": "github", "label": "View code", "href": "https://github.com/Salma-Louhichi/RoleMining"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "0.965", "label": "match between proposed and true roles (adjusted Rand index, 1 = perfect)"}, {"value": "93%", "label": "of 4,069 access grants explained by 8 proposed roles"}, {"value": "10 / 10", "label": "planted conflicts detected"}, {"value": "286", "label": "direct grants left to review, out of 4,069"}, {"value": "84", "label": "automated tests, 24 of them on a real SQL Server"}, {"value": "13", "label": "REST endpoints, including the health check"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/roleminer/1.webp", "alt": "Choosing the number of roles — the silhouette score peaks at 8, the number of roles hidden in the test data"}, {"src": "/project-photos/roleminer/2.webp", "alt": "Access request check — an accounts payable clerk asks to approve payments; the API answers “not allowed” and names both conflicts"}, {"src": "/project-photos/roleminer/3.webp", "alt": "The API documentation in Swagger UI — permissions, access requests, reports, users, role mining and SoD rules"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>What I built</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Access data → <b>group</b> similar users → <b>propose</b> roles → <b>detect</b> conflicts → <b>check</b> new requests.", "items": [{"icon": "users", "title": "Role mining", "text": "One command proposes roles with their members and permissions. It tries 4 to 15 roles and keeps the number with the best silhouette score."}, {"icon": "radar", "title": "Conflict detection", "text": "Lists every user who holds both sides of a forbidden pair, such as creating a vendor and approving its payment, sorted by severity."}, {"icon": "shield-check", "title": "Access request check", "text": "Before a permission is granted, the API says whether it would create a conflict and names the rules involved."}, {"icon": "lock", "title": "Toxic role check", "text": "Each proposed role goes through the same rules, so a common bad practice is flagged before it becomes an official role."}, {"icon": "list-checks", "title": "Role or direct grant", "text": "Every permission is marked as explained by the user&#39;s role or granted directly. Direct grants are the ones to review first."}, {"icon": "key-round", "title": "Generated data, Keycloak import", "text": "A generator creates a company whose true roles are known, so results can be scored. A Keycloak realm export can be loaded too (tested on a small sample)."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Two programs that share <strong>only a database</strong>: a Python batch job for the data science, and an <strong>ASP.NET Core</strong> API for the business rules. Either one can change without calling the other. Replay an access check to see why an accounts payable clerk may not approve payments.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Data model</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Quality, security & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "84", "caption": "automated tests, plus an end-to-end script with 12 checks", "parts": [{"label": "Python", "value": 36}, {"label": "C# unit", "value": 24}, {"label": "C# integration", "value": 24}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "Three jobs must pass before a merge", "steps": ["Ruff", "pytest", "xUnit", "Testcontainers", "Docker Compose", "End to end"], "caption": "Test reports and a coverage summary on every run; no automatic deployment", "span": 3}, {"type": "checks", "eyebrow": "Data integrity", "icon": "file-check", "items": ["Rules refused if the pair exists in either order", "Check constraints on severity and risk level", "Conflicts computed live by a SQL view", "Errors in the standard ProblemDetails format"], "span": 2}, {"type": "checks", "eyebrow": "Security", "icon": "shield-check", "items": ["API container runs as a non-root user", "Database password in a git-ignored file", "New random password for every CI run", "No authentication yet: local demo only"], "span": 2}, {"type": "chips", "eyebrow": "Scoring", "icon": "gauge", "title": "Measured against known roles", "chips": ["8 hidden roles", "5% extra grants", "3% missing grants", "100% match without noise", "DBSCAN compared: 0.955"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Takeaways</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>A mined role is only a candidate.</strong> Clustering describes what people have, not what they should have, so it can turn a common bad practice into an official role.", "<strong>Test against the real database.</strong> Running the tests on a real SQL Server exposed a query that EF Core could not translate, which made the rules list fail with a 500 error."], "next": ["Protect the API with Keycloak, with separate admin and auditor roles, and log every rule change.", "Test the mining on more realistic data and support several roles per user: today each user gets only one."]}'></div>
+<!-- /wp:html -->

@@ -1,0 +1,84 @@
+RoleMiner — Role Mining und Prüfung der Funktionstrennung auf Zugriffsdaten
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Überblick</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "In Unternehmen sammeln sich Tausende einzelner Zugriffsrechte an. So ist schwer zu erkennen, wer was darf und wer eine Zahlung sowohl anlegen als auch freigeben kann. RoleMiner fasst Benutzer mit ähnlichen Rechten zu vorgeschlagenen Rollen zusammen, findet verbotene Kombinationen und prüft neue Anfragen, bevor sie genehmigt werden. In einem synthetischen Unternehmen mit 500 Benutzern fand es die 8 versteckten Rollen und alle 10 eingebauten Konflikte. Ein Solo-Prototyp, gebaut mit Claude Code als KI-Programmierwerkzeug.", "links": [{"kind": "github", "label": "Code ansehen", "href": "https://github.com/Salma-Louhichi/RoleMining"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "0,965", "label": "Übereinstimmung von vorgeschlagenen und echten Rollen (bereinigter Rand-Index, 1 = perfekt)"}, {"value": "93 %", "label": "der 4.069 Zugriffsrechte durch 8 vorgeschlagene Rollen erklärt"}, {"value": "10 / 10", "label": "eingebaute Konflikte erkannt"}, {"value": "286", "label": "direkte Rechte zu prüfen, von 4.069"}, {"value": "84", "label": "automatisierte Tests, 24 davon auf einem echten SQL Server"}, {"value": "13", "label": "REST-Endpunkte, inklusive Health-Check"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/roleminer/1.webp", "alt": "Wahl der Rollenzahl — der Silhouettenwert ist bei 8 am höchsten, der Zahl der in den Testdaten versteckten Rollen"}, {"src": "/project-photos/roleminer/2.webp", "alt": "Prüfung einer Zugriffsanfrage — ein Kreditorenbuchhalter will Zahlungen freigeben; die API antwortet „nicht erlaubt“ und nennt beide Konflikte"}, {"src": "/project-photos/roleminer/3.webp", "alt": "Die API-Dokumentation in Swagger UI — Berechtigungen, Zugriffsanfragen, Berichte, Benutzer, Role Mining und SoD-Regeln"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Was ich gebaut habe</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Zugriffsdaten → ähnliche Benutzer <b>gruppieren</b> → Rollen <b>vorschlagen</b> → Konflikte <b>erkennen</b> → Anfragen <b>prüfen</b>.", "items": [{"icon": "users", "title": "Role Mining", "text": "Ein Befehl schlägt Rollen mit Mitgliedern und Berechtigungen vor. Er probiert 4 bis 15 Rollen und behält die Zahl mit dem besten Silhouettenwert."}, {"icon": "radar", "title": "Konflikterkennung", "text": "Listet alle Benutzer mit beiden Seiten eines verbotenen Paars auf, etwa Lieferanten anlegen und deren Zahlung freigeben, nach Schweregrad sortiert."}, {"icon": "shield-check", "title": "Prüfung von Zugriffsanfragen", "text": "Bevor eine Berechtigung vergeben wird, sagt die API, ob ein Konflikt entstünde, und nennt die betroffenen Regeln."}, {"icon": "lock", "title": "Prüfung toxischer Rollen", "text": "Jede vorgeschlagene Rolle durchläuft dieselben Regeln, damit eine verbreitete schlechte Praxis auffällt, bevor sie zur offiziellen Rolle wird."}, {"icon": "list-checks", "title": "Rolle oder direktes Recht", "text": "Jede Berechtigung ist als durch die Rolle erklärt oder direkt vergeben markiert. Direkte Rechte sollten zuerst geprüft werden."}, {"icon": "key-round", "title": "Generierte Daten, Keycloak-Import", "text": "Ein Generator erzeugt ein Unternehmen mit bekannten Rollen, sodass Ergebnisse messbar sind. Auch ein Keycloak-Realm-Export lässt sich laden (an einer kleinen Probe getestet)."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architektur</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Zwei Programme, die <strong>nur eine Datenbank</strong> teilen: ein Python-Batchjob für die Data Science und eine <strong>ASP.NET-Core</strong>-API für die Geschäftsregeln. Jedes kann sich ändern, ohne das andere aufzurufen. Spiele eine Zugriffsprüfung ab und sieh, warum ein Kreditorenbuchhalter keine Zahlungen freigeben darf.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Datenmodell</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualität, Sicherheit & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "84", "caption": "automatisierte Tests, dazu ein End-to-End-Skript mit 12 Prüfungen", "parts": [{"label": "Python", "value": 36}, {"label": "C# Unit", "value": 24}, {"label": "C# Integration", "value": 24}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "Drei Jobs müssen vor jedem Merge bestehen", "steps": ["Ruff", "pytest", "xUnit", "Testcontainers", "Docker Compose", "End-to-End"], "caption": "Testberichte und Abdeckungsübersicht bei jedem Lauf; kein automatisches Deployment", "span": 3}, {"type": "checks", "eyebrow": "Datenintegrität", "icon": "file-check", "items": ["Regel abgelehnt, wenn das Paar in einer der Reihenfolgen existiert", "Check-Constraints für Schweregrad und Risikostufe", "Konflikte live von einer SQL-View berechnet", "Fehler im Standardformat ProblemDetails"], "span": 2}, {"type": "checks", "eyebrow": "Sicherheit", "icon": "shield-check", "items": ["API-Container läuft ohne Root-Rechte", "Datenbankpasswort in einer von Git ignorierten Datei", "Neues Zufallspasswort für jeden CI-Lauf", "Noch keine Anmeldung: nur lokale Demo"], "span": 2}, {"type": "chips", "eyebrow": "Bewertung", "icon": "gauge", "title": "An bekannten Rollen gemessen", "chips": ["8 versteckte Rollen", "5 % zusätzliche Rechte", "3 % fehlende Rechte", "100 % Treffer ohne Rauschen", "DBSCAN im Vergleich: 0,955"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Fazit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Eine gefundene Rolle ist nur ein Vorschlag.</strong> Clustering beschreibt, was Menschen haben, nicht, was sie haben sollten. So kann eine verbreitete schlechte Praxis zur offiziellen Rolle werden.", "<strong>Gegen die echte Datenbank testen.</strong> Tests auf einem echten SQL Server zeigten eine Abfrage, die EF Core nicht übersetzen konnte und die Regelliste mit Fehler 500 abbrechen ließ."], "next": ["Die API mit Keycloak schützen, mit getrennten Admin- und Auditor-Rollen, und jede Regeländerung protokollieren.", "Das Mining mit realistischeren Daten testen und mehrere Rollen pro Benutzer unterstützen: Heute bekommt jeder nur eine."]}'></div>
+<!-- /wp:html -->

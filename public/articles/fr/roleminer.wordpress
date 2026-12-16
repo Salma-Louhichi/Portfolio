@@ -1,0 +1,84 @@
+RoleMiner — role mining et contrôle de la séparation des tâches sur les données d'accès
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Aperçu</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "Les entreprises accumulent des milliers de droits d&#39;accès individuels : difficile de voir qui peut faire quoi, et qui peut à la fois créer et approuver un paiement. RoleMiner regroupe les utilisateurs aux accès similaires en rôles proposés, repère les combinaisons interdites et contrôle une nouvelle demande avant qu&#39;elle soit accordée. Sur une entreprise synthétique de 500 utilisateurs, il a retrouvé les 8 rôles cachés et les 10 conflits introduits. C&#39;est un prototype réalisé en solo, avec Claude Code comme outil de développement IA.", "links": [{"kind": "github", "label": "Voir le code", "href": "https://github.com/Salma-Louhichi/RoleMining"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "0,965", "label": "de correspondance entre rôles proposés et réels (indice de Rand ajusté, 1 = parfait)"}, {"value": "93 %", "label": "des 4 069 droits d&#39;accès expliqués par 8 rôles proposés"}, {"value": "10 / 10", "label": "conflits introduits détectés"}, {"value": "286", "label": "droits directs à examiner, sur 4 069"}, {"value": "84", "label": "tests automatisés, dont 24 sur un vrai SQL Server"}, {"value": "13", "label": "endpoints REST, health check compris"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/roleminer/1.webp", "alt": "Choix du nombre de rôles — le score de silhouette culmine à 8, le nombre de rôles cachés dans les données de test"}, {"src": "/project-photos/roleminer/2.webp", "alt": "Contrôle d&#39;une demande d&#39;accès — un comptable fournisseurs demande à approuver des paiements ; l&#39;API refuse et nomme les deux conflits"}, {"src": "/project-photos/roleminer/3.webp", "alt": "La documentation de l&#39;API dans Swagger UI — permissions, demandes d&#39;accès, rapports, utilisateurs, role mining et règles SoD"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Ce que j'ai construit</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "Données d&#39;accès → <b>regrouper</b> les utilisateurs → <b>proposer</b> des rôles → <b>détecter</b> les conflits → <b>contrôler</b> les demandes.", "items": [{"icon": "users", "title": "Role mining", "text": "Une commande propose des rôles avec leurs membres et leurs permissions. Elle essaie de 4 à 15 rôles et garde le nombre au meilleur score de silhouette."}, {"icon": "radar", "title": "Détection des conflits", "text": "Liste chaque utilisateur qui détient les deux côtés d&#39;une paire interdite, comme créer un fournisseur et approuver son paiement, par gravité."}, {"icon": "shield-check", "title": "Contrôle des demandes d&#39;accès", "text": "Avant d&#39;accorder une permission, l&#39;API indique si elle créerait un conflit et nomme les règles concernées."}, {"icon": "lock", "title": "Contrôle des rôles toxiques", "text": "Chaque rôle proposé passe par les mêmes règles : une mauvaise pratique répandue est signalée avant de devenir un rôle officiel."}, {"icon": "list-checks", "title": "Rôle ou droit direct", "text": "Chaque permission est marquée comme expliquée par le rôle de l&#39;utilisateur ou accordée directement. Les droits directs sont à examiner en premier."}, {"icon": "key-round", "title": "Données générées, import Keycloak", "text": "Un générateur crée une entreprise dont les vrais rôles sont connus, pour noter les résultats. Un export de realm Keycloak peut aussi être chargé (testé sur un petit échantillon)."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Architecture</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>Deux programmes qui ne partagent <strong>qu'une base de données</strong> : un traitement Python pour la data science et une API <strong>ASP.NET Core</strong> pour les règles métier. Chacun peut évoluer sans appeler l'autre. Rejouez un contrôle d'accès pour voir pourquoi un comptable fournisseurs ne peut pas approuver des paiements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>Modèle de données</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>Qualité, sécurité & DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "Tests", "icon": "list-checks", "value": "84", "caption": "tests automatisés, plus un script de bout en bout de 12 contrôles", "parts": [{"label": "Python", "value": 36}, {"label": "C# unitaires", "value": 24}, {"label": "C# intégration", "value": 24}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "Trois jobs doivent passer avant une fusion", "steps": ["Ruff", "pytest", "xUnit", "Testcontainers", "Docker Compose", "Bout en bout"], "caption": "Rapports de tests et résumé de couverture à chaque exécution ; pas de déploiement automatique", "span": 3}, {"type": "checks", "eyebrow": "Intégrité des données", "icon": "file-check", "items": ["Règle refusée si la paire existe, dans un ordre ou l&#39;autre", "Contraintes sur la gravité et le niveau de risque", "Conflits calculés en direct par une vue SQL", "Erreurs au format standard ProblemDetails"], "span": 2}, {"type": "checks", "eyebrow": "Sécurité", "icon": "shield-check", "items": ["Conteneur de l&#39;API exécuté en non-root", "Mot de passe de la base dans un fichier ignoré par git", "Nouveau mot de passe aléatoire à chaque CI", "Pas encore d&#39;authentification : démo locale"], "span": 2}, {"type": "chips", "eyebrow": "Évaluation", "icon": "gauge", "title": "Mesuré face à des rôles connus", "chips": ["8 rôles cachés", "5 % de droits en trop", "3 % de droits manquants", "100 % retrouvés sans bruit", "DBSCAN comparé : 0,955"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>À retenir</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>Un rôle proposé n&#39;est qu&#39;un candidat.</strong> Le clustering décrit ce que les gens ont, pas ce qu&#39;ils devraient avoir : il peut transformer une mauvaise pratique répandue en rôle officiel.", "<strong>Tester sur la vraie base de données.</strong> Les tests sur un vrai SQL Server ont révélé une requête qu&#39;EF Core ne savait pas traduire et qui faisait échouer la liste des règles avec une erreur 500."], "next": ["Protéger l&#39;API avec Keycloak, avec des rôles admin et auditeur distincts, et journaliser chaque modification de règle.", "Tester le mining sur des données plus réalistes et gérer plusieurs rôles par utilisateur : aujourd&#39;hui, chacun n&#39;en reçoit qu&#39;un."]}'></div>
+<!-- /wp:html -->

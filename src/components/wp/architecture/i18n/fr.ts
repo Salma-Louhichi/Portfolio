@@ -1533,6 +1533,105 @@ const overlays: GraphOverlays = {
   },
   "steps": {},
   "edges": {}
+ },
+ "roleminer": {
+  "groups": {
+   "g-client": "Clients",
+   "g-api": "API · C# / .NET 10",
+   "g-miner": "Traitement · Python",
+   "g-data": "Données",
+   "g-ext": "Externe"
+  },
+  "nodes": {
+   "swagger": {
+    "about": "Documentation interactive, servie par l'API. C'est la seule interface : RoleMiner n'a pas d'écrans propres."
+   },
+   "http": {
+    "about": "Tout programme qui appelle l'API REST, comme le script de bout en bout qui contrôle l'ensemble dans la CI."
+   },
+   "cli": {
+    "about": "Lance les traitements : générer une entreprise, en extraire les rôles ou importer un realm Keycloak."
+   },
+   "api": {
+    "about": "Sert les utilisateurs, permissions, rôles proposés, règles, violations et rapports. Ses migrations créent et gèrent le schéma de la base.",
+    "points": [
+     "13 endpoints, health check compris",
+     "Erreurs au format standard ProblemDetails",
+     "Pas encore d'authentification : démo locale uniquement"
+    ]
+   },
+   "sod": {
+    "about": "Décide si un ensemble de permissions enfreint une règle et valide les nouvelles règles. Il ne touche jamais la base : il est donc testé seul.",
+    "points": [
+     "Les règles valent dans les deux sens",
+     "Les mêmes règles contrôlent les rôles proposés"
+    ]
+   },
+   "miner": {
+    "about": "Lit qui détient quelle permission, regroupe les utilisateurs similaires et enregistre les rôles proposés avec leurs scores.",
+    "points": [
+     "Distance de Jaccard, clustering agglomératif",
+     "Essaie de 4 à 15 rôles et garde le meilleur score de silhouette"
+    ],
+    "talksTo": [
+     "SQL Server",
+     "Fichiers CSV et JSON"
+    ]
+   },
+   "db": {
+    "about": "La seule chose que partagent les deux programmes. La vue SodViolations calcule les conflits à partir des droits actuels : elle est toujours à jour.",
+    "points": [
+     "8 tables et 1 vue",
+     "Contraintes sur la gravité et le niveau de risque"
+    ]
+   },
+   "kc": {
+    "about": "Utilisateurs et rôles exportés d'un serveur d'identité. Testé sur un petit échantillon seulement ; les rôles hérités des groupes ne sont pas lus."
+   }
+  },
+  "steps": {
+   "s1": "POST /api/access-requests/check pour ERP.payment.approve",
+   "s2": "L'utilisateur et la permission existent (sinon : 404 ProblemDetails)",
+   "s3": "Permissions déjà détenues (7) et règles SoD (5) chargées",
+   "s4": "La permission demandée est-elle un côté d'une règle, et l'utilisateur détient-il l'autre ?",
+   "s5": "2 conflits : l'utilisateur détient déjà ERP.vendor.create et ERP.payment.create",
+   "s6": "200 · allowed: false, avec le nom des deux règles. Rien n'est écrit"
+  },
+  "edges": {
+   "cli>miner": "commandes",
+   "kc>miner": "fichier JSON"
+  }
+ },
+ "roleminer-data": {
+  "groups": {
+   "d-sod": "Séparation des tâches",
+   "d-access": "Accès actuels",
+   "d-mining": "Role mining"
+  },
+  "nodes": {
+   "violation": {
+    "about": "Chaque utilisateur qui détient les deux côtés d'une règle. Une vue, pas une table : elle reflète toujours les droits actuels."
+   },
+   "rule": {
+    "about": "Deux permissions qu'une même personne ne devrait pas cumuler, avec une gravité. Les deux côtés doivent différer, et la même paire est refusée dans les deux ordres."
+   },
+   "user": {
+    "about": "Une personne et son poste. Pour les données générées, le vrai rôle est aussi stocké, et ne sert qu'à noter le mining."
+   },
+   "permission": {
+    "about": "Un droit dans une application, par exemple ERP.payment.approve. Les utilisateurs les détiennent via UserPermissions, avec la date d'attribution."
+   },
+   "run": {
+    "about": "Une exécution du mining : ses réglages, le nombre de rôles, la couverture et les scores."
+   },
+   "role": {
+    "about": "Un rôle proposé, avec ses membres et ses permissions. Support est la part des membres qui détiennent chaque permission.",
+    "points": [
+     "Une personne doit encore l'approuver"
+    ]
+   }
+  },
+  "edges": {}
  }
 };
 

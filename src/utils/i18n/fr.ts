@@ -43,12 +43,12 @@ const fr: Translations = {
     internshipsAt: "Stagiaire @",
     studyingAt: "Étudiante @",
     available: "Disponible pour un stage de fin d’études",
-    statement1: "4 stages, 7 projets, 3 langues.",
+    statement1: "4 stages, 8 projets, 3 langues.",
     statement2: "Du modèle de données à la production.",
   },
   contact: {
     resumeTile: "Mon CV : compétences, stack et formation.",
-    projectsTileDesc: "7 études de cas, chacune avec un schéma d’architecture interactif.",
+    projectsTileDesc: "8 études de cas, chacune avec un schéma d’architecture interactif.",
     aiTileTitle: "Fonctionnalités IA",
     aiTileDesc: "Assistants LLM, agents IA et modèles ML dans de vrais produits.",
     nvidiaTileDesc: "Certifié par le Deep Learning Institute de NVIDIA.",
@@ -171,6 +171,7 @@ const fr: Translations = {
     backToProjects: "Retour aux projets",
     role: "Rôle",
     roles: {
+      solo: "Projet solo",
       fullStack: "Développeuse Full-Stack",
       fullStackEngineer: "Ingénieure Logiciel Full-Stack",
       softwareEngineerIntern: "Stagiaire Ingénieure Logiciel",

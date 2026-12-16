@@ -101,4 +101,9 @@ export const SIM_I18N: Record<string, Partial<Record<ArchLang, SimText>>> = {
     de: { title: "Der App wird „Daumen hoch“ beigebracht", button: "Lektion abspielen", done: "Fertig: eine neue Geste gelernt, getestet und gespeichert, ohne dass ein Bild den Browser verlässt" },
     ar: { title: "زائر يعلّم التطبيق إشارة «إبهام مرفوع»", button: "إعادة تشغيل الدرس", done: "انتهى: إيماءة جديدة تعلّمها التطبيق واختبرها وحفظها دون أن تغادر أي صورة المتصفح" },
   },
+  roleminer: {
+    fr: { title: "Un comptable fournisseurs peut-il aussi approuver des paiements ?", button: "Rejouer un contrôle d'accès", done: "Terminé : la demande est signalée avec 2 conflits avant que rien ne soit accordé" },
+    de: { title: "Darf ein Kreditorenbuchhalter auch Zahlungen freigeben?", button: "Zugriffsprüfung abspielen", done: "Fertig: Die Anfrage wird mit 2 Konflikten markiert, bevor etwas vergeben wird" },
+    ar: { title: "هل يحق لموظف الحسابات الدائنة الموافقة على المدفوعات أيضاً؟", button: "إعادة تشغيل فحص صلاحية", done: "انتهى: وُسم الطلب بتعارضين قبل منح أي شيء" },
+  },
 };

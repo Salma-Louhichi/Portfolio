@@ -43,12 +43,12 @@ const ar: Translations = {
     internshipsAt: "متربصة @",
     studyingAt: "طالبة @",
     available: "متاحة لتربص ختم الدروس",
-    statement1: "4 تربصات، 7 مشاريع، 3 لغات.",
+    statement1: "4 تربصات، 8 مشاريع، 3 لغات.",
     statement2: "من نموذج البيانات إلى الإنتاج.",
   },
   contact: {
     resumeTile: "سيرتي الذاتية: المهارات والتقنيات والتكوين.",
-    projectsTileDesc: "7 دراسات حالة، لكل منها مخطط بنية تفاعلي.",
+    projectsTileDesc: "8 دراسات حالة، لكل منها مخطط بنية تفاعلي.",
     aiTileTitle: "ميزات الذكاء الاصطناعي",
     aiTileDesc: "مساعدات LLM ووكلاء ذكاء اصطناعي ونماذج تعلّم آلي في منتجات حقيقية.",
     nvidiaTileDesc: "معتمد من معهد التعلم العميق التابع لـ NVIDIA.",
@@ -171,6 +171,7 @@ const ar: Translations = {
     backToProjects: "العودة إلى المشاريع",
     role: "الدور",
     roles: {
+      solo: "مشروع فردي",
       fullStack: "مطورة Full-Stack",
       fullStackEngineer: "مهندسة برمجيات Full-Stack",
       softwareEngineerIntern: "متربصة مهندسة برمجيات",

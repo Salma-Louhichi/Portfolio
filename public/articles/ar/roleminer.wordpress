@@ -1,0 +1,84 @@
+RoleMiner — استخراج الأدوار وفحص فصل المهام في بيانات الصلاحيات
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>نظرة عامة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ProjectIntro" data-props='{"summary": "تتراكم في الشركات آلاف الصلاحيات الفردية، فيصعب معرفة من يستطيع فعل ماذا، ومن يستطيع إنشاء دفعة والموافقة عليها معاً. يجمع RoleMiner المستخدمين ذوي الصلاحيات المتشابهة في أدوار مقترحة، ويكشف التركيبات الممنوعة، ويفحص كل طلب صلاحية جديد قبل منحه. على شركة اصطناعية من 500 مستخدم، وجد الأدوار الثمانية المخفية وكل التعارضات العشرة المزروعة. هو نموذج أولي فردي، بُني باستخدام Claude Code كأداة برمجة بالذكاء الاصطناعي.", "links": [{"kind": "github", "label": "عرض الكود", "href": "https://github.com/Salma-Louhichi/RoleMining"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:html -->
+<div data-component="KeyNumbers" data-props='{"items": [{"value": "0.965", "label": "تطابق الأدوار المقترحة مع الحقيقية (مؤشر راند المعدّل، 1 = تطابق تام)"}, {"value": "93%", "label": "من 4,069 صلاحية تفسّرها 8 أدوار مقترحة"}, {"value": "10 / 10", "label": "تعارضات مزروعة تم كشفها"}, {"value": "286", "label": "صلاحية مباشرة للمراجعة من أصل 4,069"}, {"value": "84", "label": "اختباراً آلياً، منها 24 على SQL Server حقيقي"}, {"value": "13", "label": "نقطة وصول REST، منها فحص الحالة"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"56px"} -->
+<div style="height:56px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:html -->
+<div data-component="ImageSwiper" data-props='{"images": [{"src": "/project-photos/roleminer/1.webp", "alt": "اختيار عدد الأدوار — تبلغ درجة silhouette ذروتها عند 8، وهو عدد الأدوار المخفية في بيانات الاختبار"}, {"src": "/project-photos/roleminer/2.webp", "alt": "فحص طلب صلاحية — موظف حسابات دائنة يطلب الموافقة على المدفوعات؛ ترد الواجهة «غير مسموح» وتسمّي التعارضين"}, {"src": "/project-photos/roleminer/3.webp", "alt": "توثيق الواجهة في Swagger UI — الصلاحيات وطلبات الوصول والتقارير والمستخدمون واستخراج الأدوار وقواعد SoD"}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>ما بنيته</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="FeatureGrid" data-props='{"lead": "بيانات الصلاحيات ← <b>تجميع</b> المستخدمين المتشابهين ← <b>اقتراح</b> أدوار ← <b>كشف</b> التعارضات ← <b>فحص</b> الطلبات الجديدة.", "items": [{"icon": "users", "title": "استخراج الأدوار", "text": "أمر واحد يقترح أدواراً بأعضائها وصلاحياتها. يجرّب من 4 إلى 15 دوراً ويحتفظ بالعدد صاحب أفضل درجة silhouette."}, {"icon": "radar", "title": "كشف التعارضات", "text": "يعرض كل مستخدم يملك طرفي زوج ممنوع، مثل إنشاء مورّد والموافقة على دفعته، مرتّبين حسب الخطورة."}, {"icon": "shield-check", "title": "فحص طلبات الصلاحيات", "text": "قبل منح أي صلاحية، توضح الواجهة هل ستُحدث تعارضاً وتسمّي القواعد المعنية."}, {"icon": "lock", "title": "فحص الأدوار الخطرة", "text": "يمر كل دور مقترح بالقواعد نفسها، فتُكشف الممارسة السيئة الشائعة قبل أن تصبح دوراً رسمياً."}, {"icon": "list-checks", "title": "دور أم صلاحية مباشرة", "text": "كل صلاحية موسومة بأنها مفسَّرة بدور المستخدم أو ممنوحة مباشرة. والمباشرة هي الأولى بالمراجعة."}, {"icon": "key-round", "title": "بيانات مولّدة واستيراد Keycloak", "text": "مولّد ينشئ شركة أدوارها الحقيقية معروفة، فيمكن تقييم النتائج. ويمكن أيضاً تحميل تصدير realm من Keycloak (اختُبر على عينة صغيرة)."}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>البنية المعمارية</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:paragraph -->
+<p>برنامجان لا يتشاركان <strong>إلا قاعدة بيانات</strong>: مهمة Python لعلم البيانات، وواجهة <strong>ASP.NET Core</strong> لقواعد العمل. يمكن لكل منهما أن يتغير دون استدعاء الآخر. أعد تشغيل فحص صلاحية لترى لماذا لا يحق لموظف الحسابات الدائنة الموافقة على المدفوعات.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"24px"} -->
+<div style="height:24px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"level":3,"className":"!text-xl section-subtitle"} -->
+<h3 class="wp-block-heading !text-xl section-subtitle"><strong>نموذج البيانات</strong></h3>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="ArchitectureFlow" data-props='{"graph": "roleminer-data"}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الجودة والأمان و DevOps</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="QualityBoard" data-props='{"tiles": [{"type": "tests", "eyebrow": "الاختبارات", "icon": "list-checks", "value": "84", "caption": "اختباراً آلياً، إضافة إلى سكربت شامل من 12 فحصاً", "parts": [{"label": "Python", "value": 36}, {"label": "وحدات ‎C#‎", "value": 24}, {"label": "تكامل ‎C#‎", "value": 24}], "span": 3}, {"type": "pipeline", "eyebrow": "CI", "icon": "git-pull-request", "title": "ثلاث مهام يجب أن تنجح قبل أي دمج", "steps": ["Ruff", "pytest", "xUnit", "Testcontainers", "Docker Compose", "اختبار شامل"], "caption": "تقارير اختبار وملخص تغطية في كل تشغيل؛ دون نشر تلقائي", "span": 3}, {"type": "checks", "eyebrow": "سلامة البيانات", "icon": "file-check", "items": ["رفض القاعدة إذا وُجد الزوج بأي ترتيب", "قيود على الخطورة ومستوى المخاطر", "تعارضات تحسبها SQL view مباشرة", "أخطاء بصيغة ProblemDetails القياسية"], "span": 2}, {"type": "checks", "eyebrow": "الأمان", "icon": "shield-check", "items": ["حاوية الواجهة تعمل دون صلاحيات root", "كلمة مرور القاعدة في ملف يتجاهله git", "كلمة مرور عشوائية جديدة لكل تشغيل CI", "لا توجد مصادقة بعد: عرض محلي فقط"], "span": 2}, {"type": "chips", "eyebrow": "التقييم", "icon": "gauge", "title": "قياس مقابل أدوار معروفة", "chips": ["8 أدوار مخفية", "5% صلاحيات زائدة", "3% صلاحيات ناقصة", "تطابق 100% دون ضجيج", "مقارنة بـ DBSCAN: 0.955"], "span": 2}]}'></div>
+<!-- /wp:html -->
+
+<!-- wp:spacer {"height":"32px"} -->
+<div style="height:32px" aria-hidden="true" class="wp-block-spacer"></div>
+<!-- /wp:spacer -->
+
+<!-- wp:heading {"className":"!text-3xl section-title"} -->
+<h2 class="wp-block-heading !text-3xl section-title"><strong>الخلاصة</strong></h2>
+<!-- /wp:heading -->
+
+<!-- wp:html -->
+<div data-component="Takeaways" data-props='{"learned": ["<strong>الدور المستخرج مجرد مرشّح.</strong> التجميع يصف ما يملكه الناس لا ما ينبغي أن يملكوه، وقد يحوّل ممارسة سيئة شائعة إلى دور رسمي.", "<strong>الاختبار على قاعدة البيانات الحقيقية.</strong> كشفت الاختبارات على SQL Server حقيقي استعلاماً لم يستطع EF Core ترجمته، وكان يُفشل قائمة القواعد بخطأ 500."], "next": ["حماية الواجهة بـ Keycloak مع دورين منفصلين للمشرف والمدقّق، وتسجيل كل تغيير في القواعد.", "اختبار الاستخراج على بيانات أكثر واقعية ودعم عدة أدوار لكل مستخدم: اليوم يحصل كل مستخدم على دور واحد فقط."]}'></div>
+<!-- /wp:html -->

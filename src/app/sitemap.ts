@@ -3,6 +3,7 @@ import { MetadataRoute } from "next";
 const base = process.env.PUBLIC_DOMAIN as string;
 
 const projectSlugs = [
+  "roleminer",
   "patchproof",
   "proofline",
   "palmorrery",

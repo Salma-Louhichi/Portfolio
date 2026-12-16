@@ -1537,6 +1537,105 @@ const overlays: GraphOverlays = {
   },
   "steps": {},
   "edges": {}
+ },
+ "roleminer": {
+  "groups": {
+   "g-client": "Clients",
+   "g-api": "API · C# / .NET 10",
+   "g-miner": "Batchjob · Python",
+   "g-data": "Daten",
+   "g-ext": "Extern"
+  },
+  "nodes": {
+   "swagger": {
+    "about": "Interaktive Dokumentation, von der API ausgeliefert. Sie ist die einzige Oberfläche: RoleMiner hat keine eigenen Bildschirme."
+   },
+   "http": {
+    "about": "Jedes Programm, das die REST-API aufruft, etwa das End-to-End-Skript, das in der CI das Gesamtsystem prüft."
+   },
+   "cli": {
+    "about": "Startet die Batchjobs: ein Unternehmen generieren, seine Rollen finden oder einen Keycloak-Realm importieren."
+   },
+   "api": {
+    "about": "Liefert Benutzer, Berechtigungen, vorgeschlagene Rollen, Regeln, Verstöße und Berichte. Ihre Migrationen erstellen und verwalten das Datenbankschema.",
+    "points": [
+     "13 Endpunkte, inklusive Health-Check",
+     "Fehler im Standardformat ProblemDetails",
+     "Noch keine Anmeldung: nur lokale Demo"
+    ]
+   },
+   "sod": {
+    "about": "Entscheidet, ob Berechtigungen gegen eine Regel verstoßen, und prüft neue Regeln. Er greift nie auf die Datenbank zu und wird daher für sich getestet.",
+    "points": [
+     "Regeln gelten in beide Richtungen",
+     "Dieselben Regeln prüfen die vorgeschlagenen Rollen"
+    ]
+   },
+   "miner": {
+    "about": "Liest, wer welche Berechtigung hat, gruppiert ähnliche Benutzer und speichert die vorgeschlagenen Rollen mit ihren Werten.",
+    "points": [
+     "Jaccard-Distanz, agglomeratives Clustering",
+     "Probiert 4 bis 15 Rollen und behält den besten Silhouettenwert"
+    ],
+    "talksTo": [
+     "SQL Server",
+     "CSV- und JSON-Dateien"
+    ]
+   },
+   "db": {
+    "about": "Das Einzige, was beide Programme teilen. Die View SodViolations berechnet Konflikte aus den aktuellen Rechten und ist daher nie veraltet.",
+    "points": [
+     "8 Tabellen und 1 View",
+     "Check-Constraints für Schweregrad und Risikostufe"
+    ]
+   },
+   "kc": {
+    "about": "Benutzer und Rollen, aus einem Identitätsserver exportiert. Nur an einer kleinen Probe getestet; über Gruppen geerbte Rollen werden nicht gelesen."
+   }
+  },
+  "steps": {
+   "s1": "POST /api/access-requests/check für ERP.payment.approve",
+   "s2": "Benutzer und Berechtigung existieren (sonst: 404 ProblemDetails)",
+   "s3": "Bereits vorhandene Berechtigungen (7) und SoD-Regeln (5) geladen",
+   "s4": "Ist die angefragte Berechtigung eine Seite einer Regel, und hat der Benutzer die andere?",
+   "s5": "2 Konflikte: Der Benutzer hat bereits ERP.vendor.create und ERP.payment.create",
+   "s6": "200 · allowed: false, mit den Namen beider Regeln. Nichts wird geschrieben"
+  },
+  "edges": {
+   "cli>miner": "Befehle",
+   "kc>miner": "JSON-Datei"
+  }
+ },
+ "roleminer-data": {
+  "groups": {
+   "d-sod": "Funktionstrennung",
+   "d-access": "Aktuelle Rechte",
+   "d-mining": "Role Mining"
+  },
+  "nodes": {
+   "violation": {
+    "about": "Alle Benutzer mit beiden Seiten einer Regel. Eine View, keine Tabelle: Sie zeigt immer die aktuellen Rechte."
+   },
+   "rule": {
+    "about": "Zwei Berechtigungen, die eine Person nicht zugleich haben sollte, mit Schweregrad. Die Seiten müssen verschieden sein, und dasselbe Paar wird in beiden Reihenfolgen abgelehnt."
+   },
+   "user": {
+    "about": "Eine Person und ihre Stelle. Bei generierten Daten wird auch die echte Rolle gespeichert, nur zur Bewertung des Minings."
+   },
+   "permission": {
+    "about": "Ein Recht in einer Anwendung, etwa ERP.payment.approve. Benutzer haben sie über UserPermissions, mit Vergabedatum."
+   },
+   "run": {
+    "about": "Eine Ausführung des Minings: Einstellungen, Rollenzahl, Abdeckung und Werte."
+   },
+   "role": {
+    "about": "Eine vorgeschlagene Rolle mit Mitgliedern und Berechtigungen. Support ist der Anteil der Mitglieder, die eine Berechtigung haben.",
+    "points": [
+     "Ein Mensch muss sie noch freigeben"
+    ]
+   }
+  },
+  "edges": {}
  }
 };
 

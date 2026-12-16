@@ -61,6 +61,15 @@ export const MostInterestingProjects = () => {
   const projects = useMemo<FeaturedProject[]>(
     () => [
       {
+        id: "roleminer",
+        role: "solo",
+        title: "RoleMiner",
+        expandItem: "RoleMiner",
+        description: <FeaturedBullets lines={FEATURED_TEXTS["roleminer"][lang] ?? FEATURED_TEXTS["roleminer"].en} />,
+        link: "/project/roleminer",
+        gallery: { images: projectGallery["roleminer"].map((i) => i.src) },
+      },
+      {
         id: "proofline",
         role: "fullStack",
         title: "Proofline",

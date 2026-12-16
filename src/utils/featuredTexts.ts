@@ -2,6 +2,28 @@
 type Lang = "en" | "fr" | "de" | "ar";
 
 export const FEATURED_TEXTS: Record<string, Record<Lang, string[]>> = {
+  roleminer: {
+    en: [
+      "Groups users with similar access into <b>proposed roles</b>: on a synthetic company of 500 users, 8 roles explain <b>93%</b> of 4,069 access grants.",
+      "Finds people who can, for example, <b>create a vendor and approve its payment</b>, and checks each new request <b>before access is granted</b>.",
+      "Python and scikit-learn for the mining, a <b>C#/.NET 10</b> API on <b>SQL Server</b>, and <b>84 tests</b> in GitHub Actions.",
+    ],
+    fr: [
+      "Regroupe les utilisateurs aux accès similaires en <b>rôles proposés</b> : sur une entreprise synthétique de 500 utilisateurs, 8 rôles expliquent <b>93 %</b> des 4 069 droits.",
+      "Repère qui peut, par exemple, <b>créer un fournisseur et approuver son paiement</b>, et contrôle chaque demande <b>avant d'accorder l'accès</b>.",
+      "Python et scikit-learn pour le mining, une API <b>C#/.NET 10</b> sur <b>SQL Server</b> et <b>84 tests</b> dans GitHub Actions.",
+    ],
+    de: [
+      "Fasst Benutzer mit ähnlichen Rechten zu <b>vorgeschlagenen Rollen</b> zusammen: In einem synthetischen Unternehmen mit 500 Benutzern erklären 8 Rollen <b>93 %</b> der 4.069 Rechte.",
+      "Findet, wer zum Beispiel <b>einen Lieferanten anlegen und dessen Zahlung freigeben</b> kann, und prüft jede Anfrage, <b>bevor Zugriff vergeben wird</b>.",
+      "Python und scikit-learn für das Mining, eine <b>C#/.NET-10</b>-API auf <b>SQL Server</b> und <b>84 Tests</b> in GitHub Actions.",
+    ],
+    ar: [
+      '<bdi dir="rtl">يجمع المستخدمين ذوي الصلاحيات المتشابهة في <b>أدوار مقترحة</b>: على شركة اصطناعية من 500 مستخدم، تفسّر 8 أدوار <b>93%</b> من 4,069 صلاحية.</bdi>',
+      '<bdi dir="rtl">يكشف من يستطيع مثلاً <b>إنشاء مورّد والموافقة على دفعته</b>، ويفحص كل طلب جديد <b>قبل منح الصلاحية</b>.</bdi>',
+      '<bdi dir="rtl">الاستخراج بـ Python وscikit-learn، وواجهة <b>‎C#/.NET 10</b> على <b>SQL Server</b>، و<b>84 اختباراً</b> في GitHub Actions.</bdi>',
+    ],
+  },
   proofline: {
     en: [
       "<b>Six AI agents</b> turn user stories and an OpenAPI spec into API and browser tests, run them in a <b>sandbox</b> and sort every failure.",

@@ -19,6 +19,11 @@ export const projectGallery: Record<string, { src: string; alt: string; i18n?: C
     { src: "/project-photos/talentyz/5.webp", alt: "Talent decisions — talent score with confidence range, promotion and retention likelihood, learning pace and top drivers", i18n: { fr: "Décisions talents — score avec intervalle de confiance, probabilité de promotion et de rétention, rythme d'apprentissage et principaux facteurs", de: "Talententscheidungen — Talent-Score mit Konfidenzbereich, Beförderungs- und Bindungswahrscheinlichkeit, Lerntempo und wichtigste Faktoren", ar: "قرارات المواهب — درجة الموهبة مع مجال الثقة، احتمال الترقية والبقاء، وتيرة التعلّم وأهم العوامل" } },
     { src: "/project-photos/talentyz/6.webp", alt: "The command center in Arabic, with a full right-to-left layout and the language switcher", i18n: { fr: "Le centre de pilotage en arabe, entièrement de droite à gauche, avec le sélecteur de langue", de: "Die Kommandozentrale auf Arabisch, komplett von rechts nach links, mit dem Sprachumschalter", ar: "مركز القيادة بالعربية، بتخطيط كامل من اليمين إلى اليسار مع مبدّل اللغة" } },
   ],
+  "roleminer": [
+    { src: "/project-photos/roleminer/1.webp", alt: "Choosing the number of roles — the silhouette score peaks at 8, the number of roles hidden in the test data", i18n: { fr: "Choix du nombre de rôles — le score de silhouette culmine à 8, le nombre de rôles cachés dans les données de test", de: "Wahl der Rollenzahl — der Silhouettenwert ist bei 8 am höchsten, der Zahl der in den Testdaten versteckten Rollen", ar: "اختيار عدد الأدوار — تبلغ درجة silhouette ذروتها عند 8، وهو عدد الأدوار المخفية في بيانات الاختبار" } },
+    { src: "/project-photos/roleminer/2.webp", alt: "Access request check — an accounts payable clerk asks to approve payments; the API answers “not allowed” and names both conflicts", i18n: { fr: "Contrôle d'une demande d'accès — un comptable fournisseurs demande à approuver des paiements ; l'API refuse et nomme les deux conflits", de: "Prüfung einer Zugriffsanfrage — ein Kreditorenbuchhalter will Zahlungen freigeben; die API antwortet „nicht erlaubt“ und nennt beide Konflikte", ar: "فحص طلب صلاحية — موظف حسابات دائنة يطلب الموافقة على المدفوعات؛ ترد الواجهة «غير مسموح» وتسمّي التعارضين" } },
+    { src: "/project-photos/roleminer/3.webp", alt: "The API documentation in Swagger UI — permissions, access requests, reports, users, role mining and SoD rules", i18n: { fr: "La documentation de l'API dans Swagger UI — permissions, demandes d'accès, rapports, utilisateurs, role mining et règles SoD", de: "Die API-Dokumentation in Swagger UI — Berechtigungen, Zugriffsanfragen, Berichte, Benutzer, Role Mining und SoD-Regeln", ar: "توثيق الواجهة في Swagger UI — الصلاحيات وطلبات الوصول والتقارير والمستخدمون واستخراج الأدوار وقواعد SoD" } },
+  ],
   "patchproof": [
     { src: "/project-photos/patchproof/1.webp", alt: "Live analysis — two AI agents prove and patch each alert, with every tool call streamed from the sandbox", i18n: { fr: "Analyse en direct — deux agents IA prouvent et corrigent chaque alerte, chaque appel d'outil diffusé depuis le bac à sable", de: "Live-Analyse — zwei KI-Agenten beweisen und beheben jede Warnung, jeder Tool-Aufruf wird aus der Sandbox gestreamt", ar: "تحليل مباشر — وكيلان ذكيان يثبتان كل تنبيه ويصلحانه، مع بث كل استدعاء أداة من البيئة المعزولة" } },
     { src: "/project-photos/patchproof/2.webp", alt: "Import a Flask or FastAPI repo from GitHub or a ZIP; framework, size and tests are checked on upload", i18n: { fr: "Importer un dépôt Flask ou FastAPI depuis GitHub ou un ZIP ; framework, taille et tests vérifiés à l'import", de: "Ein Flask- oder FastAPI-Repository von GitHub oder als ZIP importieren; Framework, Größe und Tests werden beim Upload geprüft", ar: "استيراد مستودع Flask أو FastAPI من GitHub أو ملف ZIP؛ يُتحقق من الإطار والحجم والاختبارات عند الرفع" } },
@@ -70,6 +75,21 @@ export const captionIn = (img: { alt: string; i18n?: Caption }, lang?: string | 
 export const projectCover = (id: string) => projectGallery[id]?.[0]?.src;
 
 export const projects = [
+  {
+    title: "RoleMiner",
+    type: "Side Project",
+    repo: "public" as RepoVisibility,
+    myRole: { en: "Solo project, built with Claude Code", fr: "Projet solo, réalisé avec Claude Code", de: "Soloprojekt, gebaut mit Claude Code", ar: "مشروع فردي، بُني باستخدام Claude Code" },
+    description: {
+      en: "Role mining and separation-of-duties checks on access data, with scikit-learn, .NET 10 and SQL Server",
+      fr: "Role mining et contrôle de la séparation des tâches (SoD), avec scikit-learn, .NET 10 et SQL Server",
+      de: "Role Mining und Prüfung der Funktionstrennung (SoD) mit scikit-learn, .NET 10 und SQL Server",
+      ar: "استخراج الأدوار وفحص فصل المهام (SoD) في بيانات الصلاحيات، بـ scikit-learn و‎.NET 10 وSQL Server",
+    },
+    logo: projectLogo("roleminer"),
+    href: "/project/roleminer",
+    ready: true,
+  },
   {
     title: "PatchProof",
     type: "Academic",
@@ -197,6 +217,25 @@ export const projectTypesData = {
 };
 
 export const projectStack = {
+  roleminer: [
+    "C#",
+    ".NET",
+    "ASP.NET Core",
+    "EF Core",
+    "SQL Server",
+    "Python",
+    "scikit-learn",
+    "Pandas",
+    "SQLAlchemy",
+    "Machine Learning",
+    "RBAC / SoD",
+    "Swagger",
+    "Docker",
+    "xUnit",
+    "Testcontainers",
+    "pytest",
+    "GitHub Actions",
+  ],
   patchproof: [
     "AI Agents",
     "Python",

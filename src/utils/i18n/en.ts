@@ -43,12 +43,12 @@ const en: Translations = {
     internshipsAt: "Intern @",
     studyingAt: "Studying @",
     available: "Open to an end-of-studies internship",
-    statement1: "4 internships, 7 projects, 3 languages.",
+    statement1: "4 internships, 8 projects, 3 languages.",
     statement2: "Building from the data model to production.",
   },
   contact: {
     resumeTile: "My CV with skills, stack and education.",
-    projectsTileDesc: "7 case studies, each with an interactive architecture diagram.",
+    projectsTileDesc: "8 case studies, each with an interactive architecture diagram.",
     aiTileTitle: "AI-powered features",
     aiTileDesc: "I integrate LLM assistants, AI agents and ML models into real products.",
     nvidiaTileDesc: "Certified by NVIDIA’s Deep Learning Institute.",
@@ -171,6 +171,7 @@ const en: Translations = {
     backToProjects: "Back to projects",
     role: "Role",
     roles: {
+      solo: "Solo project",
       fullStack: "Full-Stack Developer",
       fullStackEngineer: "Full-Stack Software Engineer",
       softwareEngineerIntern: "Software Engineer Intern",

@@ -125,7 +125,8 @@ const renderPills = (list: Array<string>) =>
         icon={Icon ? <Icon size={10} className="opacity-80" /> : undefined}
         className="shrink-0 whitespace-nowrap"
       >
-        {e}
+        {/* keeps "C#" and ".NET" readable in the Arabic layout */}
+        <bdi dir="ltr">{e}</bdi>
       </Pill>
     );
   });

@@ -43,12 +43,12 @@ const de: Translations = {
     internshipsAt: "Praktikantin @",
     studyingAt: "Studentin @",
     available: "Offen für ein Abschlusspraktikum",
-    statement1: "4 Praktika, 7 Projekte, 3 Sprachen.",
+    statement1: "4 Praktika, 8 Projekte, 3 Sprachen.",
     statement2: "Vom Datenmodell bis zur Produktion.",
   },
   contact: {
     resumeTile: "Mein Lebenslauf mit Skills, Stack und Ausbildung.",
-    projectsTileDesc: "7 Fallstudien, jede mit interaktivem Architekturdiagramm.",
+    projectsTileDesc: "8 Fallstudien, jede mit interaktivem Architekturdiagramm.",
     aiTileTitle: "KI-Funktionen",
     aiTileDesc: "LLM-Assistenten, KI-Agenten und ML-Modelle in echten Produkten.",
     nvidiaTileDesc: "Zertifiziert vom NVIDIA Deep Learning Institute.",
@@ -171,6 +171,7 @@ const de: Translations = {
     backToProjects: "Zurück zu den Projekten",
     role: "Rolle",
     roles: {
+      solo: "Soloprojekt",
       fullStack: "Full-Stack-Entwicklerin",
       fullStackEngineer: "Full-Stack-Softwareingenieurin",
       softwareEngineerIntern: "Praktikantin Softwareentwicklung",
