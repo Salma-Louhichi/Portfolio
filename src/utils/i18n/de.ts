@@ -171,7 +171,7 @@ const de: Translations = {
     backToProjects: "Zurück zu den Projekten",
     role: "Rolle",
     roles: {
-      solo: "Soloprojekt",
+      backendData: "Backend- und Datenentwicklerin",
       fullStack: "Full-Stack-Entwicklerin",
       fullStackEngineer: "Full-Stack-Softwareingenieurin",
       softwareEngineerIntern: "Praktikantin Softwareentwicklung",

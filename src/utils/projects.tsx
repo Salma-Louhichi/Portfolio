@@ -79,7 +79,7 @@ export const projects = [
     title: "RoleMiner",
     type: "Side Project",
     repo: "public" as RepoVisibility,
-    myRole: { en: "Solo project, built with Claude Code", fr: "Projet solo, réalisé avec Claude Code", de: "Soloprojekt, gebaut mit Claude Code", ar: "مشروع فردي، بُني باستخدام Claude Code" },
+    myRole: { en: "Back-end & data developer", fr: "Développeuse back-end & data", de: "Backend- und Datenentwicklerin", ar: "مطوّرة خلفية وبيانات (Back-end & Data)" },
     description: {
       en: "Role mining and separation-of-duties checks on access data, with scikit-learn, .NET 10 and SQL Server",
       fr: "Role mining et contrôle de la séparation des tâches (SoD), avec scikit-learn, .NET 10 et SQL Server",

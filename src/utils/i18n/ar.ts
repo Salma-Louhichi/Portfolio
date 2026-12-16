@@ -171,7 +171,7 @@ const ar: Translations = {
     backToProjects: "العودة إلى المشاريع",
     role: "الدور",
     roles: {
-      solo: "مشروع فردي",
+      backendData: "مطورة Back-End وبيانات",
       fullStack: "مطورة Full-Stack",
       fullStackEngineer: "مهندسة برمجيات Full-Stack",
       softwareEngineerIntern: "متربصة مهندسة برمجيات",

@@ -156,5 +156,5 @@ export interface Translations {
   };
 }
 
-export type ProjectRole = "solo" | "fullStack" | "fullStackEngineer" | "softwareEngineerIntern" | "softwareDeveloperIntern" | "claimsLead" | "accountsModuleLead";
+export type ProjectRole = "backendData" | "fullStack" | "fullStackEngineer" | "softwareEngineerIntern" | "softwareDeveloperIntern" | "claimsLead" | "accountsModuleLead";
 

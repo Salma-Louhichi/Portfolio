@@ -62,7 +62,7 @@ export const MostInterestingProjects = () => {
     () => [
       {
         id: "roleminer",
-        role: "solo",
+        role: "backendData",
         title: "RoleMiner",
         expandItem: "RoleMiner",
         description: <FeaturedBullets lines={FEATURED_TEXTS["roleminer"][lang] ?? FEATURED_TEXTS["roleminer"].en} />,
