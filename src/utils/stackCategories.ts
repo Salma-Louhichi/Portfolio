@@ -74,6 +74,18 @@ export const categoryOf: Record<string, Category> = {
   SendGrid: "tools",
   Jitsi: "tools",
   OpenFDA: "tools",
+  "C#": "backend",
+  ".NET": "backend",
+  "SQL Server": "databases",
+  xUnit: "tools",
+  Testcontainers: "tools",
+  Auth0: "backend",
+  OpenTelemetry: "devops",
+  "OAuth2 / OIDC": "backend",
+  JWT: "backend",
+  OpenAPI: "tools",
+  Git: "devops",
+  "Claude Code": "ai",
 };
 
 export const categoryOrder: Category[] = [

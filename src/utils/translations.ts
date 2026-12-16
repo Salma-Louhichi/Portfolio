@@ -84,7 +84,7 @@ export interface Translations {
     title: string;
     itemsFmt: string;
     toolsAndTech: string;
-    levels: { expert: string; highlyAdvanced: string; advanced: string };
+    levels: { expert: string; highlyAdvanced: string; advanced: string; intermediate: string };
     allLevels: string;
     reset: string;
     showLess: string;

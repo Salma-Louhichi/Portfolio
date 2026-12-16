@@ -235,6 +235,7 @@ export const projectStack = {
     "Testcontainers",
     "pytest",
     "GitHub Actions",
+    "OpenAPI",
   ],
   patchproof: [
     "AI Agents",
@@ -250,6 +251,7 @@ export const projectStack = {
     "pytest",
     "Security",
     "i18n / RTL",
+    "JWT",
   ],
   proofline: [
     "AI Agents",
@@ -267,6 +269,10 @@ export const projectStack = {
     "Terraform",
     "Azure",
     "GitHub Actions",
+    "OpenAPI",
+    "OAuth2 / OIDC",
+    "Auth0",
+    "OpenTelemetry",
   ],
   palmorrery: [
     "TypeScript",
@@ -297,6 +303,7 @@ export const projectStack = {
     "GitHub Actions",
     "Claude API",
     "LibreTranslate",
+    "JWT",
   ],
   "mon-constat-digital": [
     "Flutter",
@@ -313,6 +320,7 @@ export const projectStack = {
     "TensorFlow.js",
     "Docker",
     "GitHub Actions",
+    "JWT",
   ],
   alzcare: [
     "Java",
@@ -332,6 +340,8 @@ export const projectStack = {
     "MongoDB",
     "Docker",
     "GitHub Actions",
+    "OAuth2 / OIDC",
+    "JWT",
   ],
   igamez: [
     "TypeScript",
@@ -346,6 +356,7 @@ export const projectStack = {
     "Docker",
     "Nginx",
     "Jest",
+    "JWT",
   ],
 };
 

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-type Level = "Expert" | "Highly advanced" | "Advanced";
+type Level = "Expert" | "Highly advanced" | "Advanced" | "Intermediate";
 
 export type StackItem = {
   Icon: React.ReactNode;
@@ -173,4 +173,17 @@ export const marqueeTextsExpanded: StackItem[] = [
   imageItem("sendgrid.svg", "SendGrid", "Advanced"),
   imageItem("jitsi.svg", "Jitsi", "Advanced"),
   emojiItem("💊", "OpenFDA", "Advanced"),
+  // .NET stack and identity
+  imageItem("csharp.svg", "C#", "Intermediate"),
+  imageItem("dotnet.svg", ".NET", "Intermediate"),
+  imageItem("sqlserver.svg", "SQL Server", "Intermediate"),
+  imageItem("xunit.png", "xUnit", "Intermediate"),
+  imageItem("testcontainers.png", "Testcontainers", "Intermediate"),
+  imageItem("auth0.svg", "Auth0", "Intermediate"),
+  imageItem("opentelemetry.svg", "OpenTelemetry", "Intermediate"),
+  imageItem("openid.svg", "OAuth2 / OIDC", "Advanced"),
+  imageItem({ light: "jwt-light.svg", dark: "jwt-dark.svg" }, "JWT", "Advanced"),
+  imageItem("openapi.svg", "OpenAPI", "Advanced"),
+  imageItem("git.svg", "Git", "Advanced"),
+  imageItem("claude.svg", "Claude Code", "Advanced"),
 ];

@@ -22,7 +22,7 @@ import { SkillUsageModal } from "./SkillUsageModal";
 const levels: Record<
   StackItem["level"],
   {
-    key: "expert" | "highlyAdvanced" | "advanced";
+    key: "expert" | "highlyAdvanced" | "advanced" | "intermediate";
     weight: number;
     tile: string;
   }
@@ -34,6 +34,7 @@ const levels: Record<
     tile: "min-h-[84px]",
   },
   Advanced: { key: "advanced", weight: 1, tile: "min-h-[76px]" },
+  Intermediate: { key: "intermediate", weight: 1, tile: "min-h-[76px]" },
 };
 
 const GAP_PX = 8; // matches gap-2
@@ -240,6 +241,7 @@ const levelOrder: StackItem["level"][] = [
   "Expert",
   "Highly advanced",
   "Advanced",
+  "Intermediate",
 ];
 
 /** "My Stack" section: bento of the full stack in a fixed mixed order */

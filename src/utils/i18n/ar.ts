@@ -102,7 +102,7 @@ const ar: Translations = {
     title: "أدواتي",
     itemsFmt: "{n} عنصر",
     toolsAndTech: "أدوات وتقنيات",
-    levels: { expert: "خبير", highlyAdvanced: "متقدم جدًا", advanced: "متقدم" },
+    levels: { expert: "خبير", highlyAdvanced: "متقدم جدًا", advanced: "متقدم", intermediate: "متوسط" },
     allLevels: "الكل",
     reset: "إعادة تعيين",
     showLess: "عرض أقل",

@@ -102,7 +102,7 @@ const en: Translations = {
     title: "My Stack",
     itemsFmt: "{n} items",
     toolsAndTech: "tools & technologies",
-    levels: { expert: "Expert", highlyAdvanced: "Highly advanced", advanced: "Advanced" },
+    levels: { expert: "Expert", highlyAdvanced: "Highly advanced", advanced: "Advanced", intermediate: "Intermediate" },
     allLevels: "All",
     reset: "Reset",
     showLess: "Show less",
